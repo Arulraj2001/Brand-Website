@@ -2,85 +2,85 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Search, Compass, Rocket, TrendingUp } from 'lucide-react';
+import { PenTool, GitBranch, Code2, Rocket } from 'lucide-react';
+import { DoodleArrow } from '@/components/doodle/DoodleIcons';
 
 const STEPS = [
   {
-    number: '01',
-    title: 'Discovery & Architecture',
-    description: 'Deep technical analysis of your product goals, target audience, stack requirements, and sub-second performance benchmarks.',
-    icon: Search,
-    color: '#00F0FF',
+    num: '01',
+    title: 'Napkin Scope',
+    detail: 'We map pages, database needs, and conversion bottlenecks on one clean sheet before touching production.',
+    tag: 'Day 1',
+    accent: 'var(--accent-purple)',
+    icon: <PenTool size={18} />,
   },
   {
-    number: '02',
-    title: 'Sprint Blueprint',
-    description: 'Custom engineering blueprint detailing component structure, database schemas (Supabase/Postgres), and API endpoints.',
-    icon: Compass,
-    color: '#FFB800',
+    num: '02',
+    title: 'Wireframe & Schema',
+    detail: 'Database tables, routes, and interactive prototypes get verified so no late surprises derail the build.',
+    tag: 'Days 2–3',
+    accent: 'var(--accent-blue)',
+    icon: <GitBranch size={18} />,
   },
   {
-    number: '03',
-    title: 'Agile 14-Day Build',
-    description: 'Rapid sprint execution — clean Next.js/React Native builds, 100/100 Core Web Vitals compliance, and continuous staging deployments.',
-    icon: Rocket,
-    color: '#10B981',
+    num: '03',
+    title: 'Async Code Sprints',
+    detail: 'Clean Next.js, TypeScript, or React Native sprints with live preview URLs shared continuously.',
+    tag: 'Days 4–10',
+    accent: 'var(--accent-amber)',
+    icon: <Code2 size={18} />,
   },
   {
-    number: '04',
-    title: 'Scale & Conversion',
-    description: 'Production launch, technical SEO schema indexing, A/B conversion rate testing, and automated lead generation pipeline deployment.',
-    icon: TrendingUp,
-    color: '#3B82F6',
+    num: '04',
+    title: 'Vitals QA & Handover',
+    detail: 'Core Web Vitals checks, JSON-LD SEO tags, analytics verification, and full Git repository handover.',
+    tag: 'Launch',
+    accent: 'var(--accent-teal)',
+    icon: <Rocket size={18} />,
   },
 ];
 
 export default function ProcessTimeline() {
   return (
-    <div className="relative py-8">
-      {/* Connected Gradient Line (Desktop) */}
-      <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-[#00F0FF]/40 via-[#FFB800]/50 to-[#10B981]/40 -translate-y-6 z-0" />
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
-        {STEPS.map((step, idx) => {
-          const Icon = step.icon;
-          return (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.12 }}
-              className="cyber-glass rounded-3xl p-7 border border-white/10 hover:border-[#FFB800]/40 transition-all group relative text-white shadow-[0_8px_30px_rgba(0,0,0,0.5)] flex flex-col justify-between space-y-4"
-            >
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+      {STEPS.map((step, idx) => (
+        <motion.div
+          key={step.num}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.48, delay: idx * 0.1, ease: 'easeOut' }}
+          className="relative"
+        >
+          <div className="sketch-card p-6 h-full flex flex-col justify-between gap-5">
+            <div className="space-y-3.5">
               <div className="flex items-center justify-between">
                 <div
-                  className="w-11 h-11 rounded-2xl flex items-center justify-center border"
-                  style={{
-                    backgroundColor: `${step.color}15`,
-                    borderColor: `${step.color}35`,
-                    color: step.color,
-                  }}
+                  className="w-10 h-10 rounded-[8px] flex items-center justify-center border-[1.5px] bg-[var(--surface-subtle)]"
+                  style={{ borderColor: step.accent, color: step.accent }}
                 >
-                  <Icon size={20} />
+                  {step.icon}
                 </div>
-                <span className="text-3xl font-mono font-black text-white/20 group-hover:text-[#FFB800]/40 transition-colors">
-                  {step.number}
+                <span className="font-mono-stats text-xs font-semibold px-2.5 py-1 rounded-[6px] bg-[var(--surface-subtle)] border border-[var(--border-sketch)] text-[var(--ink-secondary)]">
+                  {step.tag}
                 </span>
               </div>
 
-              <div>
-                <h3 className="text-lg font-black text-white mb-2 group-hover:text-[#FFB800] transition-colors">
-                  {step.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-                  {step.description}
-                </p>
+              <div className="font-mono-stats text-xs font-bold uppercase tracking-wider" style={{ color: step.accent }}>
+                Step {step.num}
               </div>
-            </motion.div>
-          );
-        })}
-      </div>
+              <h3 className="text-lg font-bold text-[var(--ink-primary)]">{step.title}</h3>
+              <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">{step.detail}</p>
+            </div>
+
+            {idx < STEPS.length - 1 && (
+              <div className="hidden lg:flex justify-end pt-2">
+                <DoodleArrow color={step.accent} className="w-12 h-6" />
+              </div>
+            )}
+          </div>
+        </motion.div>
+      ))}
     </div>
   );
 }

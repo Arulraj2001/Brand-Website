@@ -21,32 +21,28 @@ export default function GalleryLightbox({ images, projectTitle }: GalleryLightbo
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-[#FFB800] animate-pulse" />
-        <h2 className="text-2xl font-black text-white tracking-tight">System Dossier &amp; Architecture Gallery</h2>
-      </div>
+      <h2 className="text-2xl font-bold text-[var(--ink-primary)]">Project Screenshots</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {realScreenshots.map((url, idx) => (
           <div
             key={idx}
             onClick={() => setSelectedImage(url)}
-            className="relative h-72 rounded-2xl overflow-hidden cyber-glass border border-white/[0.08] hover:border-[#FFB800]/40 shadow-xl cursor-pointer group transition-all"
+            className="relative h-72 rounded-[8px] overflow-hidden border-[1.5px] border-[var(--border-sketch)] hover:border-[var(--border-strong)] cursor-pointer group transition-colors bg-[var(--surface-subtle)]"
           >
             <Image
               src={url}
               alt={`${projectTitle || 'Project'} Screenshot ${idx + 1}`}
               fill
-              className="object-cover group-hover:scale-105 transition-transform duration-500"
+              className="object-cover group-hover:scale-[1.03] transition-transform duration-300"
             />
-            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white gap-2 font-mono text-xs uppercase tracking-wider backdrop-blur-xs">
-              <ZoomIn size={18} className="text-[#FFB800]" />
-              <span>Inspect High-Res Vector</span>
+            <div className="absolute inset-0 bg-[#2A2A2A]/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[#FFFFFF] gap-2 font-mono-stats text-xs uppercase tracking-wider">
+              <ZoomIn size={17} />
+              <span>View Full Screen</span>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Lightbox Modal */}
       <AnimatePresence>
         {selectedImage && (
           <motion.div
@@ -54,17 +50,26 @@ export default function GalleryLightbox({ images, projectTitle }: GalleryLightbo
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedImage(null)}
-            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-[300] bg-[#2A2A2A]/85 backdrop-blur-sm flex items-center justify-center p-4"
           >
-            <div className="relative max-w-5xl w-full h-[85vh] rounded-3xl overflow-hidden border border-white/[0.15] bg-[#0A0C14] shadow-[0_0_80px_rgba(0,0,0,0.9)]">
-              <Image src={selectedImage} alt="Expanded Screenshot" fill className="object-contain p-2" />
-              <button
-                onClick={() => setSelectedImage(null)}
-                className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-[#FFB800] text-white hover:text-black flex items-center justify-center transition-all border border-white/20 shadow-lg cursor-pointer"
-                aria-label="Close Lightbox"
-              >
-                <X size={20} />
-              </button>
+            <button
+              type="button"
+              onClick={() => setSelectedImage(null)}
+              aria-label="Close lightbox"
+              className="absolute top-6 right-6 p-2 rounded-[8px] bg-[var(--surface-card)] border border-[var(--border-strong)] text-[var(--ink-primary)] cursor-pointer"
+            >
+              <X size={20} />
+            </button>
+            <div
+              className="relative max-w-4xl w-full aspect-[16/10] rounded-[8px] overflow-hidden border-2 border-[var(--surface-card)]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Image
+                src={selectedImage}
+                alt={projectTitle || 'Screenshot preview'}
+                fill
+                className="object-contain bg-[var(--surface-paper)]"
+              />
             </div>
           </motion.div>
         )}

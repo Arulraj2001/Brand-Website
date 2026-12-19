@@ -3,14 +3,16 @@
 import React, { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Sparkles, Send, CheckCircle2, ShieldCheck, Clock, DollarSign } from 'lucide-react';
+import { X, PenTool, Send, CheckCircle2, ShieldCheck, Clock, DollarSign } from 'lucide-react';
 import { submitLead } from '@/lib/supabase/data';
 import CurrencySelector from '@/components/ui/CurrencySelector';
 import { useCurrency, CURRENCIES } from '@/components/ui/CurrencyContext';
 import { getBudgetOptionsForCurrency } from '@/lib/budgetOptions';
+import { useSiteSettings } from '@/lib/useSiteData';
 
 export default function AutoLeadModal() {
   const pathname = usePathname();
+  const { settings } = useSiteSettings();
   const { currency, rates } = useCurrency();
   const [isOpen, setIsOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -18,7 +20,8 @@ export default function AutoLeadModal() {
 
   const activeCurrencyConfig = CURRENCIES[currency] || CURRENCIES.USD;
   const budgetTiers = getBudgetOptionsForCurrency(currency, rates);
-  const defaultPopularBudget = budgetTiers.find((t) => t.value.includes('Popular'))?.value || budgetTiers[3]?.value || budgetTiers[0].value;
+  const defaultPopularBudget =
+    budgetTiers.find((t) => t.value.includes('Popular'))?.value || budgetTiers[3]?.value || budgetTiers[0].value;
 
   const [formData, setFormData] = useState({
     name: '',
@@ -31,25 +34,16 @@ export default function AutoLeadModal() {
   });
 
   useEffect(() => {
-    // Don't trigger popup on admin routes
-    if (pathname?.startsWith('/admin')) {
-      return;
-    }
+    if (pathname?.startsWith('/admin')) return;
 
-    // 24-hour dismissal check
     const DISMISS_KEY = 'ostrune_lead_modal_dismissed_at';
     const lastDismissed = localStorage.getItem(DISMISS_KEY);
     if (lastDismissed) {
       const elapsed = Date.now() - parseInt(lastDismissed, 10);
-      if (elapsed < 24 * 60 * 60 * 1000) {
-        return; // Suppressed for 24 hours
-      }
+      if (elapsed < 24 * 60 * 60 * 1000) return;
     }
 
-    // Session check
-    if (sessionStorage.getItem('hasSeenLeadModal')) {
-      return;
-    }
+    if (sessionStorage.getItem('hasSeenLeadModal')) return;
 
     let triggered = false;
     const triggerModal = () => {
@@ -60,24 +54,16 @@ export default function AutoLeadModal() {
       cleanup();
     };
 
-    // Trigger 1: Fallback timer (25s)
-    const timer = setTimeout(() => {
-      triggerModal();
-    }, 25000);
-
-    // Trigger 2: Exit intent (desktop mouse leaving viewport top)
+    const timer = setTimeout(triggerModal, 32000);
     const handleMouseLeave = (e: MouseEvent) => {
-      if (e.clientY <= 15) {
-        triggerModal();
-      }
+      if (e.clientY <= 12) triggerModal();
     };
     document.addEventListener('mouseleave', handleMouseLeave);
 
-    // Trigger 3: 50% scroll depth
     const handleScroll = () => {
       const scrollY = window.scrollY || document.documentElement.scrollTop;
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0 && scrollY / totalHeight >= 0.5) {
+      if (totalHeight > 0 && scrollY / totalHeight >= 0.6) {
         triggerModal();
       }
     };
@@ -92,16 +78,13 @@ export default function AutoLeadModal() {
     return cleanup;
   }, [pathname]);
 
-  // Keep pre-selected budget tier in sync when user toggles any currency (USD, INR, EUR, GBP, AUD, CAD)
   useEffect(() => {
     Promise.resolve().then(() => {
       setFormData((prev) => ({ ...prev, budget_range: defaultPopularBudget }));
     });
   }, [defaultPopularBudget]);
 
-  if (pathname?.startsWith('/admin')) {
-    return null;
-  }
+  if (pathname?.startsWith('/admin')) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -116,7 +99,7 @@ export default function AutoLeadModal() {
       country: formData.country || 'Global Remote',
       service_interested: formData.service_interested,
       budget_range: formData.budget_range,
-      message: formData.message || 'Auto Popup Strategy Request',
+      message: formData.message || 'Strategy Brief Modal Request',
     });
     setSubmitting(false);
     if (result.success) {
@@ -131,100 +114,92 @@ export default function AutoLeadModal() {
     sessionStorage.setItem('hasSeenLeadModal', 'true');
   };
 
+  const whatsappClean = settings.whatsapp_number.replace(/[^0-9]/g, '');
+  const inputClass =
+    'w-full px-3 py-2 text-xs rounded-[8px] border border-[var(--border-sketch)] bg-[var(--surface-paper)] text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-2 focus:outline-offset-2 focus:outline-[var(--accent-blue)] transition-colors';
+
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
-          {/* Backdrop */}
+        <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 overflow-y-auto">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeModal}
-            className="fixed inset-0 bg-black/80 backdrop-blur-md"
+            className="fixed inset-0 bg-[#2A2A2A]/55 backdrop-blur-sm"
           />
 
-          {/* Modal Container */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            initial={{ opacity: 0, scale: 0.96, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="relative w-full max-w-lg cyber-form-panel overflow-hidden z-10 my-8 backdrop-blur-2xl text-white"
+            exit={{ opacity: 0, scale: 0.96, y: 14 }}
+            transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+            className="relative w-full max-w-lg rounded-[8px] bg-[var(--surface-card)] border-[1.5px] border-[var(--border-strong)] shadow-[8px_8px_0px_var(--border-sketch)] overflow-hidden z-10 my-8"
           >
-            {/* Top Accent Gradient Bar */}
-            <div className="h-1.5 w-full bg-gradient-to-r from-[#FFB800] via-[#00F0FF] to-[#10B981]" />
+            <div
+              className="h-1.5 w-full"
+              style={{ background: 'linear-gradient(90deg, var(--accent-purple), var(--accent-blue), var(--accent-amber))' }}
+            />
 
-            {/* Close Button */}
             <button
+              type="button"
               onClick={closeModal}
-              className="absolute top-4 right-4 p-1.5 rounded-full text-gray-400 hover:text-white hover:bg-white/[0.08] transition-colors z-20"
+              className="absolute top-4 right-4 p-1.5 rounded-[8px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer z-20"
               aria-label="Close popup"
             >
-              <X size={20} />
+              <X size={18} />
             </button>
 
             <div className="p-6 sm:p-7 space-y-5">
               {submitted ? (
-                /* Success State */
-                <div className="py-6 text-center space-y-4">
-                  <div className="w-14 h-14 rounded-full bg-[#10B981]/20 text-[#10B981] mx-auto flex items-center justify-center border border-[#10B981]/30 shadow-[0_0_25px_rgba(16,185,129,0.25)]">
-                    <CheckCircle2 size={32} />
+                <div className="py-4 text-center space-y-4">
+                  <div className="w-12 h-12 rounded-[8px] bg-[var(--accent-teal)]/15 text-[var(--accent-teal)] mx-auto flex items-center justify-center border border-[var(--accent-teal)]">
+                    <CheckCircle2 size={26} />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="text-xl font-black text-white">
-                      Architecture &amp; Scope Request Received
+                    <h3 className="text-xl font-bold text-[var(--ink-primary)]">
+                      Architecture Request Received
                     </h3>
-                    <p className="text-sm text-gray-300 max-w-sm mx-auto font-light">
-                      Our lead technical architect will review your project and transmit a custom dossier and stack scope within 12 hours.
+                    <p className="text-sm text-[var(--ink-secondary)] max-w-sm mx-auto">
+                      Our technical lead will review your brief and respond with a practical scope within 12 hours.
                     </p>
                   </div>
-                  <div className="p-4 bg-white/[0.03] border border-white/[0.08] rounded-2xl text-left space-y-2">
-                    <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#FFB800] uppercase">
-                      <Sparkles size={13} />
-                      <span>Immediate Direct Consultation</span>
-                    </div>
-                    <p className="text-xs text-gray-300 font-light">
-                      Connect directly with engineering leadership on WhatsApp for real-time scope validation and instant quote.
-                    </p>
-                    <a
-                      href="https://wa.me/919943632731?text=Hi%20Ostrune%2C%20I%20just%20submitted%20a%20project%20inquiry%20and%20want%20to%20discuss%20the%20scope."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 bg-[#25D366] text-black rounded-xl text-xs font-bold transition-all shadow-lg shadow-green-500/20 hover:bg-[#20bd5a]"
-                    >
-                      <span>Chat on WhatsApp Now</span>
-                    </a>
-                  </div>
-                  <button
-                    onClick={closeModal}
-                    className="px-6 py-2 bg-white/[0.06] hover:bg-white/[0.1] text-gray-300 hover:text-white rounded-xl text-xs font-bold transition-colors"
+                  <a
+                    href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent('Hi Ostrune, I just submitted a project inquiry and want to discuss the scope.')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 bg-[var(--accent-teal)] text-[#FFFFFF] border-[1.5px] border-[var(--border-strong)] rounded-[8px] text-xs font-semibold hover:brightness-95 transition-all"
                   >
-                    Got It, Close Terminal
+                    <span>Chat on WhatsApp Now</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={closeModal}
+                    className="px-5 py-2 bg-[var(--surface-subtle)] text-[var(--ink-primary)] border border-[var(--border-sketch)] rounded-[8px] text-xs font-semibold cursor-pointer"
+                  >
+                    Close Window
                   </button>
                 </div>
               ) : (
-                /* Form State */
                 <>
-                  {/* Header */}
-                  <div className="space-y-2 text-center sm:text-left">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFB800]/15 text-[#FFB800] border border-[#FFB800]/30 text-xs font-mono font-bold">
-                      <Sparkles size={13} className="animate-pulse text-[#FFB800]" />
-                      <span>FREE ARCHITECTURE &amp; SCOPE REVIEW</span>
-                    </div>
-                    <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
-                      Tell Us What You&apos;re Building — Get Architecture &amp; Quote in 12h
+                  <div className="space-y-2">
+                    <span className="sketch-tape text-[var(--accent-purple)]">
+                      <PenTool size={12} />
+                      <span>Free Architecture &amp; Scope Review</span>
+                    </span>
+                    <h2 className="text-xl sm:text-2xl font-bold text-[var(--ink-primary)] leading-snug">
+                      Sketching a New Build or Redesign? Get a Written Scope in 12h
                     </h2>
-                    <p className="text-xs text-gray-400 font-light leading-relaxed">
-                      Custom websites (any stack), mobile applications (iOS/Android), or predictable lead generation — our lead architects will prepare your scope today.
+                    <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
+                      Custom Next.js websites, mobile apps (iOS/Android), or technical SEO repairs — get direct engineering feedback before committing.
                     </p>
                   </div>
 
-                  {/* Form */}
-                  <form onSubmit={handleSubmit} className="space-y-3.5 pt-1">
+                  <form onSubmit={handleSubmit} className="space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-bold text-gray-300 uppercase mb-1">
+                        <label className="block text-xs font-semibold text-[var(--ink-primary)] mb-1">
                           Your Name *
                         </label>
                         <input
@@ -233,12 +208,12 @@ export default function AutoLeadModal() {
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="e.g. Alex Johnson"
-                          className="w-full px-3 py-2 text-xs rounded-xl border border-white/[0.1] text-white placeholder-gray-500 focus:outline-none focus:border-[#FFB800] focus:ring-1 focus:ring-[#FFB800]/40 bg-white/[0.04] transition-colors"
+                          className={inputClass}
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-gray-300 uppercase mb-1">
+                        <label className="block text-xs font-semibold text-[var(--ink-primary)] mb-1">
                           Email Address *
                         </label>
                         <input
@@ -247,14 +222,14 @@ export default function AutoLeadModal() {
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="alex@company.com"
-                          className="w-full px-3 py-2 text-xs rounded-xl border border-white/[0.1] text-white placeholder-gray-500 focus:outline-none focus:border-[#FFB800] focus:ring-1 focus:ring-[#FFB800]/40 bg-white/[0.04] transition-colors"
+                          className={inputClass}
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-bold text-gray-300 uppercase mb-1">
+                        <label className="block text-xs font-semibold text-[var(--ink-primary)] mb-1">
                           WhatsApp / Phone *
                         </label>
                         <input
@@ -262,47 +237,43 @@ export default function AutoLeadModal() {
                           required
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          placeholder="Your WhatsApp number (with country code)"
-                          className="w-full px-3 py-2 text-xs rounded-xl border border-white/[0.1] text-white placeholder-gray-500 focus:outline-none focus:border-[#FFB800] focus:ring-1 focus:ring-[#FFB800]/40 bg-white/[0.04] transition-colors"
+                          placeholder="+1 / +91 number"
+                          className={inputClass}
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-gray-300 uppercase mb-1">
+                        <label className="block text-xs font-semibold text-[var(--ink-primary)] mb-1">
                           Service Interested *
                         </label>
                         <select
                           required
                           value={formData.service_interested}
                           onChange={(e) => setFormData({ ...formData, service_interested: e.target.value })}
-                          className="w-full px-3 py-2 text-xs rounded-xl border border-white/[0.1] text-white bg-[#101322] focus:outline-none focus:border-[#FFB800] transition-colors"
+                          className={inputClass}
                         >
                           <option value="" disabled>Select a Service *</option>
-                          <option value="Custom Website Development">Custom Website (Any Tech Stack: Next.js/React/Node/Python)</option>
-                          <option value="Mobile App Development">Mobile App Development (iOS &amp; Android)</option>
-                          <option value="Predictable Lead Generation">Predictable B2B &amp; E-Commerce Lead Generation</option>
-                          <option value="Website Speed Upgrade">Old Website Speed &amp; 100/100 Core Web Vitals</option>
-                          <option value="Technical SEO & Ads">Technical SEO, Meta &amp; LinkedIn Ads</option>
+                          <option value="Custom Website Development">Custom Website (Next.js / React / Node)</option>
+                          <option value="Mobile App Development">Mobile App Development (iOS & Android)</option>
+                          <option value="Predictable Lead Generation">B2B & E-Commerce Lead Generation</option>
+                          <option value="Website Speed Upgrade">Old Website Speed & Core Web Vitals</option>
+                          <option value="Technical SEO & Ads">Technical SEO, Meta & LinkedIn Ads</option>
                         </select>
                       </div>
                     </div>
 
-                    {/* Budget Range UI with Currency Switcher */}
-                    <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <label className="text-[11px] font-bold text-gray-200 uppercase flex items-center gap-1.5">
-                          <div className="w-4 h-4 rounded bg-[#FFB800]/20 text-[#FFB800] flex items-center justify-center font-bold text-[10px] shrink-0 border border-[#FFB800]/40">
-                            <DollarSign size={11} className="stroke-[2.5]" />
-                          </div>
-                          <span>Budget Allocation ({activeCurrencyConfig.code} {activeCurrencyConfig.symbol})</span>
+                    <div className="p-3 rounded-[8px] bg-[var(--surface-subtle)] border border-dashed border-[var(--border-sketch)] space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <label className="text-xs font-semibold text-[var(--ink-primary)] flex items-center gap-1">
+                          <DollarSign size={13} className="text-[var(--accent-amber)]" />
+                          <span>Budget ({activeCurrencyConfig.code})</span>
                         </label>
                         <CurrencySelector />
                       </div>
-
                       <select
                         value={formData.budget_range}
                         onChange={(e) => setFormData({ ...formData, budget_range: e.target.value })}
-                        className="w-full px-3 py-2 text-xs rounded-xl border border-white/[0.1] text-white bg-[#101322] font-bold focus:outline-none focus:border-[#FFB800] transition-colors font-mono cursor-pointer"
+                        className={`${inputClass} font-mono-stats font-semibold cursor-pointer`}
                       >
                         {budgetTiers.map((tier) => (
                           <option key={tier.value} value={tier.value}>
@@ -315,30 +286,17 @@ export default function AutoLeadModal() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full py-3 bg-gradient-to-r from-[#FFB800] to-[#FF9500] hover:from-[#FF9500] hover:to-[#FFB800] text-black font-black rounded-xl text-xs flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(255,184,0,0.25)] transition-all disabled:opacity-50 cursor-pointer"
+                      className="w-full py-3 bg-[var(--accent-purple)] text-[#FFFFFF] font-semibold rounded-[8px] text-sm border-[1.5px] border-[var(--border-strong)] shadow-[3px_3px_0px_var(--border-strong)] hover:brightness-95 active:translate-y-[-1px] flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
                     >
-                      {submitting ? (
-                        <span>Submitting Proposal Request...</span>
-                      ) : (
-                        <>
-                          <span>Get Free Proposal & Strategy Call</span>
-                          <Send size={14} />
-                        </>
-                      )}
+                      <span>{submitting ? 'Submitting Request...' : 'Get Free Proposal & Scope'}</span>
+                      <Send size={14} />
                     </button>
                   </form>
 
-                  {/* Trust Footer Badges */}
-                  <div className="pt-2 flex items-center justify-between text-[11px] text-gray-400 font-medium border-t border-white/[0.08]">
-                    <span className="flex items-center gap-1">
-                      <Clock size={12} className="text-[#FFB800]" /> Fast Turnaround
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <ShieldCheck size={12} className="text-[#00F0FF]" /> No Obligation
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <CheckCircle2 size={12} className="text-[#10B981]" /> 100% Confidential
-                    </span>
+                  <div className="pt-2 flex items-center justify-between text-xs text-[var(--ink-muted)] border-t border-dashed border-[var(--border-sketch)]">
+                    <span className="flex items-center gap-1"><Clock size={12} className="text-[var(--accent-amber)]" /> 12h Reply</span>
+                    <span className="flex items-center gap-1"><ShieldCheck size={12} className="text-[var(--accent-blue)]" /> No Obligation</span>
+                    <span className="flex items-center gap-1"><CheckCircle2 size={12} className="text-[var(--accent-teal)]" /> Direct Lead Review</span>
                   </div>
                 </>
               )}

@@ -1,252 +1,214 @@
 'use client';
 
 import React from 'react';
-import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowRight, User, Globe, Zap, Clock, ShieldCheck, Sparkles, Code2, Cpu, Rocket } from 'lucide-react';
-import GradientText from '@/components/ui/GradientText';
+import { motion } from 'framer-motion';
+import { ArrowRight, User, Globe, Clock, ShieldCheck, Code2, Cpu, Rocket } from 'lucide-react';
 import { useTeamMembers } from '@/lib/useSiteData';
-
-const Globe3DCanvas = dynamic(() => import('@/components/3d/Globe3DCanvas'), {
-  ssr: false,
-  loading: () => (
-    <div className="w-full h-[400px] flex items-center justify-center">
-      <div className="w-20 h-20 rounded-full border-2 border-dashed border-[#FFB800] animate-spin" />
-    </div>
-  ),
-});
+import { DoodleWorldSketch, DoodleUnderline } from '@/components/doodle/DoodleIcons';
+import Button from '@/components/ui/Button';
 
 export default function AboutClient() {
   const { teamMembers } = useTeamMembers();
 
   return (
-    <div className="pt-32 pb-24 bg-[#05060A] text-white space-y-24 min-h-screen relative overflow-hidden">
-      {/* Background Atmosphere */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#FFB800]/10 blur-[180px] pointer-events-none" />
-      <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-[#00F0FF]/5 blur-[160px] pointer-events-none" />
+    <div style={{ paddingBlock: 'clamp(3.5rem, 7vw, 6.5rem)' }} className="space-y-20">
+      {/* 1. Asymmetric Intro Header */}
+      <section className="max-w-[1280px] mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div className="lg:col-span-8 space-y-5">
+            <span className="sketch-tape text-[var(--accent-purple)]">
+              Studio Philosophy
+            </span>
+            <h1 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-bold tracking-tight text-[var(--ink-primary)] leading-[1.12]">
+              Built by engineers who{' '}
+              <span className="relative inline-block text-[var(--accent-purple)]">
+                sketch first
+                <DoodleUnderline color="var(--accent-purple)" className="absolute left-0 -bottom-2 w-full h-3" />
+              </span>{' '}
+              and ship fast.
+            </h1>
+            <p className="text-base sm:text-lg text-[var(--ink-secondary)] prose-measure">
+              Ostrune started with a practical observation: slow websites and overcomplicated agency retainers hold back growing businesses. We keep teams small, senior, and directly connected to the founders we build for.
+            </p>
+          </div>
 
-      {/* 1. Monumental Hero Manifesto */}
-      <div className="max-w-4xl mx-auto text-center px-4 space-y-5 relative z-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] text-[#FFB800] text-xs font-mono font-bold border border-white/[0.1] shadow-xs">
-          <span className="w-2 h-2 rounded-full bg-[#10B981] animate-ping" />
-          <span>Agency Ethos &amp; Technical Philosophy</span>
+          <div className="lg:col-span-4 sketch-card p-5 space-y-2">
+            <div className="font-mono-stats text-xs uppercase text-[var(--ink-muted)]">
+              Operating Rule
+            </div>
+            <p className="text-sm font-medium text-[var(--ink-primary)]">
+              Direct Git commits, clear written scopes in 12 hours, and full code ownership for every client.
+            </p>
+          </div>
         </div>
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-[-0.035em] leading-[1.08]">
-          Built By Engineers.{' '}
-          <br className="hidden sm:inline" />
-          <span className="font-serif italic font-normal text-[#FFB800]">Focused On Pure Velocity.</span>
-        </h1>
-        <p className="text-base sm:text-lg text-neutral-300 max-w-2xl mx-auto font-normal leading-relaxed">
-          Ostrune was founded on a simple premise: traditional agency models are broken. We deliver bespoke software engineering, sub-second speed overhauls, and high-ROAS marketing funnels with zero bloated overhead.
-        </p>
-      </div>
+      </section>
 
-      {/* 2. Flagship 3D Global Delivery Network */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 relative z-10">
-        <div className="cyber-glass rounded-3xl p-6 sm:p-10 border border-white/10 shadow-[0_16px_50px_rgba(0,0,0,0.6)]">
+      {/* 2. Global Sketch Collaboration Map (Replaces heavy 3D Globe) */}
+      <section className="max-w-[1280px] mx-auto px-6">
+        <div className="sketch-offset-box p-6 sm:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
-            {/* Left Column: Collaboration & Principles */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] text-[#00F0FF] text-xs font-mono font-bold border border-white/[0.1]">
+            <div className="lg:col-span-5 space-y-5">
+              <span className="sketch-tape text-[var(--accent-blue)]">
                 <Globe size={13} />
-                <span>Global Client Collaboration</span>
-              </div>
-
-              <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-snug">
-                Building Websites for <GradientText>Clients Worldwide</GradientText>
+                <span>Global Collaboration</span>
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] tracking-tight">
+                Shipping software across time zones without communication fog
               </h2>
-
-              <p className="text-sm text-neutral-300 leading-relaxed">
-                We collaborate with business owners, growing startups, and brands across the globe. From bespoke custom code to Shopify, WordPress, and Wix, our workflow is built for direct communication, fast delivery, and measurable growth.
+              <p className="text-sm sm:text-base text-[var(--ink-secondary)]">
+                From Next.js web applications to Shopify, WordPress, and mobile MVPs, our workflow matches US, UK, European, APAC, and Indian working windows cleanly.
               </p>
 
-              <div className="space-y-3 pt-2 font-mono">
-                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] text-xs space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-white flex items-center gap-2">
-                      <span className="text-base">🌐</span>
-                      <span>Flexible Time Zone Overlap</span>
-                    </span>
-                    <span className="text-[#10B981] font-bold bg-[#10B981]/15 px-2 py-0.5 rounded text-[11px] border border-[#10B981]/30">
-                      Worldwide
-                    </span>
+              <div className="space-y-3 pt-1">
+                <div className="p-4 rounded-[8px] border border-dashed border-[var(--border-sketch)] bg-[var(--surface-subtle)] space-y-1">
+                  <div className="flex items-center justify-between text-xs font-mono-stats font-bold">
+                    <span className="text-[var(--ink-primary)]">Time Zone Overlap</span>
+                    <span className="text-[var(--accent-teal)]">Worldwide</span>
                   </div>
-                  <p className="text-[11px] text-neutral-400 font-sans leading-normal pl-6">
-                    We schedule calls, sprint reviews, and async updates to align comfortably with your working day.
+                  <p className="text-xs text-[var(--ink-secondary)]">
+                    Scheduled review windows paired with daily async preview links.
                   </p>
                 </div>
-
-                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] text-xs space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-white flex items-center gap-2">
-                      <span className="text-base">💬</span>
-                      <span>Direct Developer Communication</span>
-                    </span>
-                    <span className="text-[#00F0FF] font-bold bg-[#00F0FF]/15 px-2 py-0.5 rounded text-[11px] border border-[#00F0FF]/30">
-                      Direct Access
-                    </span>
+                <div className="p-4 rounded-[8px] border border-dashed border-[var(--border-sketch)] bg-[var(--surface-subtle)] space-y-1">
+                  <div className="flex items-center justify-between text-xs font-mono-stats font-bold">
+                    <span className="text-[var(--ink-primary)]">Direct Engineering Desk</span>
+                    <span className="text-[var(--accent-purple)]">Zero Layers</span>
                   </div>
-                  <p className="text-[11px] text-neutral-400 font-sans leading-normal pl-6">
-                    No middlemen or junior account managers playing telephone. You speak directly with the engineers building your site.
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] text-xs space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-white flex items-center gap-2">
-                      <span className="text-base">🎯</span>
-                      <span>Weekly Live Staging Demos</span>
-                    </span>
-                    <span className="text-[#FFB800] font-bold bg-[#FFB800]/15 px-2 py-0.5 rounded text-[11px] border border-[#FFB800]/30">
-                      Zero Surprises
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-neutral-400 font-sans leading-normal pl-6">
-                    Inspect your live development site every week, test features on mobile, and provide immediate feedback.
+                  <p className="text-xs text-[var(--ink-secondary)]">
+                    Speak directly with the developer committing your features and fixes.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Interactive 3D WebGL Earth */}
-            <div className="lg:col-span-7 relative min-h-[440px] sm:min-h-[500px] flex items-center justify-center bg-gradient-to-b from-[#0A0E1F]/90 via-[#060914]/95 to-[#03050C] rounded-2xl border border-white/[0.14] overflow-hidden shadow-[inset_0_0_80px_rgba(0,240,255,0.08),0_10px_40px_rgba(0,0,0,0.6)]">
-              {/* Soft ambient backlight bloom behind globe */}
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,240,255,0.12),rgba(255,184,0,0.06)_40%,transparent_70%)] pointer-events-none" />
-              <Globe3DCanvas />
+            <div className="lg:col-span-7 rounded-[8px] border border-[var(--border-sketch)] bg-[var(--surface-paper)] p-4 sm:p-6">
+              <DoodleWorldSketch />
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* 3. The 3 Technical Pillars */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 relative z-10">
-        <div className="text-center max-w-xl mx-auto mb-10 space-y-2">
-          <span className="text-xs font-mono font-bold text-[#FFB800] uppercase tracking-wider">
-            Execution Standards
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-            Our Core Principles
+      {/* 3. Asymmetric Pillars (No 3-Equal-Columns) */}
+      <section className="max-w-[1280px] mx-auto px-6 space-y-8">
+        <div className="space-y-2 max-w-xl">
+          <span className="sketch-tape text-[var(--accent-teal)]">Standards</span>
+          <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink-primary)]">
+            How every sprint stays predictable
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="cyber-glass rounded-3xl p-6 sm:p-8 border border-white/10 hover:border-[#FFB800]/40 transition-all space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#FFB800]/15 text-[#FFB800] border border-[#FFB800]/30 flex items-center justify-center font-bold">
-              <Code2 size={24} />
-            </div>
-            <h3 className="text-xl font-black text-white">01 / Any Modern Tech or CMS</h3>
-            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-              From bespoke Next.js and React web applications to easily managed stores on Shopify, WordPress, and Wix, we choose the right technology for your specific goals and budget.
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div className="md:col-span-7 sketch-card p-6 sm:p-7 space-y-3">
+            <Code2 size={22} className="text-[var(--accent-purple)]" />
+            <h3 className="text-xl font-bold text-[var(--ink-primary)]">Clean Code &amp; Sub-Second Speed</h3>
+            <p className="text-sm sm:text-base text-[var(--ink-secondary)] prose-measure">
+              We profile Largest Contentful Paint, eliminate unused JavaScript, and structure PostgreSQL schemas carefully so products stay maintainable long after handover.
             </p>
           </div>
-
-          <div className="cyber-glass rounded-3xl p-6 sm:p-8 border border-white/10 hover:border-[#00F0FF]/40 transition-all space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#00F0FF]/15 text-[#00F0FF] border border-[#00F0FF]/30 flex items-center justify-center font-bold">
-              <Rocket size={24} />
-            </div>
-            <h3 className="text-xl font-black text-white">02 / Fast Turnaround &amp; Agile Sprints</h3>
-            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-              Why wait 3 to 6 months for a website launch? Our modular architecture allows us to build, QA, and deploy full production-ready platforms in two-week agile sprints.
+          <div className="md:col-span-5 sketch-card p-6 sm:p-7 space-y-3">
+            <Clock size={22} className="text-[var(--accent-amber)]" />
+            <h3 className="text-xl font-bold text-[var(--ink-primary)]">Short Milestone Cycles</h3>
+            <p className="text-sm text-[var(--ink-secondary)]">
+              Fast 5–14 day sprints with live staging deployments so progress stays measurable every week.
             </p>
           </div>
-
-          <div className="cyber-glass rounded-3xl p-6 sm:p-8 border border-white/10 hover:border-[#10B981]/40 transition-all space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30 flex items-center justify-center font-bold">
-              <ShieldCheck size={24} />
-            </div>
-            <h3 className="text-xl font-black text-white">03 / 100% Code Ownership &amp; Transparency</h3>
-            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-              You receive full administrative access and 100% ownership of your codebase, domains, and design files upon launch. No proprietary lock-ins or surprise fees.
+          <div className="md:col-span-5 sketch-card p-6 sm:p-7 space-y-3">
+            <ShieldCheck size={22} className="text-[var(--accent-teal)]" />
+            <h3 className="text-xl font-bold text-[var(--ink-primary)]">Full Ownership</h3>
+            <p className="text-sm text-[var(--ink-secondary)]">
+              Every Git commit, domain record, and Supabase project stays cleanly under your organization.
+            </p>
+          </div>
+          <div className="md:col-span-7 sketch-card p-6 sm:p-7 space-y-3">
+            <Cpu size={22} className="text-[var(--accent-blue)]" />
+            <h3 className="text-xl font-bold text-[var(--ink-primary)]">Built for Search &amp; Acquisition</h3>
+            <p className="text-sm sm:text-base text-[var(--ink-secondary)] prose-measure">
+              Technical SEO schemas, Core Web Vitals optimization, and clean conversion tracking ship alongside your UI rather than as an afterthought.
             </p>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* 4. Leadership & Architects */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-10 relative z-10">
-        <div className="text-center space-y-2 max-w-xl mx-auto">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] text-[#FFB800] text-xs font-mono font-bold border border-white/[0.1]">
-            <Sparkles size={13} />
-            <span>Senior Architecture</span>
+      {/* 4. Team Members from Supabase */}
+      <section className="max-w-[1280px] mx-auto px-6 space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <span className="sketch-tape text-[var(--accent-amber)]">People</span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink-primary)]">
+              The Engineers Behind Ostrune
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-            Meet the Growth <GradientText>Architects</GradientText>
-          </h2>
-          <p className="text-sm text-neutral-400">
-            Engineers and growth strategists building scalable software and high-converting campaigns.
-          </p>
+          <Button variant="primary" size="md" href="/contact">
+            <span>Work With Us</span>
+            <ArrowRight size={15} />
+          </Button>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-6 max-w-4xl mx-auto">
-          {teamMembers.map((member) => (
-            <div
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {teamMembers.map((member, idx) => (
+            <motion.div
               key={member.id}
-              className="cyber-glass rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-[#FFB800]/40 transition-all w-full sm:w-[360px] space-y-4 group"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: idx * 0.1 }}
+              className="sketch-card p-6 flex flex-col sm:flex-row gap-5 items-start"
             >
-              <div className="flex items-start justify-between gap-4">
-                <div className="relative w-20 h-20 rounded-2xl overflow-hidden bg-neutral-900 border border-white/10 shrink-0">
-                  {member.profile_image_url ? (
-                    <Image
-                      src={member.profile_image_url}
-                      alt={member.name}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[#FFB800] bg-white/[0.05]">
-                      <User size={28} />
-                    </div>
+              <div className="w-20 h-20 rounded-[8px] overflow-hidden border border-[var(--border-strong)] bg-[var(--surface-subtle)] shrink-0 flex items-center justify-center">
+                {member.profile_image_url ? (
+                  <Image
+                    src={member.profile_image_url}
+                    alt={member.name}
+                    width={80}
+                    height={80}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <User size={28} className="text-[var(--ink-muted)]" />
+                )}
+              </div>
+
+              <div className="space-y-1.5 flex-1">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-lg font-bold text-[var(--ink-primary)]">{member.name}</h3>
+                  {member.badge && (
+                    <span className="font-mono-stats text-[11px] font-semibold px-2 py-0.5 rounded-[6px] bg-[var(--surface-subtle)] border border-[var(--border-sketch)] text-[var(--accent-purple)]">
+                      {member.badge}
+                    </span>
                   )}
                 </div>
-
-                <span className="text-[10px] font-mono font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-[#FFB800]/15 text-[#FFB800] border border-[#FFB800]/30">
-                  {member.badge || 'LEAD ARCHITECT'}
-                </span>
+                <div className="text-sm font-medium text-[var(--accent-blue)]">{member.role}</div>
+                {member.location && (
+                  <div className="text-xs font-mono-stats text-[var(--ink-muted)]">{member.location}</div>
+                )}
+                {member.bio && (
+                  <p className="text-sm text-[var(--ink-secondary)] pt-1">{member.bio}</p>
+                )}
               </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-white group-hover:text-[#FFB800] transition-colors">
-                  {member.name}
-                </h3>
-                <p className="text-xs font-mono font-semibold text-[#00F0FF] mt-0.5">{member.role}</p>
-                <div className="inline-flex items-center gap-1.5 text-xs text-neutral-400 mt-2 font-mono">
-                  <Globe size={13} className="text-[#3B82F6]" />
-                  <span>{member.location}</span>
-                </div>
-              </div>
-
-              {member.bio && (
-                <p className="text-xs text-neutral-400 leading-relaxed border-t border-white/[0.08] pt-3">
-                  {member.bio}
-                </p>
-              )}
-            </div>
+            </motion.div>
           ))}
         </div>
-      </div>
+      </section>
 
-      {/* 5. Final Dispatch CTA */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 relative z-10 text-center">
-        <div className="cyber-glass-glow rounded-3xl p-10 sm:p-14 space-y-6 max-w-3xl mx-auto border border-[#FFB800]/30">
-          <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-            Ready to Build or Upgrade Your Website?
-          </h2>
-          <p className="text-sm sm:text-base text-neutral-300 max-w-lg mx-auto">
-            Book a quick 15-minute consultation with our engineering team to discuss your project requirements, technology options, and receive a free transparent quote.
-          </p>
-          <div className="pt-2">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-black bg-gradient-to-r from-[#FFB800] to-[#FF9500] text-black shadow-[0_0_30px_rgba(255,184,0,0.4)] hover:shadow-[0_0_45px_rgba(255,184,0,0.6)] hover:scale-105 active:scale-95 transition-all"
-            >
-              <span>Get a Free Consultation &amp; Quote</span>
-              <ArrowRight size={17} />
-            </Link>
+      {/* CTA Note */}
+      <section className="max-w-[1280px] mx-auto px-6">
+        <div className="sketch-offset-box p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-xs font-mono-stats font-bold text-[var(--accent-teal)] uppercase">
+              <Rocket size={14} />
+              <span>Ready to collaborate?</span>
+            </div>
+            <h3 className="text-2xl font-bold text-[var(--ink-primary)]">
+              Send your brief for a written scope &amp; timeline
+            </h3>
           </div>
+          <Button variant="primary" size="lg" href="/contact">
+            <span>Start a Conversation</span>
+            <ArrowRight size={16} />
+          </Button>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

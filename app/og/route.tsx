@@ -2,15 +2,14 @@ import { ImageResponse } from 'next/og';
 import type { NextRequest } from 'next/server';
 import { getSiteName } from '@/lib/seo';
 
-// Explicit nodejs runtime: Windows + Turbopack dev builds can fail to "pipe"
-// ImageResponse streams when running on the default edge runtime.
 export const runtime = 'nodejs';
 
-// Brand colors used elsewhere in the design system.
-const DARK = '#1C1C1C';
-const YELLOW = '#FFD21E';
-const ORANGE = '#FF9D00';
-const MUTED = '#94A3B8';
+const PAPER = '#FFFFFF';
+const INK = '#2A2A2A';
+const PURPLE = '#9B59B6';
+const AMBER = '#F39C12';
+const TEAL = '#1ABC9C';
+const MUTED = '#5A626A';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
@@ -19,14 +18,9 @@ export async function GET(request: NextRequest) {
   const type = searchParams.get('type') || 'website';
   const siteName = getSiteName();
 
-  const highlightFirstWords = (text: string, words = 3) => {
-    const parts = text.split(' ');
-    const head = parts.slice(0, words).join(' ');
-    const tail = parts.slice(words).join(' ');
-    return { head, tail };
-  };
-
-  const { head, tail } = highlightFirstWords(title);
+  const parts = title.split(' ');
+  const head = parts.slice(0, 3).join(' ');
+  const tail = parts.slice(3).join(' ');
 
   return new ImageResponse(
     (
@@ -37,15 +31,16 @@ export async function GET(request: NextRequest) {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: DARK,
+          backgroundColor: PAPER,
           backgroundImage:
-            'radial-gradient(circle at 20% 0%, rgba(255,210,30,0.25) 0%, transparent 45%), radial-gradient(circle at 90% 100%, rgba(79,70,229,0.35) 0%, transparent 50%)',
-          padding: '64px 72px',
-          color: '#FFFFFF',
+            'radial-gradient(rgba(149,165,166,0.35) 1.5px, transparent 1.5px)',
+          backgroundSize: '28px 28px',
+          padding: '56px 68px',
+          color: INK,
           fontFamily: 'sans-serif',
+          border: `10px solid ${INK}`,
         }}
       >
-        {/* Header: site name top-left + type badge */}
         <div
           style={{
             display: 'flex',
@@ -55,90 +50,77 @@ export async function GET(request: NextRequest) {
             width: '100%',
           }}
         >
-          <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 14 }}>
             <div
               style={{
-                width: 36,
-                height: 36,
+                width: 42,
+                height: 42,
                 borderRadius: 10,
-                backgroundColor: YELLOW,
+                backgroundColor: PAPER,
+                border: `3px solid ${INK}`,
+                boxShadow: `4px 4px 0px ${AMBER}`,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: 18,
+                fontSize: 22,
                 fontWeight: 800,
-                color: DARK,
+                color: INK,
               }}
             >
               O
             </div>
-            <div style={{ fontSize: 30, fontWeight: 700, letterSpacing: 1 }}>
-              {siteName.toUpperCase()}
+            <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: -0.5 }}>
+              {siteName}
             </div>
           </div>
           <div
             style={{
-              fontSize: 20,
-              fontWeight: 600,
-              color: YELLOW,
+              fontSize: 16,
+              fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: 2,
-              border: `2px solid ${YELLOW}`,
-              borderRadius: 999,
-              padding: '8px 20px',
+              padding: '8px 18px',
+              borderRadius: 8,
+              border: `2px dashed ${PURPLE}`,
+              color: PURPLE,
+              backgroundColor: '#F9F3FC',
             }}
           >
             {type}
           </div>
         </div>
 
-        {/* Center: title + description */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: '92%' }}>
+          <div style={{ fontSize: 54, fontWeight: 800, lineHeight: 1.15, letterSpacing: -1 }}>
+            <span style={{ color: PURPLE }}>{head} </span>
+            <span style={{ color: INK }}>{tail}</span>
+          </div>
+          {description ? (
+            <div style={{ fontSize: 24, color: MUTED, lineHeight: 1.4, maxWidth: '88%' }}>
+              {description.slice(0, 145)}
+            </div>
+          ) : null}
+        </div>
+
         <div
           style={{
             display: 'flex',
-            flexDirection: 'column',
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
             width: '100%',
+            borderTop: '2px dashed #D8DFE4',
+            paddingTop: 22,
+            fontSize: 18,
+            fontWeight: 600,
+            color: MUTED,
           }}
         >
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              fontSize: 76,
-              lineHeight: 1.05,
-              fontWeight: 800,
-              color: '#FFFFFF',
-              maxWidth: 1050,
-            }}
-          >
-            <span>
-              {head && (
-                <>
-                  {head}
-                  {tail ? ' ' : ''}
-                </>
-              )}
-              {tail && <span style={{ color: YELLOW }}>{tail}</span>}
-              {!tail && <span style={{ color: YELLOW }}>.</span>}
-            </span>
-          </div>
-          {description && (
-            <div style={{ fontSize: 30, color: MUTED, marginTop: 24, lineHeight: 1.4, maxWidth: 1000 }}>
-              {description}
-            </div>
-          )}
-        </div>
-
-        {/* Footer */}
-        <div style={{ fontSize: 18, color: '#CBD5E1', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          <span style={{ width: 10, height: 10, borderRadius: 999, backgroundColor: YELLOW }} />
-          {siteName} — Web Development, SEO & Performance Growth
+          <div>Custom Web Engineering • Mobile Apps • Technical SEO</div>
+          <div style={{ color: TEAL, fontWeight: 800 }}>ostrune.netlify.app</div>
         </div>
       </div>
     ),
-    {
-      width: 1200,
-      height: 630,
-    }
+    { width: 1200, height: 630 }
   );
 }

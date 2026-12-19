@@ -20,23 +20,23 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const baseStyles =
-    'inline-flex items-center justify-center font-bold tracking-tight transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98] select-none';
+    'inline-flex items-center justify-center font-semibold tracking-tight rounded-[8px] transition-all duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-purple)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:translate-y-[-1px] select-none';
 
   const sizeStyles = {
-    sm: 'text-xs px-3.5 py-1.5 rounded-xl gap-1.5 shadow-xs min-h-[34px]',
-    md: 'text-sm px-5 py-2.5 rounded-xl gap-2 shadow-sm min-h-[44px]',
-    lg: 'text-base px-7 py-3.5 rounded-2xl gap-2.5 shadow-lg min-h-[50px]',
+    sm: 'text-xs px-3.5 py-2 gap-1.5 min-h-[36px]',
+    md: 'text-sm px-5 py-3 gap-2 min-h-[44px]',
+    lg: 'text-base px-6 py-3.5 gap-2.5 min-h-[48px]',
   };
 
   const variantStyles = {
     primary:
-      'btn-shimmer-effect bg-gradient-to-r from-[#FFB800] via-[#FFD21E] to-[#FF9500] text-black font-extrabold hover:shadow-[0_0_30px_rgba(255,184,0,0.45)] hover:-translate-y-0.5 border border-[#FFB800]/60',
+      'bg-[var(--accent-purple)] text-[#FFFFFF] border-[1.5px] border-[var(--border-strong)] shadow-[3px_3px_0px_var(--border-strong)] hover:brightness-95 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_var(--border-strong)]',
     secondary:
-      'btn-secondary bg-white/[0.05] text-white border border-white/[0.12] hover:bg-white/[0.1] hover:border-[#FFB800]/50 hover:shadow-[0_0_20px_rgba(255,184,0,0.15)] hover:-translate-y-0.5 backdrop-blur-md',
+      'bg-[var(--surface-card)] text-[var(--ink-primary)] border-[1.5px] border-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] hover:-translate-y-0.5',
     ghost:
-      'text-gray-300 hover:text-white hover:bg-white/[0.06]',
+      'text-[var(--ink-secondary)] border border-transparent hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]',
     featured:
-      'cyber-glass text-white border border-[#FFB800]/40 hover:border-[#FFB800] hover:shadow-[0_0_25px_rgba(255,184,0,0.25)] hover:-translate-y-0.5',
+      'bg-[var(--ink-primary)] text-[var(--surface-primary)] border-[1.5px] border-[var(--ink-primary)] shadow-[3px_3px_0px_var(--accent-amber)] hover:opacity-90 hover:-translate-y-0.5',
   };
 
   const combinedClasses = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;

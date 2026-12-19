@@ -14,10 +14,9 @@ export default function WhatsAppFloatingButton() {
     return null;
   }
 
-  const activeSettings = settings;
-  const phoneNumber = activeSettings.whatsapp_number.replace(/[^0-9]/g, '');
+  const phoneNumber = settings.whatsapp_number.replace(/[^0-9]/g, '');
   const message = encodeURIComponent(
-    `Hi ${activeSettings.brand_name || 'Ostrune'}! I would like to book a strategy call for my project.`
+    `Hi ${settings.brand_name || 'Ostrune'}! I would like to discuss a project.`
   );
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
 
@@ -26,18 +25,15 @@ export default function WhatsAppFloatingButton() {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      initial={{ scale: 0, opacity: 0 }}
+      initial={{ scale: 0.8, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.95 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-      className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-[0_8px_30px_rgba(37,211,102,0.4)] hover:shadow-[0_12px_36px_rgba(37,211,102,0.6)] transition-all group"
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.96 }}
+      transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+      className="fixed bottom-6 right-6 z-[200] w-12 h-12 rounded-[8px] bg-[var(--accent-teal)] text-[#FFFFFF] border-[1.5px] border-[var(--border-strong)] shadow-[3px_3px_0px_var(--border-strong)] flex items-center justify-center hover:brightness-95 transition-all"
       aria-label="Chat on WhatsApp"
     >
-      <div className="relative flex items-center justify-center">
-        <WhatsAppIcon size={24} fill="white" />
-        <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-white rounded-full animate-ping" />
-      </div>
+      <WhatsAppIcon size={22} fill="white" />
     </motion.a>
   );
 }

@@ -24,7 +24,7 @@ import {
 const homeUrl = getSiteUrl();
 const siteName = getSiteName();
 const tagline = getDefaultTagline();
-const homeTitle = `${siteName} — Custom Websites, Mobile Apps & Lead Generation Agency`;
+const homeTitle = `${siteName} — Custom Websites, Mobile Apps & Technical SEO`;
 const homeOgUrl = getOgImageUrl({ title: homeTitle, description: tagline, type: 'website' });
 
 export const metadata: Metadata = {
@@ -48,49 +48,46 @@ export const metadata: Metadata = {
   robots: seoRobots(),
 };
 
-export const revalidate = 60; // Refresh data every minute
+export const revalidate = 60;
 
 export default async function HomePage() {
   const homeSchema = [
     webPageSchema({ url: homeUrl, name: homeTitle, description: tagline }),
-    breadcrumbListSchema([
-      { name: 'Home', item: homeUrl },
-    ]),
+    breadcrumbListSchema([{ name: 'Home', item: homeUrl }]),
   ];
 
   const projects = await getPortfolioProjects();
   const testimonials = await getTestimonials();
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-[100dvh]">
       <JsonLd data={homeSchema} />
-      {/* 1. HERO SECTION */}
+
       <HeroSection />
 
-      {/* 2. TRUSTED-BY MARQUEE */}
       <LogoMarquee />
 
-      {/* 3. SERVICES BENTO GRID */}
       <ServicesBentoSection />
 
-      {/* 4. WHY CHOOSE US BENTO GRID */}
       <WhyChooseUsSection />
 
-      {/* 5. PORTFOLIO PREVIEW STAGGERED GRID */}
       <PortfolioPreviewSection projects={projects} />
 
-      {/* 6. PROCESS TIMELINE */}
-      <section className="py-20 bg-[#05060A] border-t border-white/[0.08] relative overflow-hidden text-white">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 relative z-10">
-          <div className="max-w-3xl mx-auto text-center mb-12 space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/[0.04] text-[#FFB800] text-xs font-mono font-bold border border-white/[0.1]">
-              <span>Agile Engineering Pipeline</span>
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
-              Our Async <span className="text-[#FFB800]">Execution Sprint</span>
+      {/* Execution Sprint Process */}
+      <section
+        className="border-t border-dashed border-[var(--border-sketch)] bg-[var(--surface-paper)]"
+        style={{ paddingBlock: 'clamp(4rem, 8vw, 8rem)' }}
+      >
+        <div className="max-w-[1280px] mx-auto px-6 space-y-10">
+          <div className="max-w-2xl space-y-3">
+            <span className="sketch-tape text-[var(--accent-blue)]">
+              Sprint Roadmap
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--ink-primary)]">
+              Four clear stages from sketch to live URL
             </h2>
-            <p className="text-sm sm:text-base text-neutral-400">
-              A disciplined four-stage pipeline built for seamless time-zone overlap, rapid delivery, and transparent daily code drops.
+            <p className="text-base text-[var(--ink-secondary)] prose-measure">
+              A disciplined four-step pipeline built for time-zone flexibility, clean commits, and rapid weekly progress.
             </p>
           </div>
 
@@ -98,10 +95,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 7. TESTIMONIALS CAROUSEL */}
       <TestimonialsCarousel testimonials={testimonials} />
 
-      {/* 8. FINAL CTA BAND */}
       <FinalCtaSection />
     </div>
   );

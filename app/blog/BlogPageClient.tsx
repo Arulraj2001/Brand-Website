@@ -4,15 +4,25 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Calendar, Clock, BookOpen, MapPin, ChevronLeft, ChevronRight, Search, Sparkles, User, Tag, TrendingUp, ShieldCheck, ArrowUpDown } from 'lucide-react';
-import GradientText from '@/components/ui/GradientText';
-import Card from '@/components/ui/Card';
+import {
+  ArrowUpRight,
+  Calendar,
+  Clock,
+  BookOpen,
+  MapPin,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  User,
+  Tag,
+  ArrowUpDown,
+} from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { BlogPost } from '@/types';
 import { getBlogPosts, getBlogPostTimestamp } from '@/lib/supabase/data';
+import { DoodleUnderline } from '@/components/doodle/DoodleIcons';
 
 const POSTS_PER_PAGE = 6;
-
 export type BlogSortOption = 'recent' | 'oldest' | 'alphabetical';
 
 function getReadTimeMinutes(content?: string): number {
@@ -20,11 +30,7 @@ function getReadTimeMinutes(content?: string): number {
   return Math.max(2, Math.ceil(wordCount / 200));
 }
 
-interface BlogPageClientProps {
-  initialPosts?: BlogPost[];
-}
-
-export default function BlogPageClient({ initialPosts = [] }: BlogPageClientProps) {
+export default function BlogPageClient({ initialPosts = [] }: { initialPosts?: BlogPost[] }) {
   const [posts, setPosts] = useState<BlogPost[]>(initialPosts);
   const [filter, setFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -33,22 +39,14 @@ export default function BlogPageClient({ initialPosts = [] }: BlogPageClientProp
   const [loading, setLoading] = useState(initialPosts.length === 0);
 
   useEffect(() => {
-    if (initialPosts && initialPosts.length > 0) {
-      return;
-    }
-
+    if (initialPosts && initialPosts.length > 0) return;
     let isMounted = true;
-    async function loadData() {
-      const data = await getBlogPosts(true);
+    getBlogPosts(true).then((data) => {
       if (isMounted) {
-        if (data) {
-          setPosts(data);
-        }
+        if (data) setPosts(data);
         setLoading(false);
       }
-    }
-    loadData();
-
+    });
     return () => {
       isMounted = false;
     };
@@ -64,11 +62,6 @@ export default function BlogPageClient({ initialPosts = [] }: BlogPageClientProp
     return () => window.removeEventListener('ostrune_blog_updated', handleUpdate);
   }, []);
 
-  const handleFilterChange = (cat: string) => {
-    setFilter(cat);
-    setCurrentPage(1);
-  };
-
   const filteredPosts = posts.filter((p) => {
     const matchesCategory = filter === 'all' || p.category === filter;
     const matchesSearch =
@@ -81,89 +74,58 @@ export default function BlogPageClient({ initialPosts = [] }: BlogPageClientProp
 
   const sortedPosts = [...filteredPosts].sort((a, b) => {
     if (sortBy === 'recent') {
-      const timeA = getBlogPostTimestamp(a);
       const timeB = getBlogPostTimestamp(b);
+      const timeA = getBlogPostTimestamp(a);
       if (timeB !== timeA) return timeB - timeA;
-      const createA = new Date(a.created_at || 0).getTime();
-      const createB = new Date(b.created_at || 0).getTime();
-      if (createB !== createA) return createB - createA;
-      return (b.slug || b.id || '').localeCompare(a.slug || a.id || '');
+      return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
     }
     if (sortBy === 'oldest') {
       const timeA = getBlogPostTimestamp(a);
       const timeB = getBlogPostTimestamp(b);
       if (timeA !== timeB) return timeA - timeB;
-      const createA = new Date(a.created_at || 0).getTime();
-      const createB = new Date(b.created_at || 0).getTime();
-      if (createA !== createB) return createA - createB;
-      return (a.slug || a.id || '').localeCompare(b.slug || b.id || '');
+      return new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime();
     }
-    if (sortBy === 'alphabetical') {
-      return a.title.localeCompare(b.title);
-    }
-    return 0;
+    return a.title.localeCompare(b.title);
   });
 
   const featuredPost = sortedPosts.find((p) => p.is_published) || sortedPosts[0];
   const gridPosts = sortedPosts.filter((p) => p.id !== featuredPost?.id);
-
   const totalPages = Math.max(1, Math.ceil(gridPosts.length / POSTS_PER_PAGE));
   const effectiveCurrentPage = Math.min(Math.max(currentPage, 1), totalPages);
   const startIndex = (effectiveCurrentPage - 1) * POSTS_PER_PAGE;
   const paginatedPosts = gridPosts.slice(startIndex, startIndex + POSTS_PER_PAGE);
-  const featuredReadTimeMinutes = getReadTimeMinutes(featuredPost?.content);
 
   const handlePageChange = (page: number) => {
     if (page < 1 || page > totalPages) return;
     setCurrentPage(page);
-    window.scrollTo({ top: 500, behavior: 'smooth' });
+    window.scrollTo({ top: 420, behavior: 'smooth' });
   };
 
   return (
-    <div className="pt-32 pb-24 bg-[#05060A] text-white min-h-screen relative overflow-hidden">
-      {/* Background Atmosphere */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-[#FFB800]/10 blur-[180px] pointer-events-none" />
-      <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-[#00F0FF]/5 blur-[200px] pointer-events-none" />
-
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-12 relative z-10">
+    <div style={{ paddingBlock: 'clamp(3.5rem, 7vw, 6.5rem)' }} className="min-h-[100dvh]">
+      <div className="max-w-[1280px] mx-auto px-6 space-y-12">
         {/* Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-5">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/[0.04] text-[#FFB800] text-xs font-mono font-bold border border-white/[0.1] shadow-xs">
-            <Sparkles size={14} className="text-[#FFB800]" />
-            Engineering Telemetry &amp; Growth Intelligence Hub
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
-            Engineering Blueprints &amp; <GradientText>Growth Protocols</GradientText>
+        <div className="max-w-3xl space-y-4">
+          <span className="sketch-tape text-[var(--accent-blue)]">
+            Engineering Field Notes
+          </span>
+          <h1 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-bold tracking-tight text-[var(--ink-primary)] leading-[1.12]">
+            Practical blueprints for{' '}
+            <span className="relative inline-block text-[var(--accent-purple)]">
+              speed, SEO, and growth
+              <DoodleUnderline color="var(--accent-purple)" className="absolute left-0 -bottom-2 w-full h-3" />
+            </span>
           </h1>
-          <p className="text-base sm:text-lg text-gray-400 font-light leading-relaxed">
-            In-depth engineering teardowns on Next.js runtime performance, legacy architecture migrations, high-ROAS creative systems, and technical SEO architecture.
+          <p className="text-base sm:text-lg text-[var(--ink-secondary)] prose-measure">
+            Step-by-step engineering write-ups covering Next.js runtime performance, Core Web Vitals repairs, and search architecture.
           </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <span className="flex items-center gap-2 cyber-glass px-3.5 py-1.5 rounded-full border border-white/[0.08] text-xs font-mono text-gray-300">
-              <TrendingUp size={13} className="text-[#10B981]" /> Actionable Technical Blueprints
-            </span>
-            <span className="flex items-center gap-2 cyber-glass px-3.5 py-1.5 rounded-full border border-white/[0.08] text-xs font-mono text-gray-300">
-              <ShieldCheck size={13} className="text-[#00F0FF]" /> Peer-Reviewed Architecture
-            </span>
-          </div>
         </div>
 
-        {/* Featured Article Banner */}
+        {/* Featured Post */}
         {!loading && featuredPost && (
-          <div className="relative overflow-hidden border border-[#FFB800]/30 cyber-glass-glow shadow-2xl rounded-3xl group">
+          <div className="sketch-offset-box overflow-hidden group">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              {/* Left Image */}
-              <div className="lg:col-span-7 relative min-h-[300px] lg:min-h-[380px] overflow-hidden bg-[#090A12]">
-                <Image
-                  src={
-                    featuredPost.cover_image_url ||
-                    `/api/blog-banner?title=${encodeURIComponent(featuredPost.title)}&category=${encodeURIComponent(featuredPost.category)}&excerpt=${encodeURIComponent(featuredPost.excerpt || '')}&city=${encodeURIComponent(featuredPost.city || 'Global')}`
-                  }
-                  alt=""
-                  fill
-                  className="object-cover blur-xl opacity-30 scale-110"
-                />
+              <div className="lg:col-span-6 relative min-h-[260px] lg:min-h-[340px] bg-[var(--surface-paper)] border-b lg:border-b-0 lg:border-r border-dashed border-[var(--border-sketch)]">
                 <Image
                   src={
                     featuredPost.cover_image_url ||
@@ -172,63 +134,59 @@ export default function BlogPageClient({ initialPosts = [] }: BlogPageClientProp
                   alt={featuredPost.title}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  className="object-contain p-4 relative z-10 group-hover:scale-105 transition-transform duration-700"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#05060A]/90 via-transparent to-transparent pointer-events-none z-15" />
-                <div className="absolute top-4 left-4 z-30 flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-[#FFB800] text-black text-xs font-mono font-bold uppercase shadow-lg shadow-[#FFB800]/20">
-                    Flagship Dossier
-                  </span>
-                  <span className="px-3 py-1 rounded-full cyber-glass text-white text-xs font-mono border border-white/20">
-                    {featuredPost.category.replace('_', ' ').toUpperCase()}
-                  </span>
-                </div>
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[6px] bg-[var(--surface-card)] border border-[var(--border-strong)] font-mono-stats text-xs font-semibold text-[var(--accent-purple)]">
+                  Featured Note
+                </span>
               </div>
 
-              {/* Right Details */}
-              <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between space-y-6">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-mono text-gray-400">
-                    <span className="flex items-center gap-1">
-                      <Calendar size={13} className="text-[#FFB800]" /> {new Date(featuredPost.published_at || featuredPost.created_at).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}
+              <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono-stats text-[var(--ink-muted)]">
+                    <span className="uppercase font-semibold text-[var(--accent-blue)]">
+                      {featuredPost.category.replace('_', ' ')}
                     </span>
                     <span>•</span>
-                    <span className="flex items-center gap-1">
-                      <Clock size={13} className="text-[#00F0FF]" /> {featuredReadTimeMinutes} min read
+                    <span className="inline-flex items-center gap-1">
+                      <Calendar size={12} />{' '}
+                      {new Date(featuredPost.published_at || featuredPost.created_at).toLocaleDateString('en-US', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                      })}
+                    </span>
+                    <span>•</span>
+                    <span className="inline-flex items-center gap-1">
+                      <Clock size={12} /> {getReadTimeMinutes(featuredPost.content)} min read
                     </span>
                   </div>
 
-                  <h2 className="text-2xl sm:text-3xl font-black text-white group-hover:text-[#FFB800] transition-colors leading-tight">
-                    <Link href={`/blog/${featuredPost.slug}`} prefetch={true}>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] leading-snug">
+                    <Link href={`/blog/${featuredPost.slug}`} className="hover:text-[var(--accent-purple)] transition-colors">
                       {featuredPost.title}
                     </Link>
                   </h2>
 
-                  <p className="text-xs sm:text-sm text-gray-400 font-light leading-relaxed line-clamp-3">
+                  <p className="text-sm sm:text-base text-[var(--ink-secondary)] line-clamp-3 prose-measure">
                     {featuredPost.excerpt}
                   </p>
 
                   {featuredPost.target_keyword && (
-                    <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#00F0FF] bg-[#00F0FF]/10 px-3 py-1 rounded-full border border-[#00F0FF]/25">
-                      <Tag size={11} /> #{featuredPost.target_keyword.replace(/\s+/g, '-')}
-                    </div>
+                    <span className="inline-flex items-center gap-1 font-mono-stats text-xs px-2.5 py-1 rounded-[6px] bg-[var(--surface-subtle)] border border-[var(--border-sketch)] text-[var(--ink-secondary)]">
+                      <Tag size={11} className="text-[var(--accent-teal)]" /> #{featuredPost.target_keyword.replace(/\s+/g, '-')}
+                    </span>
                   )}
                 </div>
 
-                <div className="pt-5 border-t border-white/[0.08] flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/30 text-[#FFB800] flex items-center justify-center font-bold text-xs">
-                      <User size={14} />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-white">{featuredPost.author_name}</p>
-                      <p className="text-[10px] font-mono text-gray-400">Principal Architect</p>
-                    </div>
-                  </div>
-
-                  <Button href={`/blog/${featuredPost.slug}`} prefetch={true} variant="primary" size="sm">
-                    <span>Read Dossier</span>
+                <div className="pt-4 border-t border-dashed border-[var(--border-sketch)] flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-2 text-xs font-mono-stats text-[var(--ink-secondary)]">
+                    <User size={13} className="text-[var(--accent-amber)]" />
+                    {featuredPost.author_name || 'Ostrune Team'}
+                  </span>
+                  <Button href={`/blog/${featuredPost.slug}`} variant="primary" size="sm">
+                    <span>Read Guide</span>
                     <ArrowUpRight size={14} />
                   </Button>
                 </div>
@@ -237,11 +195,11 @@ export default function BlogPageClient({ initialPosts = [] }: BlogPageClientProp
           </div>
         )}
 
-        {/* Live Keyword Search Bar & Sort Dropdown */}
+        {/* Search, Sort & Filters */}
         <div className="space-y-4">
-          <div className="max-w-2xl mx-auto flex flex-col sm:flex-row items-center gap-3">
-            <div className="relative flex-1 w-full">
-              <Search size={16} className="absolute left-4 top-3.5 text-gray-400" />
+          <div className="flex flex-col sm:flex-row gap-3">
+            <div className="relative flex-1">
+              <Search size={16} className="absolute left-3.5 top-3 text-[var(--ink-muted)]" />
               <input
                 type="text"
                 value={searchQuery}
@@ -249,253 +207,198 @@ export default function BlogPageClient({ initialPosts = [] }: BlogPageClientProp
                   setSearchQuery(e.target.value);
                   setCurrentPage(1);
                 }}
-                placeholder="Search telemetry by title, keyword, or architecture..."
-                className="w-full pl-11 pr-14 py-3 rounded-2xl cyber-glass border border-white/[0.1] text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#FFB800] transition-colors shadow-lg"
+                placeholder="Search articles by title or keyword..."
+                className="w-full pl-10 pr-16 py-2.5 text-sm rounded-[8px] bg-[var(--surface-card)] border border-[var(--border-sketch)] text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-2 focus:outline-offset-2 focus:outline-[var(--accent-blue)]"
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-4 top-3.5 text-xs font-mono font-bold text-gray-400 hover:text-white"
+                  className="absolute right-3 top-2.5 text-xs font-mono-stats font-semibold text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
                 >
                   Clear
                 </button>
               )}
             </div>
 
-            {/* Sort Control Dropdown */}
-            <div className="flex items-center gap-2 w-full sm:w-auto justify-end shrink-0">
-              <div className="relative inline-flex items-center cyber-glass border border-white/[0.1] rounded-2xl px-4 py-3 text-xs font-mono text-gray-300 hover:border-[#FFB800]/40 transition-colors">
-                <ArrowUpDown size={14} className="text-[#FFB800] mr-2 shrink-0" />
-                <span className="text-gray-400 mr-1 hidden md:inline">Sort:</span>
-                <select
-                  aria-label="Sort articles"
-                  value={sortBy}
-                  onChange={(e) => {
-                    setSortBy(e.target.value as BlogSortOption);
-                    setCurrentPage(1);
-                  }}
-                  className="bg-transparent font-mono font-bold text-xs text-white focus:outline-none cursor-pointer pr-1"
-                >
-                  <option value="recent" className="bg-[#0D0F19] text-white">Most Recent (Default)</option>
-                  <option value="oldest" className="bg-[#0D0F19] text-white">Oldest First</option>
-                  <option value="alphabetical" className="bg-[#0D0F19] text-white">Alphabetical (A–Z)</option>
-                </select>
-              </div>
+            <div className="inline-flex items-center gap-2 px-3 py-2 rounded-[8px] border border-[var(--border-sketch)] bg-[var(--surface-card)] text-xs font-mono-stats">
+              <ArrowUpDown size={14} className="text-[var(--accent-purple)]" />
+              <select
+                aria-label="Sort articles"
+                value={sortBy}
+                onChange={(e) => {
+                  setSortBy(e.target.value as BlogSortOption);
+                  setCurrentPage(1);
+                }}
+                className="bg-transparent text-[var(--ink-primary)] font-semibold focus:outline-none cursor-pointer"
+              >
+                <option value="recent">Most Recent</option>
+                <option value="oldest">Oldest First</option>
+                <option value="alphabetical">Alphabetical (A–Z)</option>
+              </select>
             </div>
           </div>
 
-          {/* Standardized Filter Pills */}
-          <div className="flex flex-wrap justify-center items-center gap-2">
+          <div className="flex flex-wrap gap-2">
             {[
               { id: 'all', label: 'All Articles' },
               { id: 'seo', label: 'SEO' },
               { id: 'web_dev', label: 'Web Dev' },
               { id: 'app_dev', label: 'App Dev' },
-              { id: 'website_upgrade', label: 'Website Upgrade' },
+              { id: 'website_upgrade', label: 'Speed Upgrade' },
               { id: 'local_business', label: 'Local Business' },
               { id: 'meta_ads', label: 'Meta Ads' },
               { id: 'ugc_ads', label: 'UGC Ads' },
-              { id: 'sales_growth', label: 'Sales Growth' },
+              { id: 'sales_growth', label: 'CRO' },
               { id: 'general', label: 'General' },
-            ].map((item) => (
-              <button
-                key={item.id}
-                onClick={() => handleFilterChange(item.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all min-h-[40px] ${
-                  filter === item.id
-                    ? 'bg-[#FFB800] text-black shadow-lg shadow-[#FFB800]/20'
-                    : 'cyber-glass text-gray-400 border border-white/[0.08] hover:text-white hover:border-white/20'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+            ].map((item) => {
+              const active = filter === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setFilter(item.id);
+                    setCurrentPage(1);
+                  }}
+                  className={`px-3 py-1.5 rounded-[8px] text-xs font-semibold border transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[var(--ink-primary)] text-[var(--surface-primary)] border-[var(--ink-primary)]'
+                      : 'bg-[var(--surface-card)] text-[var(--ink-secondary)] border-[var(--border-sketch)] hover:border-[var(--border-strong)]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Blog Post Cards Grid */}
+        {/* Posts Grid (Asymmetric 2-col alternating notebook cards, avoiding 3-equal-column row) */}
         {loading ? (
-          <div className="py-20 text-center text-gray-400 font-mono text-xs uppercase tracking-widest">
-            Decrypting published articles...
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="h-72 sketch-skeleton" />
+            <div className="h-72 sketch-skeleton" />
           </div>
         ) : filteredPosts.length === 0 ? (
-          <div className="text-center py-16 space-y-3 cyber-glass rounded-3xl border border-white/[0.08] p-8 max-w-lg mx-auto">
-            <BookOpen size={36} className="mx-auto text-[#FFB800]" />
-            <h3 className="text-lg font-black text-white">No Matching Records</h3>
-            <p className="text-xs text-gray-400 font-light">Try searching with a different term or resetting the filter category.</p>
+          <div className="sketch-card p-10 text-center space-y-3 max-w-lg mx-auto">
+            <BookOpen size={30} className="mx-auto text-[var(--accent-purple)]" />
+            <h3 className="text-lg font-bold text-[var(--ink-primary)]">No Matching Articles</h3>
+            <p className="text-sm text-[var(--ink-secondary)]">
+              Try a different keyword or reset the category filter.
+            </p>
           </div>
         ) : gridPosts.length === 0 ? null : (
-          <div className="space-y-10">
-            <motion.div layout className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div className="space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
               <AnimatePresence mode="popLayout">
-                {paginatedPosts.map((post) => {
+                {paginatedPosts.map((post, idx) => {
                   const pubDate = post.published_at || post.created_at;
                   const formattedDate = pubDate
-                    ? new Date(pubDate).toLocaleDateString('en-US', {
-                        day: 'numeric',
-                        month: 'short',
-                        year: 'numeric',
-                      })
+                    ? new Date(pubDate).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })
                     : 'Recent';
-
-                  const readTimeMinutes = getReadTimeMinutes(post.content);
+                  const spanClass = idx % 2 === 0 ? 'md:col-span-7' : 'md:col-span-5';
 
                   return (
-                    <motion.div
+                    <motion.article
                       layout
                       key={post.id}
-                      initial={{ opacity: 0, scale: 0.96 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.96 }}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
                       transition={{ duration: 0.25 }}
-                      className="flex col-span-1"
+                      className={`${spanClass} sketch-card overflow-hidden flex flex-col justify-between group`}
                     >
-                      <div className="cyber-glass rounded-3xl border border-white/[0.08] hover:border-[#FFB800]/40 transition-all duration-300 flex flex-col justify-between w-full overflow-hidden group shadow-xl">
-                        {/* Cover Image Container */}
-                        <div className="relative h-52 w-full overflow-hidden bg-[#090A12]">
-                          <Image
-                            src={
-                              post.cover_image_url ||
-                              `/api/blog-banner?title=${encodeURIComponent(post.title)}&category=${encodeURIComponent(post.category)}&excerpt=${encodeURIComponent(post.excerpt || '')}&city=${encodeURIComponent(post.city || 'Global')}`
-                            }
-                            alt=""
-                            fill
-                            className="object-cover blur-lg opacity-30 scale-110"
-                          />
-                          <Image
-                            src={
-                              post.cover_image_url ||
-                              `/api/blog-banner?title=${encodeURIComponent(post.title)}&category=${encodeURIComponent(post.category)}&excerpt=${encodeURIComponent(post.excerpt || '')}&city=${encodeURIComponent(post.city || 'Global')}`
-                            }
-                            alt={post.title}
-                            fill
-                            sizes="(max-width: 768px) 100vw, 33vw"
-                            className="object-contain p-3 relative z-10 group-hover:scale-105 transition-transform duration-500"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#05060A]/80 via-transparent to-transparent pointer-events-none z-15" />
+                      <div className="relative h-52 w-full bg-[var(--surface-paper)] border-b border-dashed border-[var(--border-sketch)]">
+                        <Image
+                          src={
+                            post.cover_image_url ||
+                            `/api/blog-banner?title=${encodeURIComponent(post.title)}&category=${encodeURIComponent(post.category)}&excerpt=${encodeURIComponent(post.excerpt || '')}&city=${encodeURIComponent(post.city || 'Global')}`
+                          }
+                          alt={post.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                        />
+                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-[6px] bg-[var(--surface-card)] border border-[var(--border-strong)] font-mono-stats text-[11px] font-semibold uppercase text-[var(--ink-primary)]">
+                          {post.category.replace('_', ' ')}
+                        </span>
+                        {post.city && (
+                          <span className="absolute top-3 right-3 px-2 py-0.5 rounded-[6px] bg-[var(--surface-card)] border border-[var(--border-sketch)] font-mono-stats text-[11px] text-[var(--ink-secondary)] inline-flex items-center gap-1">
+                            <MapPin size={10} className="text-[var(--accent-blue)]" /> {post.city}
+                          </span>
+                        )}
+                      </div>
 
-                          {/* Category Badge */}
-                          <div className="absolute top-3 left-3 z-30 flex items-center gap-1.5">
-                            <span className="bg-[#FFB800]/15 text-[#FFB800] border border-[#FFB800]/30 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase backdrop-blur-md">
-                              {post.category.replace('_', ' ')}
-                            </span>
+                      <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                        <div className="space-y-2.5">
+                          <div className="flex items-center gap-2 text-xs font-mono-stats text-[var(--ink-muted)]">
+                            <span>{formattedDate}</span>
+                            <span>•</span>
+                            <span>{getReadTimeMinutes(post.content)} min read</span>
                           </div>
-
-                          {post.city && (
-                            <div className="absolute top-3 right-3 z-30 cyber-glass text-white text-[10px] font-mono px-2 py-0.5 rounded-full flex items-center gap-1 border border-white/10">
-                              <MapPin size={10} className="text-[#00F0FF]" />
-                              {post.city}
-                            </div>
-                          )}
+                          <h3 className="text-lg sm:text-xl font-bold text-[var(--ink-primary)] leading-snug">
+                            <Link href={`/blog/${post.slug}`} className="hover:text-[var(--accent-purple)] transition-colors">
+                              {post.title}
+                            </Link>
+                          </h3>
+                          <p className="text-sm text-[var(--ink-secondary)] line-clamp-2">{post.excerpt}</p>
                         </div>
 
-                        {/* Content Body */}
-                        <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                          <div className="space-y-2.5">
-                            <div className="flex items-center gap-2 text-[11px] font-mono text-gray-400">
-                              <span className="flex items-center gap-1">
-                                <Calendar size={11} className="text-[#FFB800]" /> {formattedDate}
-                              </span>
-                              <span>•</span>
-                              <span className="flex items-center gap-1">
-                                <Clock size={11} className="text-[#00F0FF]" /> {readTimeMinutes} min read
-                              </span>
-                            </div>
-
-                            <h3 className="font-bold text-white group-hover:text-[#FFB800] transition-colors text-base line-clamp-2 leading-snug">
-                              <Link href={`/blog/${post.slug}`} prefetch={true}>
-                                {post.title}
-                              </Link>
-                            </h3>
-
-                            <p className="text-xs text-gray-400 font-light line-clamp-2 leading-relaxed">
-                              {post.excerpt}
-                            </p>
-
-                            {post.target_keyword && (
-                              <div className="text-[10px] font-mono font-bold text-[#00F0FF] bg-[#00F0FF]/10 px-2.5 py-0.5 rounded-full border border-[#00F0FF]/20 inline-block">
-                                #{post.target_keyword.replace(/\s+/g, '-')}
-                              </div>
-                            )}
-                          </div>
-
-                          {/* Author & Read Link Bar */}
-                          <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between">
-                            <span className="text-[11px] font-mono text-gray-400 truncate max-w-[120px]">
-                              By {post.author_name}
-                            </span>
-                            <Link
-                              href={`/blog/${post.slug}`}
-                              prefetch={true}
-                              className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#FFB800] group-hover:text-[#FFD21E] transition-colors"
-                            >
-                              <span>Read Dossier</span>
-                              <ArrowUpRight size={13} />
-                            </Link>
-                          </div>
+                        <div className="pt-3 border-t border-dashed border-[var(--border-sketch)] flex items-center justify-between text-xs font-mono-stats">
+                          <span className="text-[var(--ink-muted)] truncate max-w-[140px]">
+                            By {post.author_name || 'Ostrune'}
+                          </span>
+                          <Link
+                            href={`/blog/${post.slug}`}
+                            className="inline-flex items-center gap-1 font-semibold text-[var(--accent-purple)] hover:underline"
+                          >
+                            <span>Read Guide</span>
+                            <ArrowUpRight size={13} />
+                          </Link>
                         </div>
                       </div>
-                    </motion.div>
+                    </motion.article>
                   );
                 })}
               </AnimatePresence>
-            </motion.div>
+            </div>
 
-            {/* Pagination Controls Bar */}
             {totalPages > 1 && (
-              <div className="pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p className="text-xs font-mono text-gray-400">
-                  Displaying <strong className="text-white font-bold">{startIndex + 1}</strong> to{' '}
-                  <strong className="text-white font-bold">
-                    {Math.min(startIndex + POSTS_PER_PAGE, gridPosts.length)}
-                  </strong>{' '}
-                  of <strong className="text-white font-bold">{gridPosts.length}</strong> dossiers
+              <div className="pt-6 border-t border-dashed border-[var(--border-sketch)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-stats">
+                <p className="text-[var(--ink-muted)]">
+                  Showing {startIndex + 1}–{Math.min(startIndex + POSTS_PER_PAGE, gridPosts.length)} of {gridPosts.length}
                 </p>
-
-                <div className="flex items-center gap-2">
-                  {/* Previous Button */}
+                <div className="flex items-center gap-1.5">
                   <button
+                    type="button"
                     onClick={() => handlePageChange(effectiveCurrentPage - 1)}
                     disabled={effectiveCurrentPage === 1}
-                    className={`inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-mono font-bold transition-all min-h-[40px] ${
-                      effectiveCurrentPage === 1
-                        ? 'opacity-30 cursor-not-allowed cyber-glass text-gray-500 border border-white/[0.04]'
-                        : 'cyber-glass text-white border border-white/[0.08] hover:border-[#FFB800] hover:text-[#FFB800]'
-                    }`}
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-[8px] border border-[var(--border-sketch)] bg-[var(--surface-card)] disabled:opacity-40 cursor-pointer"
                   >
-                    <ChevronLeft size={16} />
-                    <span>Previous</span>
+                    <ChevronLeft size={14} /> Prev
                   </button>
-
-                  {/* Numbered Page Buttons */}
-                  <div className="flex items-center gap-1">
-                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
-                      <button
-                        key={pageNum}
-                        onClick={() => handlePageChange(pageNum)}
-                        className={`w-9 h-9 rounded-xl text-xs font-mono font-bold transition-all ${
-                          effectiveCurrentPage === pageNum
-                            ? 'bg-[#FFB800] text-black shadow-lg shadow-[#FFB800]/20'
-                            : 'cyber-glass text-gray-400 border border-white/[0.08] hover:text-white'
-                        }`}
-                      >
-                        {pageNum}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Next Button */}
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+                    <button
+                      key={pageNum}
+                      type="button"
+                      onClick={() => handlePageChange(pageNum)}
+                      className={`w-9 h-9 rounded-[8px] font-bold border cursor-pointer ${
+                        effectiveCurrentPage === pageNum
+                          ? 'bg-[var(--ink-primary)] text-[var(--surface-primary)] border-[var(--ink-primary)]'
+                          : 'bg-[var(--surface-card)] text-[var(--ink-secondary)] border-[var(--border-sketch)]'
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  ))}
                   <button
+                    type="button"
                     onClick={() => handlePageChange(effectiveCurrentPage + 1)}
                     disabled={effectiveCurrentPage === totalPages}
-                    className={`inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-mono font-bold transition-all min-h-[40px] ${
-                      effectiveCurrentPage === totalPages
-                        ? 'opacity-30 cursor-not-allowed cyber-glass text-gray-500 border border-white/[0.04]'
-                        : 'cyber-glass text-white border border-white/[0.08] hover:border-[#FFB800] hover:text-[#FFB800]'
-                    }`}
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-[8px] border border-[var(--border-sketch)] bg-[var(--surface-card)] disabled:opacity-40 cursor-pointer"
                   >
-                    <span>Next</span>
-                    <ChevronRight size={16} />
+                    Next <ChevronRight size={14} />
                   </button>
                 </div>
               </div>

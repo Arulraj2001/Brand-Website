@@ -15,14 +15,10 @@ export default function Card({
   id,
   onClick,
 }: CardProps) {
-  const baseCard = isFeatured ? 'hf-card-featured' : 'hf-card';
+  const baseCard = isFeatured ? 'sketch-offset-box' : 'sketch-card';
 
   return (
-    <div
-      id={id}
-      onClick={onClick}
-      className={`${baseCard} ${className}`}
-    >
+    <div id={id} onClick={onClick} className={`${baseCard} ${className}`}>
       {children}
     </div>
   );

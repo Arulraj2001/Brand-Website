@@ -1,58 +1,75 @@
 'use client';
 
-import React from 'react';
-import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Sparkles, Clock, ShieldCheck } from 'lucide-react';
-import GradientText from '@/components/ui/GradientText';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, MessageSquare } from 'lucide-react';
+import Button from '@/components/ui/Button';
+import LeadFormModal from '@/components/ui/LeadFormModal';
+import { DoodleSpark, DoodleArrow } from '@/components/doodle/DoodleIcons';
+import { useSiteSettings } from '@/lib/useSiteData';
 
 export default function FinalCtaSection() {
+  const [modalOpen, setModalOpen] = useState(false);
+  const { settings } = useSiteSettings();
+  const whatsappClean = settings.whatsapp_number.replace(/[^0-9]/g, '');
+
   return (
-    <section className="py-24 bg-[#05060A] border-t border-white/[0.08] relative overflow-hidden text-white">
-      {/* Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#FFB800]/10 blur-[180px] pointer-events-none" />
+    <section
+      className="border-t border-dashed border-[var(--border-sketch)] bg-[var(--surface-paper)]"
+      style={{ paddingBlock: 'clamp(4rem, 8vw, 7rem)' }}
+    >
+      <div className="max-w-[1280px] mx-auto px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.48, ease: 'easeOut' }}
+          className="sketch-offset-box p-8 sm:p-12 relative overflow-hidden"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-4">
+              <div className="inline-flex items-center gap-2 font-mono-stats text-xs font-semibold text-[var(--accent-amber)] uppercase tracking-wider">
+                <DoodleSpark className="w-5 h-5" />
+                <span>Ready to sketch the next build?</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--ink-primary)]">
+                Send your rough idea—get a written scope and timeline in 12 hours.
+              </h2>
+              <p className="text-base text-[var(--ink-secondary)] prose-measure">
+                Whether you need a fresh Next.js web application, a cross-platform mobile build, or a sub-second overhaul of an aging storefront, we map out exact steps before you spend a dollar.
+              </p>
+            </div>
 
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 relative z-10 text-center">
-        <div className="cyber-glass rounded-3xl p-10 sm:p-16 space-y-7 max-w-4xl mx-auto border border-white/10 shadow-[0_16px_50px_rgba(0,0,0,0.6)]">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/[0.04] text-[#FFB800] text-xs font-mono font-bold border border-white/[0.1] shadow-xs">
-            <Sparkles size={14} className="text-[#FFB800]" />
-            <span>Ready to Build or Redesign Your Website?</span>
+            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 items-stretch lg:items-end">
+              <Button variant="primary" size="lg" onClick={() => setModalOpen(true)} className="w-full lg:w-auto">
+                <span>Request Free Scope</span>
+                <ArrowRight size={17} />
+              </Button>
+              <a
+                href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent(
+                  `Hi ${settings.brand_name || 'Ostrune'}! I want to plan a web or app build.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[8px] text-sm font-semibold border-[1.5px] border-[var(--ink-muted)] bg-[var(--surface-card)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors w-full lg:w-auto"
+              >
+                <MessageSquare size={16} className="text-[var(--accent-teal)]" />
+                <span>Message on WhatsApp</span>
+              </a>
+              <div className="hidden lg:flex items-center gap-2 text-xs font-mono-stats text-[var(--ink-muted)] pt-1">
+                <DoodleArrow className="w-10 h-5" />
+                <span>No obligation audit</span>
+              </div>
+            </div>
           </div>
-
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-[-0.035em] leading-[1.08] max-w-3xl mx-auto">
-            Build a Faster, High-Converting Website That{' '}
-            <GradientText>Drives Growth</GradientText>
-          </h2>
-
-          <p className="text-base sm:text-lg text-neutral-300 max-w-2xl mx-auto leading-relaxed">
-            Whether you need a custom-engineered web application from scratch or an expertly crafted store on Shopify, WordPress, or Wix, our team delivers high-performance websites that rank high on Google and convert visitors into clients.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-3">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-black bg-gradient-to-r from-[#FFB800] to-[#FF9500] text-black shadow-[0_0_28px_rgba(255,184,0,0.35)] hover:shadow-[0_0_42px_rgba(255,184,0,0.55)] hover:scale-105 active:scale-95 transition-all w-full sm:w-auto justify-center"
-            >
-              <span>Get a Free Consultation &amp; Quote</span>
-              <ArrowRight size={17} />
-            </Link>
-          </div>
-
-          <div className="flex flex-wrap justify-center items-center gap-6 text-xs font-mono text-neutral-400 pt-4 border-t border-white/[0.08]">
-            <span className="flex items-center gap-1.5">
-              <Clock size={14} className="text-[#FFB800]" />
-              Fast Turnaround &amp; Milestones
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-[#10B981]" />
-              Free Technical &amp; Speed Consultation
-            </span>
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck size={14} className="text-[#00F0FF]" />
-              100% Code &amp; Asset Ownership
-            </span>
-          </div>
-        </div>
+        </motion.div>
       </div>
+
+      <LeadFormModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        defaultService="Website Development"
+      />
     </section>
   );
 }

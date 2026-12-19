@@ -7,7 +7,6 @@ import {
   MapPin,
   ArrowLeft,
   ArrowRight,
-  Sparkles,
   Quote,
   Building,
   AlertTriangle,
@@ -21,7 +20,6 @@ import {
   Compass,
 } from 'lucide-react';
 import Button from '@/components/ui/Button';
-import Card from '@/components/ui/Card';
 import GalleryLightbox from '@/components/ui/GalleryLightbox';
 import { PortfolioProject } from '@/types';
 import { getProjectBySlug } from '@/lib/supabase/data';
@@ -46,24 +44,19 @@ export default function CaseStudyClientView({
     async function loadFreshProject() {
       try {
         const fresh = await getProjectBySlug(slug);
-        if (active && fresh) {
-          setProject(fresh);
-        }
-      } catch (e) {
-        console.warn('Error loading fresh portfolio project', e);
+        if (active && fresh) setProject(fresh);
+      } catch {
+        // fallback to serverProject
       } finally {
         if (active) setLoading(false);
       }
     }
-
     loadFreshProject();
 
     const handleUpdate = async () => {
       try {
         const fresh = await getProjectBySlug(slug);
-        if (active && fresh) {
-          setProject(fresh);
-        }
+        if (active && fresh) setProject(fresh);
       } catch {}
     };
 
@@ -78,42 +71,29 @@ export default function CaseStudyClientView({
 
   if (loading) {
     return (
-      <div className="pt-32 pb-20 bg-[#05060A] text-white min-h-screen flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <div className="w-12 h-12 border-3 border-[#FFB800] border-t-transparent rounded-full animate-spin mx-auto shadow-lg shadow-[#FFB800]/20" />
-          <p className="text-xs font-mono font-bold text-gray-400 uppercase tracking-widest">Decrypting Case Study Telemetry...</p>
-        </div>
+      <div className="max-w-5xl mx-auto px-6 py-20 space-y-6 min-h-[75dvh]">
+        <div className="h-8 w-40 sketch-skeleton" />
+        <div className="h-14 w-3/4 sketch-skeleton" />
+        <div className="h-80 w-full sketch-skeleton" />
       </div>
     );
   }
 
   if (!project) {
     return (
-      <div className="pt-36 pb-28 bg-[#05060A] text-white min-h-screen flex items-center justify-center px-4 relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#FFB800]/10 blur-[150px] pointer-events-none" />
-        <div className="max-w-md w-full text-center space-y-6 cyber-glass border border-white/10 p-8 sm:p-10 rounded-3xl shadow-2xl relative z-10">
-          <div className="w-16 h-16 rounded-2xl bg-white/[0.04] text-[#FFB800] flex items-center justify-center mx-auto border border-[#FFB800]/30 shadow-lg">
-            <Compass size={32} />
+      <div className="min-h-[75dvh] flex items-center justify-center px-6 py-20">
+        <div className="sketch-offset-box max-w-md w-full text-center space-y-5 p-8">
+          <div className="w-12 h-12 rounded-[8px] bg-[var(--surface-subtle)] border border-[var(--border-sketch)] text-[var(--accent-amber)] flex items-center justify-center mx-auto">
+            <Compass size={26} />
           </div>
-
-          <div className="space-y-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#FFB800]">
-              TELEMETRY ERROR 404
-            </span>
-            <h1 className="text-2xl font-black text-white">
-              Case Study Unavailable
-            </h1>
-            <p className="text-sm text-gray-400 font-light leading-relaxed">
-              The project record you requested has either been archived or restricted in the current deployment matrix.
-            </p>
-          </div>
-
-          <div className="pt-2">
-            <Button href="/portfolio" variant="primary" size="md" className="w-full">
-              <ArrowLeft size={16} />
-              <span>Return to Portfolio Grid</span>
-            </Button>
-          </div>
+          <h1 className="text-2xl font-bold text-[var(--ink-primary)]">Case Study Unavailable</h1>
+          <p className="text-sm text-[var(--ink-secondary)]">
+            This project record may have been archived or renamed.
+          </p>
+          <Button href="/portfolio" variant="primary" size="md" className="w-full">
+            <ArrowLeft size={16} />
+            <span>Back to Portfolio</span>
+          </Button>
         </div>
       </div>
     );
@@ -127,101 +107,61 @@ export default function CaseStudyClientView({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteUrl,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Portfolio',
-        item: `${siteUrl}/portfolio`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: project.title,
-        item: `${siteUrl}/portfolio/${project.slug}`,
-      },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Portfolio', item: `${siteUrl}/portfolio` },
+      { '@type': 'ListItem', position: 3, name: project.title, item: `${siteUrl}/portfolio/${project.slug}` },
     ],
   };
 
   return (
-    <div className="pt-32 pb-24 bg-[#05060A] text-white min-h-screen relative overflow-hidden">
-      {/* Background Atmosphere */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-[#FFB800]/10 blur-[180px] pointer-events-none" />
-      <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-[#00F0FF]/5 blur-[200px] pointer-events-none" />
+    <div style={{ paddingBlock: 'clamp(3.5rem, 7vw, 6.5rem)' }} className="min-h-[100dvh]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
-      />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12 relative z-10">
-        {/* Back Link */}
+      <div className="max-w-5xl mx-auto px-6 space-y-12">
         <Link
           href="/portfolio"
-          className="inline-flex items-center gap-2 text-xs font-mono font-bold text-gray-400 hover:text-[#FFB800] transition-colors group"
+          className="inline-flex items-center gap-2 text-xs font-mono-stats font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors"
         >
-          <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" />
-          <span>&larr; Return to Case Study Matrix</span>
+          <ArrowLeft size={14} />
+          <span>Back to All Case Studies</span>
         </Link>
 
-        {/* Hero Header */}
-        <div className="space-y-6">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-3 py-1 rounded-full bg-[#FFB800]/10 text-[#FFB800] border border-[#FFB800]/30 text-xs font-mono font-bold uppercase tracking-wider">
-              {project.service_type === 'web_dev'
-                ? 'Web Development'
-                : project.service_type === 'app_dev'
-                ? 'App Development'
-                : project.service_type === 'website_upgrade'
-                ? 'Old Website Upgrade'
-                : project.service_type === 'ugc_ads'
-                ? 'UGC Video Ads'
-                : project.service_type === 'local_business'
-                ? 'Local Business Marketing'
-                : project.service_type === 'meta_ads'
-                ? 'Meta Ads'
-                : project.service_type === 'seo'
-                ? 'SEO Optimization'
-                : 'Lead Generation'}
+        {/* Header */}
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono-stats">
+            <span className="sketch-tape text-[var(--accent-purple)]">
+              {project.service_type.replace('_', ' ')}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono text-gray-300 cyber-glass px-3 py-1 rounded-full border border-white/[0.08]">
-              <MapPin size={12} className="text-[#00F0FF]" />
-              {location}
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] border border-[var(--border-sketch)] bg-[var(--surface-card)] text-[var(--ink-secondary)]">
+              <MapPin size={12} className="text-[var(--accent-blue)]" /> {location}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono text-gray-300 cyber-glass px-3 py-1 rounded-full border border-white/[0.08]">
-              <Building size={12} className="text-[#FFB800]" />
-              {project.client_name}
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] border border-[var(--border-sketch)] bg-[var(--surface-card)] text-[var(--ink-secondary)]">
+              <Building size={12} className="text-[var(--accent-amber)]" /> {project.client_name}
             </span>
             {project.project_duration && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-gray-300 cyber-glass px-3 py-1 rounded-full border border-white/[0.08]">
-                <Clock size={12} className="text-[#10B981]" />
-                Duration: {project.project_duration}
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] border border-[var(--border-sketch)] bg-[var(--surface-card)] text-[var(--ink-secondary)]">
+                <Clock size={12} className="text-[var(--accent-teal)]" /> {project.project_duration}
               </span>
             )}
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
+          <h1 className="text-[clamp(2rem,4.5vw,3.25rem)] font-bold text-[var(--ink-primary)] tracking-tight leading-[1.12]">
             {project.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-gray-300 font-light leading-relaxed max-w-3xl">
+          <p className="text-base sm:text-lg text-[var(--ink-secondary)] prose-measure">
             {project.short_description}
           </p>
 
-          {/* Tech Stack Badges */}
           {techStack.length > 0 && (
-            <div className="pt-1 flex flex-wrap items-center gap-2">
-              <span className="text-xs font-mono font-bold text-gray-400 mr-1 flex items-center gap-1.5">
-                <Code2 size={13} className="text-[#FFB800]" /> Architecture Stack:
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="text-xs font-mono-stats font-semibold text-[var(--ink-muted)] inline-flex items-center gap-1">
+                <Code2 size={13} className="text-[var(--accent-purple)]" /> Stack:
               </span>
-              {techStack.map((tech, idx) => (
+              {techStack.map((tech) => (
                 <span
-                  key={idx}
-                  className="px-3 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08] text-xs font-mono text-gray-300"
+                  key={tech}
+                  className="px-2.5 py-1 rounded-[6px] bg-[var(--surface-subtle)] border border-[var(--border-sketch)] text-xs font-mono-stats text-[var(--ink-primary)]"
                 >
                   {tech}
                 </span>
@@ -230,62 +170,58 @@ export default function CaseStudyClientView({
           )}
 
           {project.live_url && (
-            <div className="pt-2">
+            <div className="pt-1">
               <a
                 href={project.live_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFB800] hover:bg-[#FFD21E] text-black text-xs font-mono font-bold shadow-lg shadow-[#FFB800]/20 transition-all hover:scale-105"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[8px] bg-[var(--ink-primary)] text-[var(--surface-primary)] text-xs font-semibold border border-[var(--border-strong)] hover:opacity-90 transition-opacity"
               >
-                <span>Launch Live System</span>
-                <ExternalLink size={14} />
+                <span>Open Live Project</span>
+                <ExternalLink size={13} />
               </a>
             </div>
           )}
 
-          {/* Verified Impact Banner */}
-          <div className="p-6 rounded-2xl cyber-glass-glow border border-[#FFB800]/35 shadow-2xl space-y-1 relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#FFB800] to-transparent opacity-80" />
-            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#FFB800]">
-              <Sparkles size={15} />
-              <span>Verified Revenue &amp; Speed Metrics</span>
+          <div className="sketch-offset-box p-5 space-y-1">
+            <div className="text-xs font-mono-stats font-bold uppercase text-[var(--accent-teal)]">
+              Measured Outcome
             </div>
-            <p className="text-xl sm:text-2xl font-black font-mono text-white tracking-tight">
+            <p className="text-lg sm:text-xl font-mono-stats font-bold text-[var(--ink-primary)]">
               {project.results}
             </p>
           </div>
         </div>
 
-        {/* BEFORE VS AFTER PERFORMANCE COMPARISON BAR */}
+        {/* Before vs After */}
         {(project.before_metric || project.after_metric) && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-6 rounded-2xl bg-red-500/[0.03] border border-red-500/20 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-red-400">
-                <AlertTriangle size={15} />
-                <span>Baseline Bottleneck</span>
+            <div className="p-5 rounded-[8px] bg-[var(--surface-paper)] border border-dashed border-[var(--accent-red)]/55 space-y-1.5">
+              <div className="flex items-center gap-2 text-xs font-mono-stats font-bold uppercase text-[var(--accent-red)]">
+                <AlertTriangle size={14} />
+                <span>Before Rebuild</span>
               </div>
-              <p className="text-sm font-semibold text-gray-200 font-mono">
-                {project.before_metric || 'Sluggish page speed, low rankings, high visitor bounce rate.'}
+              <p className="text-sm font-mono-stats text-[var(--ink-secondary)]">
+                {project.before_metric || 'Slow mobile load speed and high checkout bounce.'}
               </p>
             </div>
-
-            <div className="p-6 rounded-2xl bg-emerald-500/[0.03] border border-emerald-500/20 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
-                <TrendingUp size={15} />
-                <span>Post-Deployment Benchmark</span>
+            <div className="p-5 rounded-[8px] bg-[var(--surface-paper)] border border-dashed border-[var(--accent-teal)]/55 space-y-1.5">
+              <div className="flex items-center gap-2 text-xs font-mono-stats font-bold uppercase text-[var(--accent-teal)]">
+                <TrendingUp size={14} />
+                <span>After Launch</span>
               </div>
-              <p className="text-sm font-semibold text-emerald-300 font-mono">
+              <p className="text-sm font-mono-stats font-semibold text-[var(--ink-primary)]">
                 {project.after_metric || project.results}
               </p>
             </div>
           </div>
         )}
 
-        {/* Hero Cover Image */}
-        <div className="relative h-72 sm:h-[460px] w-full rounded-3xl overflow-hidden border border-white/[0.1] shadow-2xl bg-[#090A12]">
+        {/* Cover Image */}
+        <div className="relative h-72 sm:h-[440px] w-full rounded-[8px] overflow-hidden border-[1.5px] border-[var(--border-strong)] shadow-[6px_6px_0px_var(--border-sketch)] bg-[var(--surface-subtle)]">
           <Image
             src={project.cover_image_url}
-            alt={`${project.title} - ${project.client_name} ${location}`}
+            alt={`${project.title} - ${project.client_name}`}
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 1000px"
@@ -293,101 +229,77 @@ export default function CaseStudyClientView({
           />
         </div>
 
-        {/* Problem -> Solution -> Results Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="cyber-glass border border-red-500/20 p-6 rounded-2xl space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center font-bold border border-red-500/20">
-              <AlertTriangle size={18} />
+        {/* Challenge & Solution (Asymmetric 5:7 Split, zero 3-equal-columns) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div className="md:col-span-5 sketch-card p-6 space-y-3">
+            <div className="inline-flex items-center gap-2 text-xs font-mono-stats font-bold uppercase text-[var(--accent-red)]">
+              <AlertTriangle size={15} />
+              <span>1. The Challenge</span>
             </div>
-            <h3 className="text-base font-bold text-white">1. The Obstacle</h3>
-            <p className="text-xs text-gray-400 leading-relaxed font-light">
+            <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
               {project.challenge_description || project.full_description}
             </p>
           </div>
 
-          <div className="cyber-glass border border-cyan-500/20 p-6 rounded-2xl space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-bold border border-cyan-500/20">
-              <ShieldCheck size={18} />
+          <div className="md:col-span-7 sketch-card p-6 space-y-3">
+            <div className="inline-flex items-center gap-2 text-xs font-mono-stats font-bold uppercase text-[var(--accent-blue)]">
+              <ShieldCheck size={15} />
+              <span>2. Technical Solution</span>
             </div>
-            <h3 className="text-base font-bold text-white">2. Architecture Fix</h3>
-            <p className="text-xs text-gray-400 leading-relaxed font-light">
+            <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed prose-measure">
               {project.solution_description ||
-                'Engineered sub-second web software components, optimized Core Web Vitals, and deployed high-converting buyer funnels with instant strategy scheduling.'}
-            </p>
-          </div>
-
-          <div className="cyber-glass border border-[#FFB800]/30 p-6 rounded-2xl space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FFB800]/10 text-[#FFB800] flex items-center justify-center font-bold border border-[#FFB800]/20">
-              <TrendingUp size={18} />
-            </div>
-            <h3 className="text-base font-bold text-white">3. Verified Impact</h3>
-            <p className="text-xs font-mono font-bold text-[#FFB800] leading-relaxed">
-              {project.results}
+                'Rebuilt core routes for sub-second loading, structured data hygiene, and focused user conversion flows.'}
             </p>
           </div>
         </div>
 
-        {/* KEY DELIVERABLES CHECKLIST */}
+        {/* Deliverables */}
         {deliverables.length > 0 && (
-          <div className="cyber-glass border border-white/[0.08] p-8 rounded-3xl space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#FFB800]/10 text-[#FFB800] border border-[#FFB800]/30 flex items-center justify-center font-bold">
-                <Layers size={18} />
-              </div>
-              <div>
-                <h3 className="text-xl font-black text-white">Technical Deliverables Executed</h3>
-                <p className="text-xs font-mono text-gray-400">Complete architectural milestones for {project.client_name}</p>
-              </div>
+          <div className="sketch-card p-6 sm:p-8 space-y-5">
+            <div className="flex items-center gap-2.5">
+              <Layers size={18} className="text-[var(--accent-purple)]" />
+              <h2 className="text-xl font-bold text-[var(--ink-primary)]">Delivered Scope</h2>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {deliverables.map((item, idx) => (
-                <div key={idx} className="flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                  <div className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                    <Check size={12} />
-                  </div>
-                  <span className="text-xs text-gray-300 font-light">{item}</span>
+                <div
+                  key={idx}
+                  className="flex items-start gap-2.5 p-3.5 rounded-[8px] bg-[var(--surface-paper)] border border-[var(--border-sketch)]"
+                >
+                  <Check size={15} className="text-[var(--accent-teal)] shrink-0 mt-0.5" />
+                  <span className="text-sm text-[var(--ink-secondary)]">{item}</span>
                 </div>
               ))}
             </div>
           </div>
         )}
 
-        {/* Gallery Component */}
         <GalleryLightbox images={project.gallery_urls || []} projectTitle={project.title} />
 
-        {/* Client Testimonial Block */}
         {project.testimonial && (
-          <div className="cyber-glass-glow border border-[#FFB800]/30 p-8 sm:p-10 rounded-3xl relative overflow-hidden shadow-2xl space-y-4">
-            <Quote size={48} className="text-[#FFB800] absolute top-6 right-6 opacity-20" />
-            <p className="text-base sm:text-xl text-gray-200 font-light leading-relaxed italic relative z-10">
+          <div className="sketch-offset-box p-7 sm:p-9 space-y-4">
+            <Quote size={26} className="text-[var(--accent-purple)]" />
+            <p className="text-base sm:text-lg text-[var(--ink-primary)] leading-relaxed">
               &ldquo;{project.testimonial}&rdquo;
             </p>
-            <div className="border-t border-white/[0.08] pt-4 flex items-center justify-between relative z-10">
-              <div>
-                <p className="font-black text-white text-sm">{project.client_name}</p>
-                <p className="text-xs font-mono text-[#00F0FF]">{location}</p>
-              </div>
+            <div className="pt-3 border-t border-dashed border-[var(--border-sketch)] flex items-center justify-between text-xs font-mono-stats">
+              <span className="font-bold text-[var(--ink-primary)]">{project.client_name}</span>
+              <span className="text-[var(--ink-muted)]">{location}</span>
             </div>
           </div>
         )}
 
-        {/* CTA */}
-        <div className="relative overflow-hidden p-10 sm:p-14 cyber-glass-glow rounded-3xl border border-[#FFB800]/30 text-center space-y-6 shadow-2xl">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[250px] bg-[#FFB800]/10 blur-[120px] pointer-events-none" />
-
-          <h3 className="text-3xl sm:text-4xl font-black text-white tracking-tight relative z-10">
-            Scale Similar Velocity for Your Brand
-          </h3>
-          <p className="text-sm sm:text-base text-gray-400 max-w-lg mx-auto relative z-10 font-light">
-            Book a 15-minute technical sprint briefing and get our architectural roadmap within 12 hours.
-          </p>
-          <div className="pt-2 flex justify-center relative z-10">
-            <Button href="/contact" variant="primary" size="lg">
-              <span>Initiate Free Technical Brief</span>
-              <ArrowRight size={18} />
-            </Button>
+        <div className="sketch-card p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="space-y-1">
+            <h3 className="text-2xl font-bold text-[var(--ink-primary)]">Planning a similar build?</h3>
+            <p className="text-sm text-[var(--ink-secondary)]">
+              Send your goals and get a written scope within 12 hours.
+            </p>
           </div>
+          <Button href="/contact" variant="primary" size="lg">
+            <span>Request Free Scope</span>
+            <ArrowRight size={16} />
+          </Button>
         </div>
       </div>
     </div>

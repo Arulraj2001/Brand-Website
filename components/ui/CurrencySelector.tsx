@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Globe } from 'lucide-react';
 import { useCurrency, CURRENCIES, CurrencyCode } from './CurrencyContext';
 
 interface CurrencySelectorProps {
@@ -31,17 +31,17 @@ export default function CurrencySelector({ className = '' }: CurrencySelectorPro
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-gray-200 bg-white/[0.05] border border-white/[0.1] rounded-lg hover:border-[#FFB800]/50 hover:text-white transition-all shadow-xs cursor-pointer focus:outline-none"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] bg-[var(--surface-card)] border border-[var(--border-sketch)] rounded-[8px] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
         aria-label="Select display currency"
       >
-        <span className="text-sm shrink-0">{activeConfig.flag}</span>
-        <span>{activeConfig.code} ({activeConfig.symbol})</span>
-        <ChevronDown size={12} className={`text-gray-400 transition-transform ${open ? 'rotate-180' : ''}`} />
+        <Globe size={13} className="text-[var(--accent-blue)] shrink-0" />
+        <span className="font-mono-stats">{activeConfig.code} ({activeConfig.symbol})</span>
+        <ChevronDown size={12} className={`text-[var(--ink-muted)] transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-1 w-44 rounded-xl bg-[#0C0E18] border border-white/[0.12] shadow-[0_10px_30px_rgba(0,0,0,0.8)] z-50 py-1 text-xs font-medium focus:outline-none backdrop-blur-xl animate-in fade-in-50 zoom-in-95">
-          <div className="px-3 py-1 text-[10px] uppercase tracking-wider font-mono font-extrabold text-gray-400 border-b border-white/[0.08]">
+        <div className="absolute right-0 mt-1.5 w-48 rounded-[8px] bg-[var(--surface-card)] border-[1.5px] border-[var(--border-strong)] shadow-[4px_4px_0px_var(--border-sketch)] z-[310] py-1 text-xs font-medium">
+          <div className="px-3 py-1.5 text-[11px] uppercase tracking-wider font-mono-stats font-semibold text-[var(--ink-muted)] border-b border-dashed border-[var(--border-sketch)]">
             Display Currency
           </div>
           {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => {
@@ -55,15 +55,14 @@ export default function CurrencySelector({ className = '' }: CurrencySelectorPro
                   setCurrency(code);
                   setOpen(false);
                 }}
-                className={`w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-white/[0.06] hover:text-[#FFB800] transition-colors cursor-pointer ${
-                  isSelected ? 'bg-[#FFB800]/15 text-[#FFB800] font-bold' : 'text-gray-300'
+                className={`w-full text-left px-3 py-2 flex items-center justify-between transition-colors cursor-pointer ${
+                  isSelected
+                    ? 'bg-[var(--surface-subtle)] text-[var(--accent-purple)] font-bold'
+                    : 'text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]'
                 }`}
               >
-                <div className="flex items-center gap-2">
-                  <span className="text-sm">{item.flag}</span>
-                  <span>{item.code} ({item.symbol})</span>
-                </div>
-                <span className="text-[11px] text-gray-400 font-mono">{item.name}</span>
+                <span className="font-mono-stats">{item.code} ({item.symbol})</span>
+                <span className="text-[11px] text-[var(--ink-muted)]">{item.name}</span>
               </button>
             );
           })}

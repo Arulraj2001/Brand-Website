@@ -12,19 +12,16 @@ import {
   CheckCircle2,
   AlertCircle,
   ArrowRight,
-  Sparkles,
   ShieldCheck,
   Clock,
   ExternalLink,
 } from 'lucide-react';
-import GradientText from '@/components/ui/GradientText';
 import Button from '@/components/ui/Button';
-import Card from '@/components/ui/Card';
-import BenchmarkImpactBadge from '@/components/ui/BenchmarkImpactBadge';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
 import { webPageSchema } from '@/lib/schema';
 import { getOgImageUrl, getSiteUrl, getSiteName, seoRobots } from '@/lib/seo';
+import { DoodleUnderline } from '@/components/doodle/DoodleIcons';
 
 const servicesTitle = 'Web Development, SEO, UGC Ads & Speed Upgrades | Ostrune';
 const servicesDescription =
@@ -39,15 +36,14 @@ export const metadata: Metadata = {
     canonical: `${getSiteUrl()}/services`,
   },
   openGraph: {
-    title: 'Web Development, SEO, UGC Ads & Speed Upgrades | Ostrune',
-    description:
-      'Explore Ostrune\'s 8 core digital capabilities: custom web apps, legacy site overhauls, technical SEO, UGC video ads, and Meta ad management worldwide.',
+    title: servicesTitle,
+    description: servicesDescription,
     url: `${getSiteUrl()}/services`,
     type: 'website',
     siteName: getSiteName(),
     images: [
       {
-        url: getOgImageUrl({ title: 'Web Development, SEO, UGC Ads & Speed Upgrades | Ostrune', description: 'Explore Ostrune\'s 8 core digital capabilities: custom web apps, legacy site overhauls, technical SEO, UGC video ads, and Meta ad management worldwide.', type: 'page' }),
+        url: getOgImageUrl({ title: servicesTitle, description: servicesDescription, type: 'page' }),
         width: 1200,
         height: 630,
         alt: 'Ostrune Services',
@@ -56,10 +52,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Web Development, SEO, UGC Ads & Speed Upgrades | Ostrune',
-    description:
-      'Explore Ostrune\'s 8 core digital capabilities: custom web apps, legacy site overhauls, technical SEO, UGC video ads, and Meta ad management worldwide.',
-    images: [getOgImageUrl({ title: 'Web Development, SEO, UGC Ads & Speed Upgrades | Ostrune', description: 'Explore Ostrune\'s 8 core digital capabilities: custom web apps, legacy site overhauls, technical SEO, UGC video ads, and Meta ad management worldwide.', type: 'page' })],
+    title: servicesTitle,
+    description: servicesDescription,
+    images: [getOgImageUrl({ title: servicesTitle, description: servicesDescription, type: 'page' })],
   },
   robots: seoRobots(),
 };
@@ -69,114 +64,161 @@ const SERVICES = [
     id: 'website-upgrade',
     slug: 'website-speed-upgrade',
     icon: Gauge,
-    badge: 'HIGH DEMAND INTERNATIONAL SERVICE',
+    accent: 'var(--accent-teal)',
+    badge: 'Performance Rescue',
     title: 'Old Website Upgrade / Speed & SEO Overhaul',
-    tagline: 'Transform your sluggish legacy website into a sub-second, 100/100 Core Web Vitals sales engine.',
+    tagline: 'Transform your sluggish legacy website into a sub-second, 95+ Core Web Vitals sales engine.',
     painPoints: [
-      'Is your website taking 3 to 6 seconds to load on mobile?',
-      'Has your organic Google ranking dropped unexpectedly?',
-      'Are prospective buyers bouncing due to an outdated visual design?',
+      'Pages taking 3 to 6 seconds to load on mobile?',
+      'Organic rankings slipping due to slow Core Web Vitals?',
+      'Visitors leaving before the hero renders?',
     ],
     auditProcess: [
-      'Core Web Vitals & Code Audit: Eliminate heavy plugins, uncompressed assets, and render-blocking scripts.',
-      'Technical SEO Cleanup: Fix broken canonical links, missing schema, and indexation errors.',
-      'Modern High-Converting Redesign: Upgrade to responsive, lightning-fast UI components with instant CTAs.',
+      'Core Web Vitals Audit: strip heavy plugins, uncompressed images, and render-blocking scripts.',
+      'Technical SEO Cleanup: repair canonical links, missing JSON-LD schemas, and crawl traps.',
+      'Clean UI Rebuild: responsive mobile-first layouts with clear CTAs.',
     ],
-    results: '0.8s Avg Load Speed • 100/100 Mobile Vitals • +220% Organic Leads',
+    results: '0.8s Avg Load Speed • 95+ Mobile Vitals • +220% Organic Leads',
   },
   {
     id: 'ugc-ads',
     slug: 'ugc-video-ads',
     icon: Video,
-    badge: 'HIGH ROAS CREATIVE ENGINE',
+    accent: 'var(--accent-red)',
+    badge: 'Creative Engine',
     title: 'UGC Video Ads for E-Commerce & DTC',
-    tagline: 'Authentic user-generated video ad hooks that beat expensive studio commercials on Meta & TikTok.',
+    tagline: 'Native creator video ad hooks structured to outperform static banners on Meta and TikTok.',
     painPoints: [
-      'High cost-per-acquisition (CPA) on traditional static image ads?',
-      'Ad creatives fatigue after just 5 to 7 days on Meta & Instagram?',
-      'Struggling to find native creator hooks that stop the thumb scroll?',
+      'Rising cost-per-acquisition on static image ads?',
+      'Creatives fatiguing within 5 to 7 days?',
+      'Missing thumb-stopping first-3-second problem hooks?',
     ],
     auditProcess: [
-      'Creator Hook Scripting: Write 5-10 native video hooks focused on customer pain points & solutions.',
-      'Rapid Video Editing: Deliver polished 15-30s UGC ad variations formatted for Reels, Shorts & TikTok.',
-      'A/B Creative Testing: Scale top-performing video hooks to achieve 4x-6x verified ROAS.',
+      'Hook Scripting: write 5–10 native problem-solution scripts.',
+      'Short-Form Cuts: deliver 15–30s vertical variations ready for Reels and TikTok.',
+      'Creative Testing: iterate winning angles cleanly.',
     ],
-    results: '5.2x Verified ROAS • $24 Cost Per Acquisition • 4x Creative Lifespan',
+    results: '3.5x–5.2x ROAS Range • Faster Hook Testing • Vertical 9:16 Ready',
   },
   {
     id: 'web-dev',
     slug: 'website-development',
     icon: Code2,
-    badge: 'CORE ENGINEERING & CMS',
+    accent: 'var(--accent-purple)',
+    badge: 'Core Engineering & CMS',
     title: 'Website Development (Custom & CMS)',
-    tagline: 'Custom Next.js & React web apps, or expertly crafted stores on Shopify, WordPress, and Wix.',
-    painPoints: ['Need a website that fits your exact workflow, budget, and business goals?', 'Current website is slow, hard to manage, or looks dated?'],
-    auditProcess: ['Flexible platform selection: Next.js, Node.js, Python, Shopify, WordPress, Wix.', 'Speed optimization, mobile-first design, and conversion-focused UX.'],
-    results: '99.9% Uptime • Sub-Second Page Speeds • Any Tech Stack',
+    tagline: 'Custom Next.js & React web apps, or clean builds on Shopify, WordPress, and Wix.',
+    painPoints: [
+      'Need software tailored to your actual workflow instead of rigid templates?',
+      'Current site hard to update or slow under mobile traffic?',
+    ],
+    auditProcess: [
+      'Right-fit stack: Next.js, TypeScript, Node, Python, Shopify, WordPress, or Wix.',
+      'Sub-second layout performance paired with clean conversion forms.',
+    ],
+    results: '99.9% Uptime • Sub-Second Page Speeds • Full Source Ownership',
   },
   {
     id: 'app-dev',
     slug: 'app-development',
     icon: Smartphone,
-    badge: 'WEB & MOBILE APPS',
+    accent: 'var(--accent-blue)',
+    badge: 'Web & Mobile Apps',
     title: 'App Development',
-    tagline: 'Scalable web applications and iOS / Android mobile apps built with modern cloud databases.',
-    painPoints: ['High traditional agency app development quotes ($50k+)?', 'Need real-time database backends and fast user authentication?'],
-    auditProcess: ['Full-stack web & mobile app engineering.', 'Real-time database sync and automated API endpoints.'],
-    results: 'Cross-Platform Ready • Real-Time Database Sync • Enterprise Security',
+    tagline: 'Full-stack web applications and iOS / Android mobile builds backed by cloud databases.',
+    painPoints: [
+      'High agency quotes slowing down your MVP launch?',
+      'Need real-time database sync and reliable authentication?',
+    ],
+    auditProcess: [
+      'React Native & Expo mobile engineering plus responsive web portals.',
+      'Supabase PostgreSQL schema design and documented API routes.',
+    ],
+    results: 'Cross-Platform Codebase • Weekly Test Builds • Realtime Sync',
   },
   {
     id: 'seo',
     slug: 'seo-optimization',
     icon: Search,
-    badge: 'ORGANIC DOMINANCE',
+    accent: 'var(--accent-amber)',
+    badge: 'Organic Search',
     title: 'SEO Optimization',
-    tagline: 'Capture top 3 commercial search rankings across English-speaking global markets.',
-    painPoints: ['Stuck on Page 3 for high-intent buyer keywords?', 'Wasting money on cheap spam link-building services?'],
-    auditProcess: ['Commercial intent keyword mapping.', 'JSON-LD Organization & Product schema wiring.'],
-    results: '140+ Rank 1 Keywords • +480% Organic Search Traffic Surge',
+    tagline: 'Capture commercial search rankings across English-speaking global markets.',
+    painPoints: [
+      'Buried on page 3 for buyer-intent queries?',
+      'Wasting budget on low-quality backlink packages?',
+    ],
+    auditProcess: [
+      'Commercial keyword mapping and structured content clusters.',
+      'Organization, Service, and FAQ JSON-LD schema verification.',
+    ],
+    results: 'Technical Crawl Cleanliness • Schema Verified • Compounding Traffic',
   },
   {
     id: 'local-business',
     slug: 'local-business-marketing',
     icon: MapPin,
-    badge: 'LOCAL MAP PACKS',
+    accent: 'var(--accent-teal)',
+    badge: 'Local Maps',
     title: 'Local Business Marketing',
-    tagline: 'Dominate local Google Map packs and capture local customer inquiries for brick-and-mortar businesses.',
-    painPoints: ['Competitors outranking you on local Google Map searches?', 'Inconsistent online business listings across maps?'],
-    auditProcess: ['Google Business Profile optimization.', 'Local citation building & customer review automated workflows.'],
-    results: '#1 Local Map Rank • 850+ Monthly Consultations • 68% Conversion Rate',
+    tagline: 'Strengthen Google Map pack visibility and turn local searches into booked calls.',
+    painPoints: [
+      'Competitors outranking you in local map packs?',
+      'Inconsistent NAP citations across directories?',
+    ],
+    auditProcess: [
+      'Google Business Profile category and media optimization.',
+      'Local landing pages and customer review collection flows.',
+    ],
+    results: 'Local Map Visibility • Higher Call Intent • Clean Citations',
   },
   {
     id: 'meta-ads',
     slug: 'meta-ads',
     icon: Target,
-    badge: 'PERFORMANCE ADS',
+    accent: 'var(--accent-purple)',
+    badge: 'Paid Acquisition',
     title: 'Meta & LinkedIn Ads',
-    tagline: 'Full-funnel Facebook, Instagram & LinkedIn ad management for verified revenue growth.',
-    painPoints: ['Unpredictable ad performance after iOS privacy updates?', 'Lack of Conversion API (CAPI) pixel tracking setup?'],
-    auditProcess: ['Server-side CAPI pixel implementation.', 'High-converting ad copy and retargeting funnel sequences.'],
-    results: '5.2x Verified ROAS • $1.2M Ad Revenue Generated',
+    tagline: 'Structured paid social acquisition backed by server-side conversion tracking.',
+    painPoints: [
+      'Unreliable attribution after browser privacy updates?',
+      'Missing Meta Conversions API (CAPI) event deduplication?',
+    ],
+    auditProcess: [
+      'Server-side Meta CAPI pixel setup and event verification.',
+      'Direct-response ad copy and retargeting sequences.',
+    ],
+    results: 'Clean Attribution • Retargeting Funnels • Controlled CPA',
   },
   {
     id: 'sales-growth',
     slug: 'sales-growth-cro',
     icon: Zap,
-    badge: 'CRO & LEAD FUNNELS',
+    accent: 'var(--accent-blue)',
+    badge: 'CRO & Funnels',
     title: 'Sales Growth & Conversion Rate Optimization (CRO)',
-    tagline: 'Turn cold site visitors into qualified consultation bookings with interactive funnels.',
-    painPoints: ['Getting website traffic but zero inquiry form submissions?', 'Slow manual follow-ups losing warm leads?'],
-    auditProcess: ['Interactive multi-step qualification forms.', 'Automated CRM routing & Instant Email/SMS booking alerts.'],
-    results: '+340% Inquiry Rate • Instant Lead Alerts • Higher Client LTV',
+    tagline: 'Convert passive visitors into qualified inquiries with clear multi-step flows.',
+    painPoints: [
+      'Getting traffic without qualified form submissions?',
+      'Slow manual follow-up losing warm leads?',
+    ],
+    auditProcess: [
+      'Clear interactive qualification forms with zero visual clutter.',
+      'Instant email & WhatsApp lead routing alerts.',
+    ],
+    results: 'Higher Lead Quality • Instant Notifications • Lower Bounce Rate',
   },
 ];
 
 export default function ServicesPage() {
-  const servicesIndexSchema = [webPageSchema({
-    url: `${getSiteUrl()}/services`,
-    name: 'Affordable Web & App Development, SEO, UGC Ads & Speed Upgrades',
-    description: 'Full-service digital agency for international clients worldwide. High quality, competitive rates, sub-second web speed, UGC video ads,and SEO dominance.',
-  })];
+  const siteUrl = getSiteUrl();
+  const servicesIndexSchema = [
+    webPageSchema({
+      url: `${siteUrl}/services`,
+      name: servicesTitle,
+      description: servicesDescription,
+    }),
+  ];
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -186,7 +228,7 @@ export default function ServicesPage() {
         name: 'How fast can you overhaul an old slow website?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Most website speed and SEO overhauls are completed within 5 to 7 business days, achieving guaranteed sub-second load times and 100/100 Core Web Vitals scores.',
+          text: 'Most website speed and SEO overhauls are completed within 5 to 7 business days, targeting sub-second load times and 90+ mobile Core Web Vitals.',
         },
       },
       {
@@ -194,67 +236,51 @@ export default function ServicesPage() {
         name: 'Do you work with international clients in different time zones?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes! We support clients worldwide across North America, Europe, Middle East, and Asia-Pacific with scheduled calls matching your working hours and direct asynchronous updates.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What results can I expect from UGC Video Ads?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Our user-generated video ad creatives consistently deliver 3.5x to 5.2x ROAS on Meta and TikTok by stopping scroll with native UGC hooks.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'How does your pricing compare to traditional agencies?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Our async lean engineering model allows us to deliver high quality engineering and growth support at 60% lower cost than traditional Western agencies.',
+          text: 'Yes. We work with clients worldwide across North America, Europe, Middle East, and Asia-Pacific with scheduled review calls and async staging links.',
         },
       },
     ],
   };
 
   return (
-    <div className="pt-32 pb-24 bg-[#05060A] text-white min-h-screen relative overflow-hidden">
-      {/* Background Atmosphere */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-[#FFB800]/10 blur-[180px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-0 w-[500px] h-[500px] bg-[#00F0FF]/5 blur-[200px] pointer-events-none" />
-
+    <div style={{ paddingBlock: 'clamp(3.5rem, 7vw, 6.5rem)' }} className="min-h-[100dvh]">
       <JsonLd data={servicesIndexSchema} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-16 relative z-10">
+
+      <div className="max-w-[1280px] mx-auto px-6 space-y-14">
         {/* Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-5">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/[0.04] text-[#FFB800] text-xs font-mono font-bold border border-white/[0.1] shadow-xs">
-            <Sparkles size={14} className="text-[#FFB800]" />
-            Full-Stack Digital Engineering Capabilities
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
-            Elite Web Systems, Technical SEO & <GradientText>Scale Infrastructure</GradientText>
+        <div className="max-w-3xl space-y-4">
+          <span className="sketch-tape text-[var(--accent-purple)]">
+            Full Capabilities Index
+          </span>
+          <h1 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-bold tracking-tight text-[var(--ink-primary)] leading-[1.12]">
+            Web engineering, mobile builds, and{' '}
+            <span className="relative inline-block text-[var(--accent-purple)]">
+              measurable search growth
+              <DoodleUnderline color="var(--accent-purple)" className="absolute left-0 -bottom-2 w-full h-3" />
+            </span>
           </h1>
-          <p className="text-base sm:text-lg text-gray-400 font-light leading-relaxed">
-            Engineered for high-performing brands worldwide: sub-second web apps, legacy architecture overhauls, high-converting UGC creative engines, and organic SEO dominance.
+          <p className="text-base sm:text-lg text-[var(--ink-secondary)] prose-measure">
+            Pick a focused sprint or combine custom software with technical SEO and paid acquisition. Every scope ships with clean documentation and clear milestones.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <span className="flex items-center gap-2 cyber-glass px-3.5 py-1.5 rounded-full border border-white/[0.08] text-xs font-mono text-gray-300">
-              <Clock size={13} className="text-[#FFB800]" /> 24/7 Global Time-Zone Coverage
+          <div className="flex flex-wrap gap-3 pt-1 text-xs font-mono-stats text-[var(--ink-secondary)]">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] border border-[var(--border-sketch)] bg-[var(--surface-card)]">
+              <Clock size={13} className="text-[var(--accent-amber)]" /> Global Time-Zone Coverage
             </span>
-            <span className="flex items-center gap-2 cyber-glass px-3.5 py-1.5 rounded-full border border-white/[0.08] text-xs font-mono text-gray-300">
-              <CheckCircle2 size={13} className="text-[#10B981]" /> Sub-Second Load Times
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] border border-[var(--border-sketch)] bg-[var(--surface-card)]">
+              <CheckCircle2 size={13} className="text-[var(--accent-teal)]" /> Sub-Second Targets
             </span>
-            <span className="flex items-center gap-2 cyber-glass px-3.5 py-1.5 rounded-full border border-white/[0.08] text-xs font-mono text-gray-300">
-              <ShieldCheck size={13} className="text-[#00F0FF]" /> Verified Stripe & Escrow Security
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] border border-[var(--border-sketch)] bg-[var(--surface-card)]">
+              <ShieldCheck size={13} className="text-[var(--accent-blue)]" /> 100% Source Ownership
             </span>
           </div>
         </div>
 
-        {/* Detailed Service Cards Hub */}
+        {/* Service Cards */}
         <div className="space-y-8">
           {SERVICES.map((service, idx) => {
             const Icon = service.icon;
@@ -264,22 +290,29 @@ export default function ServicesPage() {
               <section
                 key={service.id}
                 id={service.id}
-                className="relative overflow-hidden border border-white/[0.08] rounded-3xl cyber-glass p-6 sm:p-10 hover:border-[#FFB800]/40 transition-all duration-300 group space-y-8 shadow-2xl"
+                className="sketch-card p-6 sm:p-8 space-y-6"
               >
-                {/* Accent Laser Beam */}
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#FFB800] to-transparent opacity-40 group-hover:opacity-100 transition-opacity" />
-
-                {/* Header Row */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/[0.08] pb-6 relative">
-                  <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FFB800]/20 to-[#FF9500]/5 border border-[#FFB800]/30 text-[#FFB800] flex items-center justify-center font-extrabold shadow-lg shadow-[#FFB800]/10 group-hover:scale-105 transition-transform shrink-0">
-                      <Icon size={26} />
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-dashed border-[var(--border-sketch)]">
+                  <div className="flex items-start sm:items-center gap-4">
+                    <div
+                      className="w-12 h-12 rounded-[8px] border-[1.5px] bg-[var(--surface-subtle)] flex items-center justify-center shrink-0"
+                      style={{ borderColor: service.accent, color: service.accent }}
+                    >
+                      <Icon size={22} />
                     </div>
                     <div>
-                      <span className="text-[10px] font-mono font-bold uppercase bg-[#FFB800]/10 text-[#FFB800] border border-[#FFB800]/25 px-2.5 py-0.5 rounded-full tracking-wider">
-                        {service.badge}
-                      </span>
-                      <h2 className="text-2xl sm:text-3xl font-black text-white mt-1 group-hover:text-[#FFB800] transition-colors tracking-tight">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono-stats text-xs font-bold text-[var(--ink-muted)]">
+                          #{itemNumber}
+                        </span>
+                        <span
+                          className="font-mono-stats text-xs font-semibold"
+                          style={{ color: service.accent }}
+                        >
+                          {service.badge}
+                        </span>
+                      </div>
+                      <h2 className="text-xl sm:text-2xl font-bold text-[var(--ink-primary)] mt-0.5">
                         <Link href={`/services/${service.slug}`} className="hover:underline">
                           {service.title}
                         </Link>
@@ -287,52 +320,44 @@ export default function ServicesPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 shrink-0">
-                    <span className="font-mono text-3xl sm:text-4xl font-black text-white/[0.08] group-hover:text-[#FFB800]/30 transition-colors select-none">
-                      #{itemNumber}
-                    </span>
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-bold bg-white/[0.06] hover:bg-[#FFB800] text-white hover:text-black border border-white/[0.1] hover:border-transparent transition-all shadow-md group/btn"
-                    >
-                      <span>Explore Protocol</span>
-                      <ExternalLink size={13} className="group-hover/btn:translate-x-0.5 transition-transform" />
-                    </Link>
-                  </div>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-[8px] text-xs font-semibold border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] text-[var(--ink-primary)] transition-colors shrink-0"
+                  >
+                    <span>Explore Scope</span>
+                    <ExternalLink size={13} />
+                  </Link>
                 </div>
 
-                <p className="text-sm sm:text-base text-gray-300 font-light leading-relaxed">
+                <p className="text-sm sm:text-base text-[var(--ink-secondary)] prose-measure">
                   {service.tagline}
                 </p>
 
-                {/* 2-Column Split: Pain Points vs Deliverables */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Pain Points Box */}
-                  <div className="bg-red-500/[0.03] border border-red-500/20 p-6 rounded-2xl space-y-3.5 relative overflow-hidden">
-                    <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-red-400 tracking-wider">
-                      <AlertCircle size={15} className="text-red-400 shrink-0" />
-                      <span>Bottlenecks We Eliminate</span>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div className="p-5 rounded-[8px] bg-[var(--surface-paper)] border border-dashed border-[var(--accent-red)]/50 space-y-3">
+                    <div className="flex items-center gap-2 text-xs font-mono-stats font-bold uppercase text-[var(--accent-red)]">
+                      <AlertCircle size={15} />
+                      <span>Common Bottlenecks</span>
                     </div>
-                    <ul className="space-y-2.5 text-xs sm:text-sm text-gray-300 font-normal">
+                    <ul className="space-y-2 text-sm text-[var(--ink-secondary)]">
                       {service.painPoints.map((pt, pIdx) => (
-                        <li key={pIdx} className="flex items-start gap-2.5 leading-snug">
-                          <span className="text-red-400 font-bold text-base shrink-0 leading-none">•</span>
+                        <li key={pIdx} className="flex items-start gap-2">
+                          <span className="text-[var(--accent-red)] font-bold">•</span>
                           <span>{pt}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  {/* Audit & Deliverables Box */}
-                  <div className="bg-cyan-500/[0.03] border border-cyan-500/20 p-6 rounded-2xl space-y-3.5 relative overflow-hidden">
-                    <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-cyan-400 tracking-wider">
-                      <CheckCircle2 size={15} className="text-cyan-400 shrink-0" />
-                      <span>Engineering Deliverables</span>
+                  <div className="p-5 rounded-[8px] bg-[var(--surface-paper)] border border-dashed border-[var(--accent-teal)]/50 space-y-3">
+                    <div className="flex items-center gap-2 text-xs font-mono-stats font-bold uppercase text-[var(--accent-teal)]">
+                      <CheckCircle2 size={15} />
+                      <span>What Ships</span>
                     </div>
-                    <ul className="space-y-2.5 text-xs sm:text-sm text-gray-300 font-normal">
+                    <ul className="space-y-2 text-sm text-[var(--ink-secondary)]">
                       {service.auditProcess.map((ap, aIdx) => (
-                        <li key={aIdx} className="flex items-start gap-2.5 leading-snug">
-                          <CheckCircle2 size={15} className="text-emerald-400 shrink-0 mt-0.5" />
+                        <li key={aIdx} className="flex items-start gap-2">
+                          <CheckCircle2 size={15} className="text-[var(--accent-teal)] shrink-0 mt-0.5" />
                           <span>{ap}</span>
                         </li>
                       ))}
@@ -340,12 +365,13 @@ export default function ServicesPage() {
                   </div>
                 </div>
 
-                {/* Dynamic Running Impact Ticker Badge & Link */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                  <BenchmarkImpactBadge results={service.results} />
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 text-xs font-mono-stats">
+                  <span className="px-3 py-1.5 rounded-[6px] bg-[var(--surface-subtle)] border border-[var(--border-sketch)] text-[var(--ink-primary)] font-semibold">
+                    {service.results}
+                  </span>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#FFB800] hover:text-[#FFD21E] transition-colors"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[var(--accent-purple)] hover:underline"
                   >
                     <span>View Technical Breakdown &amp; FAQs</span>
                     <ArrowRight size={14} />
@@ -356,22 +382,20 @@ export default function ServicesPage() {
           })}
         </div>
 
-        {/* Global CTA Bottom Card */}
-        <div className="relative overflow-hidden p-10 sm:p-14 cyber-glass-glow rounded-3xl border border-[#FFB800]/30 text-center space-y-6 shadow-2xl">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[250px] bg-[#FFB800]/10 blur-[120px] pointer-events-none" />
-
-          <h3 className="text-3xl sm:text-4xl font-black text-white tracking-tight relative z-10">
-            Ready to Accelerate Your <GradientText>Digital Revenue</GradientText>?
-          </h3>
-          <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto leading-relaxed relative z-10 font-light">
-            Receive a thorough technical teardown, Core Web Vitals audit, and fixed-scope sprint proposal from our engineering team in under 12 hours.
-          </p>
-          <div className="pt-2 flex justify-center relative z-10">
-            <Button href="/contact" variant="primary" size="lg">
-              <span>Initiate Technical Brief</span>
-              <ArrowRight size={18} />
-            </Button>
+        {/* Bottom CTA */}
+        <div className="sketch-offset-box p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <h3 className="text-2xl sm:text-3xl font-bold text-[var(--ink-primary)]">
+              Ready to plan your next build?
+            </h3>
+            <p className="text-sm sm:text-base text-[var(--ink-secondary)]">
+              Share your domain or product notes and receive a written architecture brief within 12 hours.
+            </p>
           </div>
+          <Button href="/contact" variant="primary" size="lg">
+            <span>Request Technical Brief</span>
+            <ArrowRight size={16} />
+          </Button>
         </div>
       </div>
     </div>

@@ -8,16 +8,15 @@ export interface CurrencyConfig {
   code: CurrencyCode;
   name: string;
   symbol: string;
-  flag: string;
 }
 
 export const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
-  USD: { code: 'USD', name: 'US Dollar', symbol: '$', flag: '🇺🇸' },
-  INR: { code: 'INR', name: 'Indian Rupee', symbol: '₹', flag: '🇮🇳' },
-  EUR: { code: 'EUR', name: 'Euro', symbol: '€', flag: '🇪🇺' },
-  GBP: { code: 'GBP', name: 'British Pound', symbol: '£', flag: '🇬🇧' },
-  AUD: { code: 'AUD', name: 'Australian Dollar', symbol: 'A$', flag: '🇦🇺' },
-  CAD: { code: 'CAD', name: 'Canadian Dollar', symbol: 'C$', flag: '🇨🇦' },
+  USD: { code: 'USD', name: 'US Dollar', symbol: '$' },
+  INR: { code: 'INR', name: 'Indian Rupee', symbol: '₹' },
+  EUR: { code: 'EUR', name: 'Euro', symbol: '€' },
+  GBP: { code: 'GBP', name: 'British Pound', symbol: '£' },
+  AUD: { code: 'AUD', name: 'Australian Dollar', symbol: 'A$' },
+  CAD: { code: 'CAD', name: 'Canadian Dollar', symbol: 'C$' },
 };
 
 const DEFAULT_RATES: Record<CurrencyCode, number> = {
@@ -61,8 +60,8 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             setRates((prev) => ({ ...prev, ...data.rates }));
           }
         }
-      } catch (err) {
-        console.warn('Failed to load exchange rates from API, using default rates', err);
+      } catch {
+        // Use fallback rates cleanly
       }
     }
     fetchRates();
@@ -78,33 +77,27 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return { amount: converted, formatted };
   };
 
-  const formatBudgetLabel = (usdRange: string): string => {
-    if (currency === 'USD') return usdRange;
+  const formatBudgetLabel = (usdRange: string) => {
+    if (!isConverted) return usdRange;
 
-    // Parse USD ranges like "$50–$500", "$500–$1,000", "$1,000–$3,000", "$3,000–$5,000", "$5,000+"
-    if (usdRange.includes('$50') && usdRange.includes('$500')) {
-      const min = convertAmount(50).formatted;
-      const max = convertAmount(500).formatted;
-      return `$50 – $500 (≈ ${min} – ${max})`;
+    const clean = usdRange.replace(/,/g, '');
+    const plusMatch = clean.match(/\$(\d+)\+/);
+    if (plusMatch) {
+      const val = parseInt(plusMatch[1], 10);
+      return `${convertAmount(val).formatted}+`;
     }
-    if (usdRange.includes('$500') && usdRange.includes('$1,000')) {
-      const min = convertAmount(500).formatted;
-      const max = convertAmount(1000).formatted;
-      return `$500 – $1,000 (≈ ${min} – ${max})`;
+
+    const rangeMatch = clean.match(/\$(\d+)[–-]\$?(\d+)/);
+    if (rangeMatch) {
+      const min = parseInt(rangeMatch[1], 10);
+      const max = parseInt(rangeMatch[2], 10);
+      return `${convertAmount(min).formatted}–${convertAmount(max).formatted}`;
     }
-    if (usdRange.includes('$1,000') && usdRange.includes('$3,000')) {
-      const min = convertAmount(1000).formatted;
-      const max = convertAmount(3000).formatted;
-      return `$1,000 – $3,000 (≈ ${min} – ${max})`;
-    }
-    if (usdRange.includes('$3,000') && usdRange.includes('$5,000')) {
-      const min = convertAmount(3000).formatted;
-      const max = convertAmount(5000).formatted;
-      return `$3,000 – $5,000 (≈ ${min} – ${max})`;
-    }
-    if (usdRange.includes('$5,000+')) {
-      const min = convertAmount(5000).formatted;
-      return `$5,000+ (≈ ${min}+ Retainer)`;
+
+    const singleMatch = clean.match(/\$(\d+)/);
+    if (singleMatch) {
+      const val = parseInt(singleMatch[1], 10);
+      return convertAmount(val).formatted;
     }
 
     return usdRange;
