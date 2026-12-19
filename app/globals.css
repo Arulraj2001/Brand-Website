@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --surface-primary: #FFFFFF;
-  --surface-paper: #FAFAFA;
+  /* Warm Studio Paper Base so #FFFFFF cards pop off the canvas */
+  --surface-primary: #FAF8F4;
+  --surface-paper: #F3EFE8;
   --surface-card: #FFFFFF;
-  --surface-subtle: #F4F5F7;
+  --surface-subtle: #F1EDF6;
 
   --ink-primary: #2A2A2A;
   --ink-secondary: #4B5563;
-  --ink-muted: #95A5A6;
+  --ink-muted: #7F8C8D;
 
-  --border-sketch: #D8DFE4;
+  --border-sketch: #D6D2CA;
   --border-strong: #2A2A2A;
 
   --accent-purple: #9B59B6;
@@ -19,33 +20,43 @@
   --accent-teal: #1ABC9C;
   --accent-red: #E74C3C;
 
-  --dot-color: rgba(149, 165, 166, 0.28);
-  --card-shadow: 0 2px 12px rgba(42, 42, 42, 0.06);
-  --card-shadow-hover: 0 10px 26px rgba(42, 42, 42, 0.10);
+  --dot-color: rgba(127, 140, 141, 0.24);
+  --grid-line: rgba(155, 89, 182, 0.045);
+  --wash-lavender: rgba(155, 89, 182, 0.08);
+  --wash-sky: rgba(52, 152, 219, 0.08);
+  --wash-amber: rgba(243, 156, 18, 0.07);
+
+  --card-shadow: 0 3px 14px rgba(42, 42, 42, 0.06);
+  --card-shadow-hover: 0 12px 28px rgba(42, 42, 42, 0.11);
 }
 
 html.dark {
-  --surface-primary: #1F2024;
-  --surface-paper: #191A1E;
-  --surface-card: #2A2A2A;
-  --surface-subtle: #32343A;
+  --surface-primary: #191A1F;
+  --surface-paper: #141519;
+  --surface-card: #24262C;
+  --surface-subtle: #2D3038;
 
   --ink-primary: #F5F5F3;
   --ink-secondary: #C7CDD3;
   --ink-muted: #95A5A6;
 
-  --border-sketch: #3D4148;
+  --border-sketch: #3D414B;
   --border-strong: #E5E7EB;
 
-  --accent-purple: #AF7AC5;
+  --accent-purple: #B07CC6;
   --accent-blue: #52A7E0;
   --accent-amber: #F5AB35;
   --accent-teal: #2EC9A9;
   --accent-red: #EC6456;
 
   --dot-color: rgba(149, 165, 166, 0.16);
-  --card-shadow: 0 2px 14px rgba(15, 16, 20, 0.28);
-  --card-shadow-hover: 0 12px 28px rgba(15, 16, 20, 0.42);
+  --grid-line: rgba(82, 167, 224, 0.05);
+  --wash-lavender: rgba(176, 124, 198, 0.11);
+  --wash-sky: rgba(82, 167, 224, 0.09);
+  --wash-amber: rgba(245, 171, 53, 0.08);
+
+  --card-shadow: 0 4px 16px rgba(10, 11, 14, 0.35);
+  --card-shadow-hover: 0 14px 32px rgba(10, 11, 14, 0.5);
 }
 
 html {
@@ -58,12 +69,19 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   line-height: 1.6;
   overflow-x: hidden;
-  background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
-  background-size: 24px 24px;
+  /* Layered Studio Sketch Canvas: Watercolor corner washes + architectural grid + paper dots */
+  background-image:
+    radial-gradient(ellipse 60% 45% at 8% 6%, var(--wash-lavender) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 92% 18%, var(--wash-sky) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 75% 88%, var(--wash-amber) 0%, transparent 70%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 120px 120px, 120px 120px, 24px 24px;
+  background-attachment: fixed;
   transition: background-color 250ms ease, color 250ms ease;
 }
 
-/* Preserve Admin dark-friendly readable scope when visiting /admin */
 body.admin-scope {
   background-image: none;
 }
@@ -95,7 +113,7 @@ pre {
   border-color: var(--border-strong);
 }
 
-/* Hand-drawn double-offset notebook frame for featured cards */
+/* Hand-drawn double-offset notebook frame */
 .sketch-offset-box {
   background-color: var(--surface-card);
   border: 1.5px solid var(--border-strong);
@@ -109,7 +127,7 @@ pre {
   box-shadow: 7px 7px 0px var(--accent-purple);
 }
 
-/* Handwritten-style margin tag */
+/* Margin label pill */
 .sketch-tape {
   display: inline-flex;
   align-items: center;
@@ -121,11 +139,10 @@ pre {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   border: 1.5px dashed var(--border-sketch);
-  background-color: var(--surface-subtle);
+  background-color: var(--surface-card);
   color: var(--ink-primary);
 }
 
-/* Skeleton shimmer */
 @keyframes sketchShimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -134,16 +151,15 @@ pre {
 .sketch-skeleton {
   background: linear-gradient(
     90deg,
-    var(--surface-subtle) 25%,
+    var(--surface-paper) 25%,
     var(--border-sketch) 50%,
-    var(--surface-subtle) 75%
+    var(--surface-paper) 75%
   );
   background-size: 200% 100%;
   animation: sketchShimmer 1.5s infinite linear;
   border-radius: 8px;
 }
 
-/* Clean custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;

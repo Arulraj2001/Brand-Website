@@ -125,7 +125,7 @@ export default function StudentProjectsClient() {
     'w-full px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder-[var(--ink-muted)] bg-[var(--surface-paper)] border border-[var(--border-sketch)] rounded-[8px] focus:outline-2 focus:outline-offset-2 focus:outline-[var(--accent-blue)] transition-colors';
 
   return (
-    <div style={{ paddingBlock: 'clamp(3.5rem, 7vw, 6.5rem)' }} className="space-y-20 min-h-[100dvh]">
+    <div style={{ paddingBlock: 'clamp(2.5rem, 5vw, 4.5rem)' }} className="space-y-12 min-h-[100dvh]">
       {/* 1. Hero Split */}
       <section className="max-w-[1280px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

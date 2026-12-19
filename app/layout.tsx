@@ -28,7 +28,7 @@ const siteName = getSiteName();
 const defaultTagline = getDefaultTagline();
 const GA_TRACKING_ID = 'G-54KHWP0NR5';
 
-const defaultTitle = `${siteName} — Custom Web Engineering, Mobile Apps & Technical SEO`;
+const defaultTitle = `${siteName} — Custom Websites, Mobile Apps & SEO / AEO / GEO`;
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -76,7 +76,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: defaultTitle,
     description: defaultTagline,
-    creator: '@ostrune',
     images: [ogImageEntry({ title: defaultTitle, description: defaultTagline, type: 'website' })],
   },
   robots: {
@@ -96,7 +95,8 @@ function buildGlobalSchema(): JsonLdObject[] {
   return [
     {
       '@context': 'https://schema.org',
-      '@type': 'LocalBusiness',
+      '@type': 'ProfessionalService',
+      '@id': `${baseUrl}/#professional-service`,
       name: siteName,
       url: baseUrl,
       telephone: '+91 8637474067',
@@ -108,9 +108,13 @@ function buildGlobalSchema(): JsonLdObject[] {
         addressRegion: 'Tamil Nadu',
         addressCountry: 'India',
       },
-      areaServed: ['India', 'Global'],
-      priceRange: '₹₹',
+      areaServed: ['United States', 'United Kingdom', 'Canada', 'Australia', 'India', 'Worldwide'],
+      priceRange: '$$',
       image: `${baseUrl}/logo.png`,
+      sameAs: [
+        'https://linkedin.com/company/ostrune-digital',
+        'https://instagram.com/ostrune',
+      ],
     },
     organizationSchema({
       url: baseUrl,
@@ -118,9 +122,8 @@ function buildGlobalSchema(): JsonLdObject[] {
       logo: `${baseUrl}/logo.png`,
       description: defaultTagline,
       sameAs: [
-        'https://www.linkedin.com',
-        'https://twitter.com/ostrune',
-        'https://www.instagram.com',
+        'https://linkedin.com/company/ostrune-digital',
+        'https://instagram.com/ostrune',
       ],
       address: {
         streetAddress: 'Tiruvannamalai',
@@ -129,15 +132,16 @@ function buildGlobalSchema(): JsonLdObject[] {
         addressCountry: 'India',
       },
       knowsAbout: [
-        'Next.js Web Development',
-        'Website Speed Optimization',
-        'Core Web Vitals',
-        'Technical SEO',
-        'React Native App Development',
-        'Supabase PostgreSQL Architecture',
+        'Custom Business Website Development',
+        'Website Speed & Core Web Vitals Optimization',
+        'On-Page SEO & Technical SEO',
+        'Off-Page Authority & Digital Citations',
+        'Answer Engine Optimization (AEO)',
+        'Generative Engine Optimization (GEO)',
+        'Mobile App Development (iOS & Android)',
+        'E-Commerce Storefronts & Conversion Optimization',
         'UGC Video Ads Production',
         'Meta Conversions API (CAPI)',
-        'Conversion Rate Optimization (CRO)',
       ],
       areaServed: [
         'United States',
@@ -148,6 +152,65 @@ function buildGlobalSchema(): JsonLdObject[] {
         'India',
         'Worldwide',
       ],
+      hasOfferCatalog: {
+        name: 'Digital Product, Search Visibility & Growth Services',
+        itemListElement: [
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Website Speed & Conversion Overhaul',
+              url: `${baseUrl}/services/website-speed-upgrade`,
+              description: 'Sub-second Core Web Vitals optimization and legacy site overhauls.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'SEO, AEO & GEO Optimization',
+              url: `${baseUrl}/services/seo-optimization`,
+              description: 'On-page, off-page, technical SEO, Google AI Overviews (AEO), and ChatGPT/Perplexity visibility (GEO).',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Custom Website Development',
+              url: `${baseUrl}/services/website-development`,
+              description: 'Bespoke websites, portals, and Shopify/WordPress stores engineered for conversions.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Mobile App Development',
+              url: `${baseUrl}/services/app-development`,
+              description: 'Cross-platform iOS and Android apps with reliable cloud backends.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'UGC Video Ads for E-Commerce',
+              url: `${baseUrl}/services/ugc-video-ads`,
+              description: 'Direct-response creator video ads for Meta Reels and TikTok.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Sales Growth & CRO',
+              url: `${baseUrl}/services/sales-growth-cro`,
+              description: 'Interactive qualification funnels and automated CRM/WhatsApp routing.',
+            },
+          },
+        ],
+      },
       contactPoint: {
         telephone: '+91 8637474067',
         contactType: 'customer service',

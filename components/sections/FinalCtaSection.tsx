@@ -16,7 +16,7 @@ export default function FinalCtaSection() {
   return (
     <section
       className="border-t border-dashed border-[var(--border-sketch)] bg-[var(--surface-paper)]"
-      style={{ paddingBlock: 'clamp(4rem, 8vw, 7rem)' }}
+      style={{ paddingBlock: 'clamp(2.5rem, 4.5vw, 4rem)' }}
     >
       <div className="max-w-[1280px] mx-auto px-6">
         <motion.div
@@ -24,7 +24,7 @@ export default function FinalCtaSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.48, ease: 'easeOut' }}
-          className="sketch-offset-box p-8 sm:p-12 relative overflow-hidden"
+          className="sketch-offset-box p-7 sm:p-10 relative overflow-hidden"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
@@ -33,10 +33,10 @@ export default function FinalCtaSection() {
                 <span>Ready to sketch the next build?</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--ink-primary)]">
-                Send your rough idea—get a written scope and timeline in 12 hours.
+                Send your goals—get a written scope and search plan in 12 hours.
               </h2>
               <p className="text-base text-[var(--ink-secondary)] prose-measure">
-                Whether you need a fresh Next.js web application, a cross-platform mobile build, or a sub-second overhaul of an aging storefront, we map out exact steps before you spend a dollar.
+                Whether you need a fresh business website, a mobile app, higher Google and AI search visibility (SEO, AEO &amp; GEO), or a sub-second storefront rebuild, we map clear steps before you spend a dollar.
               </p>
             </div>
 

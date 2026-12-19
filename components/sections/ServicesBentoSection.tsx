@@ -29,66 +29,66 @@ interface ServiceCardSpec {
 const SERVICE_CARDS: ServiceCardSpec[] = [
   {
     slug: 'website-development',
-    tag: '01 / Core Engineering',
-    title: 'Custom Full-Stack Websites & Web Portals',
+    tag: '01 / Custom Websites & Stores',
+    title: 'Business Websites, Portals & E-Commerce Built to Convert',
     summary:
-      'Built cleanly with Next.js, TypeScript, React, Node, Python, or modern Shopify & WordPress setups—engineered around clear conversion flows instead of bloated templates.',
-    deliverables: ['Next.js / React / Python', 'Supabase PostgreSQL', 'Clean API Integrations'],
+      'Custom web builds, high-converting Shopify and WordPress stores, or interactive customer portals—matched to your budget and easy for your team to manage.',
+    deliverables: ['Any Platform or Custom Code', 'Mobile-First Checkout', 'Clean Integrations'],
     accent: 'var(--accent-purple)',
     spanClass: 'lg:col-span-7',
     icon: <Code2 size={20} />,
   },
   {
+    slug: 'seo-optimization',
+    tag: '02 / Search Dominance',
+    title: 'SEO, AEO & GEO Search Growth',
+    summary:
+      'Rank higher on Google and get cited inside ChatGPT, Perplexity, and AI Overviews with On-Page, Off-Page, Technical SEO, and structured schema.',
+    deliverables: ['On-Page & Off-Page SEO', 'AEO & GEO Citations'],
+    accent: 'var(--accent-amber)',
+    spanClass: 'lg:col-span-5',
+    icon: <Search size={20} />,
+  },
+  {
     slug: 'website-speed-upgrade',
-    tag: '02 / Performance Rescue',
+    tag: '03 / Performance Rescue',
     title: 'Legacy Website Speed & Vitals Overhaul',
     summary:
-      'Strip heavy scripts, slow page builders, and broken canonical tags so your existing domain hits 90+ mobile PageSpeed scores.',
-    deliverables: ['Sub-Second LCP', 'Zero Plugin Bloat'],
+      'Eliminate sluggish 4-second mobile loads, plugin bloat, and bounce-rate drops without losing your existing search links.',
+    deliverables: ['< 0.9s Mobile Speed', 'Core Web Vitals 95+'],
     accent: 'var(--accent-teal)',
     spanClass: 'lg:col-span-5',
     icon: <Gauge size={20} />,
   },
   {
     slug: 'app-development',
-    tag: '03 / Cross-Platform',
-    title: 'iOS & Android Mobile Apps',
+    tag: '04 / Web & Mobile Apps',
+    title: 'iOS, Android & Custom Web Applications',
     summary:
-      'Shared-codebase React Native and Expo apps backed by real-time APIs, authentication, and reliable Friday sprint builds.',
-    deliverables: ['iOS & Android', 'Realtime Backend'],
+      'Cross-platform mobile apps and SaaS dashboards launched in fast weekly sprints with secure cloud logins and real-time sync.',
+    deliverables: ['iOS & Android Ready', 'Cloud Database Sync', 'App Store Launch'],
     accent: 'var(--accent-blue)',
-    spanClass: 'lg:col-span-5',
-    icon: <Smartphone size={20} />,
-  },
-  {
-    slug: 'seo-optimization',
-    tag: '04 / Search Visibility',
-    title: 'Technical SEO, Schema & Content Structure',
-    summary:
-      'Commercial keyword architecture, verified JSON-LD structured data, clean sitemaps, and search-ready service landing pages.',
-    deliverables: ['JSON-LD Schema', 'Search Console Diagnostics', 'Topic Clusters'],
-    accent: 'var(--accent-amber)',
     spanClass: 'lg:col-span-7',
-    icon: <Search size={20} />,
+    icon: <Smartphone size={20} />,
   },
   {
     slug: 'ugc-video-ads',
     tag: '05 / Acquisition Creative',
-    title: 'UGC Video Ads & Direct-Response Hooks',
+    title: 'UGC Video Ads & Meta / LinkedIn Campaigns',
     summary:
-      'Scripted problem-solution creator clips tested for Meta and TikTok scroll retention with clean attribution.',
-    deliverables: ['Hook Testing', 'Meta & TikTok Formats'],
+      'Problem-first creator video hooks and server-side conversion tracking built to lower acquisition cost.',
+    deliverables: ['Hook Testing', 'Reels & TikTok Formats'],
     accent: 'var(--accent-red)',
     spanClass: 'lg:col-span-6',
     icon: <Video size={20} />,
   },
   {
     slug: 'sales-growth-cro',
-    tag: '06 / Conversion Funnels',
-    title: 'Meta CAPI & Lead Qualification Systems',
+    tag: '06 / Conversion Systems',
+    title: 'Lead Qualification Funnels & CRM Routing',
     summary:
-      'Server-side tracking paired with lightweight qualification forms that route buyers straight to your CRM and WhatsApp.',
-    deliverables: ['Meta Conversions API', 'WhatsApp & Email Alerts'],
+      'Turn traffic into qualified strategy calls with fast intake steps routed straight to WhatsApp and email.',
+    deliverables: ['Server-Side Attribution', 'WhatsApp & CRM Alerts'],
     accent: 'var(--accent-teal)',
     spanClass: 'lg:col-span-6',
     icon: <Target size={20} />,
@@ -97,56 +97,51 @@ const SERVICE_CARDS: ServiceCardSpec[] = [
 
 export default function ServicesBentoSection() {
   return (
-    <section style={{ paddingBlock: 'clamp(4rem, 8vw, 8rem)' }}>
+    <section style={{ paddingBlock: 'clamp(2.75rem, 5vw, 4.5rem)' }}>
       <div className="max-w-[1280px] mx-auto px-6">
-        {/* Section Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="space-y-3 max-w-2xl">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-9">
+          <div className="space-y-2.5 max-w-2xl">
             <span className="sketch-tape text-[var(--accent-blue)]">
               <Compass size={13} />
-              <span>What We Draw & Build</span>
+              <span>What We Build &amp; Grow</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--ink-primary)]">
-              Six focused ways we turn rough ideas into{' '}
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--ink-primary)]">
+              Six direct ways we help your business{' '}
               <span className="relative inline-block">
-                reliable software
+                win online
                 <DoodleUnderline color="var(--accent-blue)" className="absolute left-0 -bottom-2 w-full h-3" />
               </span>
             </h2>
-            <p className="text-base text-[var(--ink-secondary)] prose-measure">
-              Every engagement combines product clarity with measurable engineering—choose a single sprint or pair development with search and acquisition.
-            </p>
           </div>
 
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--ink-primary)] px-4 py-2.5 rounded-[8px] border border-[var(--border-sketch)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--ink-primary)] px-4 py-2.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] transition-colors shrink-0"
           >
-            <span>All 8 Capabilities</span>
+            <span>Open Interactive Service Hub</span>
             <ArrowUpRight size={15} />
           </Link>
         </div>
 
-        {/* Asymmetric 12-Column Sketch Grid (Zero 3-equal-column blocks) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {SERVICE_CARDS.map((card, idx) => (
             <motion.div
               key={card.slug}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.48, delay: idx * 0.08, ease: 'easeOut' }}
+              transition={{ duration: 0.42, delay: idx * 0.05, ease: 'easeOut' }}
               className={card.spanClass}
             >
               <Link
                 href={`/services/${card.slug}`}
-                className="sketch-card p-6 sm:p-7 h-full flex flex-col justify-between gap-6 group"
+                className="sketch-card p-5 sm:p-6 h-full flex flex-col justify-between gap-5 group"
               >
-                <div className="space-y-4">
+                <div className="space-y-3">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
                       <span
-                        className="w-10 h-10 rounded-[8px] flex items-center justify-center border-[1.5px] bg-[var(--surface-subtle)]"
+                        className="w-9 h-9 rounded-[8px] flex items-center justify-center border-[1.5px] bg-[var(--surface-paper)]"
                         style={{ borderColor: card.accent, color: card.accent }}
                       >
                         {card.icon}
@@ -156,24 +151,24 @@ export default function ServicesBentoSection() {
                       </span>
                     </div>
                     <ArrowUpRight
-                      size={18}
+                      size={17}
                       className="text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
                     />
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-bold text-[var(--ink-primary)] leading-snug">
+                  <h3 className="text-lg sm:text-xl font-bold text-[var(--ink-primary)] leading-snug">
                     {card.title}
                   </h3>
-                  <p className="text-sm sm:text-base text-[var(--ink-secondary)] prose-measure">
+                  <p className="text-sm text-[var(--ink-secondary)] prose-measure">
                     {card.summary}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-dashed border-[var(--border-sketch)] flex flex-wrap gap-2">
+                <div className="pt-3 border-t border-dashed border-[var(--border-sketch)] flex flex-wrap gap-2">
                   {card.deliverables.map((item) => (
                     <span
                       key={item}
-                      className="font-mono-stats text-xs px-2.5 py-1 rounded-[6px] bg-[var(--surface-subtle)] border border-[var(--border-sketch)] text-[var(--ink-secondary)]"
+                      className="font-mono-stats text-xs px-2.5 py-0.5 rounded-[6px] bg-[var(--surface-paper)] border border-[var(--border-sketch)] text-[var(--ink-secondary)]"
                     >
                       {item}
                     </span>

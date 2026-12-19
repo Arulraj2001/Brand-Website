@@ -108,7 +108,7 @@ export default function ContactClient() {
     'w-full px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder-[var(--ink-muted)] bg-[var(--surface-paper)] border border-[var(--border-sketch)] rounded-[8px] focus:outline-2 focus:outline-offset-2 focus:outline-[var(--accent-blue)] transition-colors';
 
   return (
-    <div style={{ paddingBlock: 'clamp(3.5rem, 7vw, 6.5rem)' }} className="min-h-[100dvh]">
+    <div style={{ paddingBlock: 'clamp(2.5rem, 5vw, 4.5rem)' }} className="min-h-[100dvh]">
       <div className="max-w-[1280px] mx-auto px-6 space-y-12">
         {/* Heading */}
         <div className="max-w-3xl space-y-4">
@@ -216,10 +216,10 @@ export default function ContactClient() {
                     Primary Capability Needed *
                   </label>
                   <select {...register('service_interested')} className={inputClass}>
-                    <option value="Website Development">Custom Website Development (Next.js / React / Shopify / WP)</option>
+                    <option value="Website Development">Business Website or E-Commerce Store (Any Platform)</option>
                     <option value="Old Website Upgrade">Old Website Speed &amp; Core Web Vitals Upgrade</option>
                     <option value="App Development">Mobile App Development (iOS &amp; Android)</option>
-                    <option value="SEO Optimization">Technical SEO &amp; Schema Architecture</option>
+                    <option value="SEO Optimization">SEO, AEO &amp; GEO Search Growth</option>
                     <option value="UGC Ads">UGC Video Ads Production</option>
                     <option value="Meta Ads">Meta &amp; LinkedIn Ads Management</option>
                     <option value="Local Business Marketing">Local Business Growth &amp; Maps</option>

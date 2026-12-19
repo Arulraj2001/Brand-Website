@@ -4,7 +4,6 @@ import HeroSection from '@/components/sections/HeroSection';
 import LogoMarquee from '@/components/ui/LogoMarquee';
 import ServicesBentoSection from '@/components/sections/ServicesBentoSection';
 import WhyChooseUsSection from '@/components/sections/WhyChooseUsSection';
-import PortfolioPreviewSection from '@/components/sections/PortfolioPreviewSection';
 import ProcessTimeline from '@/components/ui/ProcessTimeline';
 import TestimonialsCarousel from '@/components/sections/TestimonialsCarousel';
 import FinalCtaSection from '@/components/sections/FinalCtaSection';
@@ -24,17 +23,13 @@ import {
 const homeUrl = getSiteUrl();
 const siteName = getSiteName();
 const tagline = getDefaultTagline();
-const homeTitle = `${siteName} — Custom Websites, Mobile Apps & Technical SEO`;
+const homeTitle = `${siteName} — Custom Websites, Mobile Apps & SEO / AEO / GEO`;
 const homeOgUrl = getOgImageUrl({ title: homeTitle, description: tagline, type: 'website' });
 
 export const metadata: Metadata = {
-  title: {
-    absolute: homeTitle,
-  },
+  title: { absolute: homeTitle },
   description: tagline,
-  alternates: {
-    canonical: homeUrl,
-  },
+  alternates: { canonical: homeUrl },
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -63,31 +58,33 @@ export default async function HomePage() {
     <div className="flex flex-col min-h-[100dvh]">
       <JsonLd data={homeSchema} />
 
-      <HeroSection />
+      {/* 1. Compact Single-Screen Hero with Rummy Swipeable Project Stack */}
+      <HeroSection projects={projects} />
 
+      {/* 2. Client Strip */}
       <LogoMarquee />
 
+      {/* 3. Outcome-First Capabilities */}
       <ServicesBentoSection />
 
+      {/* 4. Compact Interactive Rules Inspector */}
       <WhyChooseUsSection />
 
-      <PortfolioPreviewSection projects={projects} />
-
-      {/* Execution Sprint Process */}
+      {/* 5. Compact 4-Stage Sprint Roadmap */}
       <section
-        className="border-t border-dashed border-[var(--border-sketch)] bg-[var(--surface-paper)]"
-        style={{ paddingBlock: 'clamp(4rem, 8vw, 8rem)' }}
+        className="border-t border-dashed border-[var(--border-sketch)]"
+        style={{ paddingBlock: 'clamp(2.75rem, 5vw, 4.5rem)' }}
       >
-        <div className="max-w-[1280px] mx-auto px-6 space-y-10">
-          <div className="max-w-2xl space-y-3">
-            <span className="sketch-tape text-[var(--accent-blue)]">
-              Sprint Roadmap
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--ink-primary)]">
-              Four clear stages from sketch to live URL
-            </h2>
-            <p className="text-base text-[var(--ink-secondary)] prose-measure">
-              A disciplined four-step pipeline built for time-zone flexibility, clean commits, and rapid weekly progress.
+        <div className="max-w-[1280px] mx-auto px-6 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <span className="sketch-tape text-[var(--accent-blue)]">Sprint Roadmap</span>
+              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--ink-primary)]">
+                Four clear steps from brief to live launch
+              </h2>
+            </div>
+            <p className="text-sm text-[var(--ink-secondary)] max-w-sm">
+              Predictable weekly milestones across any timezone, with zero guesswork.
             </p>
           </div>
 
@@ -95,8 +92,8 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* 6. Testimonials & Final CTA */}
       <TestimonialsCarousel testimonials={testimonials} />
-
       <FinalCtaSection />
     </div>
   );

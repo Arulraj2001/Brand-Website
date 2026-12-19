@@ -29,7 +29,7 @@ export default function TestimonialsCarousel({ testimonials }: TestimonialsCarou
   return (
     <section
       className="border-t border-dashed border-[var(--border-sketch)]"
-      style={{ paddingBlock: 'clamp(4rem, 8vw, 8rem)' }}
+      style={{ paddingBlock: 'clamp(2.5rem, 4.5vw, 4rem)' }}
     >
       <div className="max-w-[1280px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

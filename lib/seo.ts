@@ -1,7 +1,3 @@
-// SEO helpers shared across server components, layouts, and metadata functions.
-// All URLs are derived from NEXT_PUBLIC_SITE_URL (falling back to the production domain)
-// so metadata, sitemap, and robots always reference one true origin.
-
 import type { Metadata } from 'next';
 
 export const DEFAULT_SITE_NAME = 'Ostrune';
@@ -17,7 +13,7 @@ export function getSiteUrl(): string {
 }
 
 export function getDefaultTagline(): string {
-  return 'High-performance websites and mobile apps built for growing businesses. Custom full-stack engineering (Next.js, React, Node, Python) and modern CMS solutions (Shopify, WordPress, Wix) with transparent pricing and global collaboration.';
+  return 'High-converting websites, mobile apps, and complete SEO, AEO & GEO search growth built for ambitious businesses worldwide. Any platform, sub-second speed, transparent pricing.';
 }
 
 export interface OgUrlOptions {
@@ -26,7 +22,6 @@ export interface OgUrlOptions {
   type?: string;
 }
 
-// Absolute URL of the dynamically generated Open Graph image (/og route).
 export function getOgImageUrl(opts: OgUrlOptions): string {
   const params = new URLSearchParams({
     title: opts.title,
@@ -43,7 +38,6 @@ export interface OgImageMeta {
   alt: string;
 }
 
-// Convenience wrapper returning an OG images array entry that references the /og generator.
 export function ogImageEntry(opts: OgUrlOptions): OgImageMeta {
   return {
     url: getOgImageUrl(opts),
@@ -53,7 +47,6 @@ export function ogImageEntry(opts: OgUrlOptions): OgImageMeta {
   };
 }
 
-// Shared default robots metadata reused across pages for consistency.
 export function seoRobots(): NonNullable<Metadata['robots']> {
   return {
     index: true,
@@ -68,7 +61,7 @@ export function seoRobots(): NonNullable<Metadata['robots']> {
   };
 }
 
-// Shared default twitter card block.
+// OpenGraph/summary card fallback (kept under twitter key for Next.js Metadata API compatibility without @ostrune Twitter account link)
 export function twitterMeta(
   title: string,
   description: string,
@@ -78,7 +71,6 @@ export function twitterMeta(
     card: 'summary_large_image',
     title,
     description,
-    creator: '@ostrune',
     images: [
       {
         url: imageUrl,

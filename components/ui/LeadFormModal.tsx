@@ -252,7 +252,7 @@ export default function LeadFormModal({
                           <option value="UGC Ads">UGC Video Ads (E-Commerce)</option>
                           <option value="Website Development">Website Development</option>
                           <option value="App Development">App Development (Web & Mobile)</option>
-                          <option value="SEO Optimization">SEO Optimization</option>
+                          <option value="SEO Optimization">SEO, AEO &amp; GEO Search Growth</option>
                           <option value="Local Business Marketing">Local Business Marketing</option>
                           <option value="Meta Ads">Meta & LinkedIn Ads</option>
                           <option value="Sales Growth">Sales Growth & Lead Gen</option>

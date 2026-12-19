@@ -192,7 +192,7 @@ export default function AutoLeadModal() {
                       Sketching a New Build or Redesign? Get a Written Scope in 12h
                     </h2>
                     <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
-                      Custom Next.js websites, mobile apps (iOS/Android), or technical SEO repairs — get direct engineering feedback before committing.
+                      Business websites on any platform, mobile apps, or complete SEO, AEO &amp; GEO search growth — get practical feedback before committing.
                     </p>
                   </div>
 
@@ -253,11 +253,11 @@ export default function AutoLeadModal() {
                           className={inputClass}
                         >
                           <option value="" disabled>Select a Service *</option>
-                          <option value="Custom Website Development">Custom Website (Next.js / React / Node)</option>
+                          <option value="Custom Website Development">Business Website or E-Commerce (Any Platform)</option>
                           <option value="Mobile App Development">Mobile App Development (iOS & Android)</option>
                           <option value="Predictable Lead Generation">B2B & E-Commerce Lead Generation</option>
                           <option value="Website Speed Upgrade">Old Website Speed & Core Web Vitals</option>
-                          <option value="Technical SEO & Ads">Technical SEO, Meta & LinkedIn Ads</option>
+                          <option value="Technical SEO & Ads">SEO, AEO & GEO Growth + Paid Ads</option>
                         </select>
                       </div>
                     </div>

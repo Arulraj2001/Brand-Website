@@ -11,8 +11,8 @@ export const INITIAL_SITE_SETTINGS: SiteSettings = {
   whatsapp_number: '918637474067',
   email: 'arulraj8637@gmail.com',
   address: 'Tiruvannamalai, Tamil Nadu, India',
-  linkedin_url: 'https://linkedin.com/company/ostrune',
-  twitter_url: 'https://x.com/ostrune',
+  linkedin_url: 'https://linkedin.com/company/ostrune-digital',
+  twitter_url: '',
   instagram_url: 'https://instagram.com/ostrune',
   brand_name: 'Ostrune',
   trust_logos_text: '',
@@ -251,8 +251,11 @@ export async function fetchSiteSettingsFromSupabase(): Promise<SiteSettings> {
         whatsapp_number: data.whatsapp_number || local.whatsapp_number || INITIAL_SITE_SETTINGS.whatsapp_number,
         email: data.email || local.email || INITIAL_SITE_SETTINGS.email,
         address: data.address || local.address || INITIAL_SITE_SETTINGS.address,
-        linkedin_url: data.linkedin_url ?? local.linkedin_url ?? INITIAL_SITE_SETTINGS.linkedin_url,
-        twitter_url: data.twitter_url ?? local.twitter_url ?? INITIAL_SITE_SETTINGS.twitter_url,
+        linkedin_url:
+          data.linkedin_url && !data.linkedin_url.endsWith('/company/ostrune')
+            ? data.linkedin_url
+            : INITIAL_SITE_SETTINGS.linkedin_url,
+        twitter_url: '',
         instagram_url: data.instagram_url ?? local.instagram_url ?? INITIAL_SITE_SETTINGS.instagram_url,
         brand_name: data.brand_name || local.brand_name || INITIAL_SITE_SETTINGS.brand_name,
         trust_logos_text: data.trust_logos_text ?? local.trust_logos_text ?? INITIAL_SITE_SETTINGS.trust_logos_text,

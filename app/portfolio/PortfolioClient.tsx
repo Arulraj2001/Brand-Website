@@ -69,7 +69,7 @@ export default function PortfolioClient({ initialProjects = [] }: PortfolioClien
   };
 
   return (
-    <div style={{ paddingBlock: 'clamp(3.5rem, 7vw, 6.5rem)' }} className="min-h-[100dvh]">
+    <div style={{ paddingBlock: 'clamp(2.5rem, 5vw, 4.5rem)' }} className="min-h-[100dvh]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}

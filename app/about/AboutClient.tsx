@@ -12,7 +12,7 @@ export default function AboutClient() {
   const { teamMembers } = useTeamMembers();
 
   return (
-    <div style={{ paddingBlock: 'clamp(3.5rem, 7vw, 6.5rem)' }} className="space-y-20">
+    <div style={{ paddingBlock: 'clamp(2.5rem, 5vw, 4.5rem)' }} className="space-y-12">
       {/* 1. Asymmetric Intro Header */}
       <section className="max-w-[1280px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
@@ -57,7 +57,7 @@ export default function AboutClient() {
                 Shipping software across time zones without communication fog
               </h2>
               <p className="text-sm sm:text-base text-[var(--ink-secondary)]">
-                From Next.js web applications to Shopify, WordPress, and mobile MVPs, our workflow matches US, UK, European, APAC, and Indian working windows cleanly.
+                From custom business websites and customer portals to Shopify, WordPress, and mobile apps, our workflow matches US, UK, European, APAC, and Indian working windows cleanly.
               </p>
 
               <div className="space-y-3 pt-1">
@@ -103,7 +103,7 @@ export default function AboutClient() {
             <Code2 size={22} className="text-[var(--accent-purple)]" />
             <h3 className="text-xl font-bold text-[var(--ink-primary)]">Clean Code &amp; Sub-Second Speed</h3>
             <p className="text-sm sm:text-base text-[var(--ink-secondary)] prose-measure">
-              We profile Largest Contentful Paint, eliminate unused JavaScript, and structure PostgreSQL schemas carefully so products stay maintainable long after handover.
+              We profile mobile speed, streamline bloated layouts, and structure clean backends so websites load fast and stay reliable as traffic grows.
             </p>
           </div>
           <div className="md:col-span-5 sketch-card p-6 sm:p-7 space-y-3">
@@ -122,9 +122,9 @@ export default function AboutClient() {
           </div>
           <div className="md:col-span-7 sketch-card p-6 sm:p-7 space-y-3">
             <Cpu size={22} className="text-[var(--accent-blue)]" />
-            <h3 className="text-xl font-bold text-[var(--ink-primary)]">Built for Search &amp; Acquisition</h3>
+            <h3 className="text-xl font-bold text-[var(--ink-primary)]">Built for Google &amp; AI Search (AEO/GEO)</h3>
             <p className="text-sm sm:text-base text-[var(--ink-secondary)] prose-measure">
-              Technical SEO schemas, Core Web Vitals optimization, and clean conversion tracking ship alongside your UI rather than as an afterthought.
+              On-Page and Off-Page SEO, Technical Core Web Vitals, Answer Engine schema, and conversion tracking ship together rather than as afterthoughts.
             </p>
           </div>
         </div>
