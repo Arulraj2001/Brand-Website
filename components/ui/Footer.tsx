@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Mail, Phone, MapPin, Globe, ArrowRight, Sparkles } from 'lucide-react';
+import { Mail, Phone, MapPin, Globe } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 import ArusythApexLogo from './ArusythApexLogo';
 import { LinkedInIcon, InstagramIcon } from './SocialIcons';
@@ -19,12 +19,17 @@ export default function Footer() {
     return null;
   }
 
-  // Ensure new LinkedIn company handle is always served cleanly even if legacy row cached
   const rawLinkedin = (settings.linkedin_url || '').trim();
   const linkedinUrl =
     !rawLinkedin || rawLinkedin.endsWith('/company/ostrune')
       ? 'https://linkedin.com/company/ostrune-digital'
       : rawLinkedin;
+
+  const rawEmail = (settings.email || '').trim();
+  const displayEmail =
+    !rawEmail || rawEmail === 'arulraj8637@gmail.com'
+      ? 'ostrune.online@gmail.com'
+      : rawEmail;
 
   const jsonLdData = {
     '@context': 'https://schema.org',
@@ -34,7 +39,7 @@ export default function Footer() {
     '@id': siteUrl,
     url: siteUrl,
     telephone: settings.phone || '+91 8637474067',
-    email: settings.email || 'arulraj8637@gmail.com',
+    email: displayEmail,
     priceRange: '$$',
     address: {
       '@type': 'PostalAddress',
@@ -54,40 +59,7 @@ export default function Footer() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
       />
 
-      <div className="max-w-[1280px] mx-auto px-6 py-12 space-y-10">
-        {/* Top Quick-Scope Strip */}
-        <div className="p-5 sm:p-6 rounded-[8px] bg-[var(--surface-paper)] border-[1.5px] border-dashed border-[var(--border-sketch)] flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 font-mono-stats text-xs font-bold uppercase tracking-wider text-[var(--accent-purple)]">
-              <Sparkles size={13} />
-              <span>Free Website &amp; Search Audit</span>
-            </div>
-            <p className="text-sm sm:text-base font-bold text-[var(--ink-primary)]">
-              Want more qualified leads from Google, AI Search (AEO/GEO), or your website?
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2.5 shrink-0">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[8px] text-xs font-semibold bg-[var(--accent-purple)] text-[#FFFFFF] border-[1.5px] border-[var(--border-strong)] shadow-[2px_2px_0px_var(--border-strong)] hover:brightness-95 transition-all"
-            >
-              <span>Request Free Audit</span>
-              <ArrowRight size={14} />
-            </Link>
-            <a
-              href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent(
-                `Hi ${settings.brand_name || 'Ostrune'}! I want a free website & search audit.`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[8px] text-xs font-semibold bg-[var(--surface-card)] text-[var(--ink-primary)] border border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] transition-colors"
-            >
-              <WhatsAppIcon size={14} fill="currentColor" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
+      <div className="max-w-[1280px] mx-auto px-6 py-12 space-y-8">
         {/* Main 4-Column Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-dashed border-[var(--border-sketch)]">
           {/* Brand Column (4 cols) */}
@@ -191,8 +163,8 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2 font-mono-stats text-xs break-all">
                 <Mail size={14} className="text-[var(--accent-purple)] shrink-0" />
-                <a href={`mailto:${settings.email}`} className="hover:text-[var(--ink-primary)]">
-                  {settings.email}
+                <a href={`mailto:${displayEmail}`} className="hover:text-[var(--ink-primary)]">
+                  {displayEmail}
                 </a>
               </li>
             </ul>

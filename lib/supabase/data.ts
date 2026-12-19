@@ -9,7 +9,7 @@ type BlogPostPayload = Record<string, unknown>;
 export const INITIAL_SITE_SETTINGS: SiteSettings = {
   phone: '+91 8637474067',
   whatsapp_number: '918637474067',
-  email: 'arulraj8637@gmail.com',
+  email: 'ostrune.online@gmail.com',
   address: 'Tiruvannamalai, Tamil Nadu, India',
   linkedin_url: 'https://linkedin.com/company/ostrune-digital',
   twitter_url: '',
@@ -217,7 +217,21 @@ export function getSiteSettings(): SiteSettings {
   if (typeof window === 'undefined') return INITIAL_SITE_SETTINGS;
   try {
     const cached = localStorage.getItem('ostrune_site_settings');
-    if (cached) return JSON.parse(cached);
+    if (cached) {
+      const parsed = JSON.parse(cached) as SiteSettings;
+      return {
+        ...parsed,
+        email:
+          parsed.email && parsed.email !== 'arulraj8637@gmail.com'
+            ? parsed.email
+            : INITIAL_SITE_SETTINGS.email,
+        linkedin_url:
+          parsed.linkedin_url && !parsed.linkedin_url.endsWith('/company/ostrune')
+            ? parsed.linkedin_url
+            : INITIAL_SITE_SETTINGS.linkedin_url,
+        twitter_url: '',
+      };
+    }
   } catch {}
   return INITIAL_SITE_SETTINGS;
 }
@@ -249,7 +263,12 @@ export async function fetchSiteSettingsFromSupabase(): Promise<SiteSettings> {
         id: data.id || 'global',
         phone: data.phone || local.phone || INITIAL_SITE_SETTINGS.phone,
         whatsapp_number: data.whatsapp_number || local.whatsapp_number || INITIAL_SITE_SETTINGS.whatsapp_number,
-        email: data.email || local.email || INITIAL_SITE_SETTINGS.email,
+        email:
+          data.email && data.email !== 'arulraj8637@gmail.com'
+            ? data.email
+            : local.email && local.email !== 'arulraj8637@gmail.com'
+            ? local.email
+            : INITIAL_SITE_SETTINGS.email,
         address: data.address || local.address || INITIAL_SITE_SETTINGS.address,
         linkedin_url:
           data.linkedin_url && !data.linkedin_url.endsWith('/company/ostrune')

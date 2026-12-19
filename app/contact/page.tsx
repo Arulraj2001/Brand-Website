@@ -47,7 +47,7 @@ export default function ContactPage() {
       name: 'Ostrune',
       url: `${getSiteUrl()}/contact`,
       telephone: '+91 8637474067',
-      email: 'arulraj8637@gmail.com',
+      email: 'ostrune.online@gmail.com',
       priceRange: '$$',
       address: {
         streetAddress: 'Tiruvannamalai',

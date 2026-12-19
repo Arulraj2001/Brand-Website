@@ -100,7 +100,7 @@ function buildGlobalSchema(): JsonLdObject[] {
       name: siteName,
       url: baseUrl,
       telephone: '+91 8637474067',
-      email: 'arulraj8637@gmail.com',
+      email: 'ostrune.online@gmail.com',
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Tiruvannamalai',
@@ -214,7 +214,7 @@ function buildGlobalSchema(): JsonLdObject[] {
       contactPoint: {
         telephone: '+91 8637474067',
         contactType: 'customer service',
-        email: 'arulraj8637@gmail.com',
+        email: 'ostrune.online@gmail.com',
         availableLanguage: ['English', 'Tamil'],
       },
     }),
