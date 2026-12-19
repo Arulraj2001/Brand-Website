@@ -24,4 +24,4 @@
 ## Proof & Resources
 - [Shipped Case Studies](https://ostrune.netlify.app/portfolio): Verified before/after speed, conversion, and revenue case studies.
 - [Engineering & Growth Guides](https://ostrune.netlify.app/blog): Research-backed guides on speed optimization, search visibility, AEO, and GEO.
-- [Request a Written 12-Hour Scope](https://ostrune.netlify.app/contact): Submit your domain or project notes for a complimentary technical and search review.
+- [Request a Custom Project Scope](https://ostrune.netlify.app/contact): Submit your domain or project notes for a complimentary technical and search review.

@@ -41,26 +41,20 @@ export default function Navbar() {
   const cleanPhoneTel = settings.phone.replace(/[^0-9+]/g, '');
 
   return (
-    <header className="sticky top-0 left-0 right-0 z-[100] px-4 sm:px-6 pt-3 pb-2 pointer-events-none">
+    <header className="sticky top-0 left-0 right-0 z-[100] bg-[var(--surface-primary)]/90 backdrop-blur-md border-b border-dashed border-[var(--border-sketch)]/60 px-4 sm:px-6 py-3">
       <div
-        className={`max-w-[1280px] w-full mx-auto px-4 sm:px-5 flex items-center justify-between transition-all duration-200 pointer-events-auto rounded-[8px] border-[1.5px] ${
+        className={`max-w-[1280px] w-full mx-auto px-4 sm:px-5 flex items-center justify-between transition-all duration-200 rounded-[8px] border-[1.5px] ${
           scrolled
-            ? 'h-[60px] bg-[var(--surface-card)]/95 backdrop-blur-md border-[var(--border-strong)] shadow-[4px_4px_0px_var(--border-sketch)]'
-            : 'h-[64px] bg-[var(--surface-card)]/90 backdrop-blur-sm border-[var(--border-sketch)] shadow-[0_2px_12px_rgba(42,42,42,0.06)]'
+            ? 'h-[58px] bg-[var(--surface-card)] border-[var(--border-strong)] shadow-[4px_4px_0px_var(--border-sketch)]'
+            : 'h-[60px] bg-[var(--surface-card)] border-[var(--border-sketch)] shadow-[0_2px_12px_rgba(42,42,42,0.06)]'
         }`}
       >
         {/* Brand Logo Left */}
         <Link href="/" className="flex items-center gap-2.5 group shrink-0">
           <ArusythApexLogo size={32} className="group-hover:-translate-y-0.5 transition-transform" />
-          <div className="flex items-center gap-2">
-            <span className="font-bold text-lg tracking-tight text-[var(--ink-primary)]">
-              {settings.brand_name || 'Ostrune'}
-            </span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono-stats font-medium text-[var(--accent-teal)] px-2 py-0.5 rounded-[6px] border border-[var(--accent-teal)]/40 bg-[var(--surface-subtle)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-teal)]" />
-              Open for Q1
-            </span>
-          </div>
+          <span className="font-bold text-lg tracking-tight text-[var(--ink-primary)]">
+            {settings.brand_name || 'Ostrune'}
+          </span>
         </Link>
 
         {/* Center Navigation */}
@@ -133,7 +127,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="mt-2 max-w-[1280px] mx-auto lg:hidden bg-[var(--surface-card)] border-[1.5px] border-[var(--border-strong)] rounded-[8px] p-4 shadow-[6px_6px_0px_var(--border-sketch)] pointer-events-auto space-y-3 z-[200]">
+        <div className="mt-2 max-w-[1280px] mx-auto lg:hidden bg-[var(--surface-card)] border-[1.5px] border-[var(--border-strong)] rounded-[8px] p-4 shadow-[6px_6px_0px_var(--border-sketch)] space-y-3 z-[200]">
           <nav className="flex flex-col gap-1">
             {navLinks.map((link) => {
               const isActive =

@@ -60,7 +60,7 @@ export default function Footer() {
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 font-mono-stats text-xs font-bold uppercase tracking-wider text-[var(--accent-purple)]">
               <Sparkles size={13} />
-              <span>Free 12-Hour Website &amp; Search Audit</span>
+              <span>Free Website &amp; Search Audit</span>
             </div>
             <p className="text-sm sm:text-base font-bold text-[var(--ink-primary)]">
               Want more qualified leads from Google, AI Search (AEO/GEO), or your website?

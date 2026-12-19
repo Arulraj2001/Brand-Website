@@ -212,7 +212,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               Want a written scope for {service.title}?
             </h2>
             <p className="text-sm text-[var(--ink-secondary)]">
-              Receive timeline, recommendations, and clear pricing within 12 hours.
+              Receive timeline, recommendations, and clear pricing directly in your inbox.
             </p>
           </div>
           <Button href="/contact" variant="primary" size="md" className="shrink-0">

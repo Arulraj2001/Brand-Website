@@ -36,7 +36,7 @@ export default function BlogEndCta({ category, postSlug, postTitle }: BlogEndCta
           <div className="space-y-2.5 text-sm text-[var(--ink-secondary)]">
             <div className="flex items-center gap-2">
               <CheckCircle2 size={16} className="text-[var(--accent-teal)] shrink-0" />
-              <span>Written audit &amp; sprint plan delivered within 12 hours</span>
+              <span>Written audit &amp; action plan sent directly to your inbox</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 size={16} className="text-[var(--accent-teal)] shrink-0" />

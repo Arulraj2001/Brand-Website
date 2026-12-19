@@ -162,7 +162,7 @@ export default function AutoLeadModal() {
                       Architecture Request Received
                     </h3>
                     <p className="text-sm text-[var(--ink-secondary)] max-w-sm mx-auto">
-                      Our technical lead will review your brief and respond with a practical scope within 12 hours.
+                      Our lead architect will review your brief and respond with a practical action plan.
                     </p>
                   </div>
                   <a
@@ -189,7 +189,7 @@ export default function AutoLeadModal() {
                       <span>Free Architecture &amp; Scope Review</span>
                     </span>
                     <h2 className="text-xl sm:text-2xl font-bold text-[var(--ink-primary)] leading-snug">
-                      Sketching a New Build or Redesign? Get a Written Scope in 12h
+                      Sketching a New Build or Redesign? Get a Custom Scope Plan
                     </h2>
                     <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
                       Business websites on any platform, mobile apps, or complete SEO, AEO &amp; GEO search growth — get practical feedback before committing.
@@ -294,7 +294,7 @@ export default function AutoLeadModal() {
                   </form>
 
                   <div className="pt-2 flex items-center justify-between text-xs text-[var(--ink-muted)] border-t border-dashed border-[var(--border-sketch)]">
-                    <span className="flex items-center gap-1"><Clock size={12} className="text-[var(--accent-amber)]" /> 12h Reply</span>
+                    <span className="flex items-center gap-1"><Clock size={12} className="text-[var(--accent-amber)]" /> Same-Day Reply</span>
                     <span className="flex items-center gap-1"><ShieldCheck size={12} className="text-[var(--accent-blue)]" /> No Obligation</span>
                     <span className="flex items-center gap-1"><CheckCircle2 size={12} className="text-[var(--accent-teal)]" /> Direct Lead Review</span>
                   </div>

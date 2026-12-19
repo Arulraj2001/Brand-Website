@@ -138,7 +138,7 @@ export default function BlogPostClientView({
       : null;
 
   return (
-    <div style={{ paddingBlock: 'clamp(3.5rem, 7vw, 6.5rem)' }} className="min-h-[100dvh]">
+    <div className="pt-8 pb-16 sm:pt-10 sm:pb-20 min-h-[100dvh]">
       {faqJsonLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       )}
@@ -189,17 +189,19 @@ export default function BlogPostClientView({
           </div>
         </div>
 
-        <div className="relative h-64 sm:h-[420px] w-full rounded-[8px] overflow-hidden border-[1.5px] border-[var(--border-strong)] shadow-[6px_6px_0px_var(--border-sketch)] bg-[var(--surface-paper)]">
+        <div className="relative aspect-[1200/630] w-full rounded-[8px] overflow-hidden border-[1.5px] border-[var(--border-strong)] shadow-[6px_6px_0px_var(--border-sketch)] bg-[var(--surface-paper)]">
           <Image
             src={
-              post.cover_image_url ||
-              `/api/blog-banner?title=${encodeURIComponent(post.title)}&category=${encodeURIComponent(post.category)}&excerpt=${encodeURIComponent(post.excerpt || '')}&city=${encodeURIComponent(post.city || 'Global')}`
+              post.cover_image_url?.includes('/api/blog-banner')
+                ? post.cover_image_url.slice(post.cover_image_url.indexOf('/api/blog-banner'))
+                : post.cover_image_url ||
+                  `/api/blog-banner?title=${encodeURIComponent(post.title)}&category=${encodeURIComponent(post.category)}&excerpt=${encodeURIComponent(post.excerpt || '')}&city=${encodeURIComponent(post.city || 'Global')}`
             }
             alt={coverAltText}
             fill
             priority
             sizes="(max-width: 768px) 100vw, 90vw"
-            className="object-cover"
+            className="object-contain"
           />
         </div>
 

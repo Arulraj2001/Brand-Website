@@ -30,6 +30,16 @@ function getReadTimeMinutes(content?: string): number {
   return Math.max(2, Math.ceil(wordCount / 200));
 }
 
+function resolveCoverUrl(post: BlogPost): string {
+  const raw = (post.cover_image_url || '').trim();
+  if (raw.includes('/api/blog-banner')) {
+    const idx = raw.indexOf('/api/blog-banner');
+    return raw.slice(idx);
+  }
+  if (raw) return raw;
+  return `/api/blog-banner?title=${encodeURIComponent(post.title)}&category=${encodeURIComponent(post.category)}&excerpt=${encodeURIComponent(post.excerpt || '')}&city=${encodeURIComponent(post.city || 'Global')}`;
+}
+
 export default function BlogPageClient({ initialPosts = [] }: { initialPosts?: BlogPost[] }) {
   const [posts, setPosts] = useState<BlogPost[]>(initialPosts);
   const [filter, setFilter] = useState<string>('all');
@@ -98,53 +108,55 @@ export default function BlogPageClient({ initialPosts = [] }: { initialPosts?: B
   const handlePageChange = (page: number) => {
     if (page < 1 || page > totalPages) return;
     setCurrentPage(page);
-    window.scrollTo({ top: 420, behavior: 'smooth' });
+    window.scrollTo({ top: 340, behavior: 'smooth' });
   };
 
   return (
-    <div style={{ paddingBlock: 'clamp(3.5rem, 7vw, 6.5rem)' }} className="min-h-[100dvh]">
-      <div className="max-w-[1280px] mx-auto px-6 space-y-12">
-        {/* Header */}
-        <div className="max-w-3xl space-y-4">
-          <span className="sketch-tape text-[var(--accent-blue)]">
-            Engineering Field Notes
-          </span>
-          <h1 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-bold tracking-tight text-[var(--ink-primary)] leading-[1.12]">
-            Practical blueprints for{' '}
-            <span className="relative inline-block text-[var(--accent-purple)]">
-              speed, SEO, and growth
-              <DoodleUnderline color="var(--accent-purple)" className="absolute left-0 -bottom-2 w-full h-3" />
+    <div className="pt-8 pb-16 sm:pt-10 sm:pb-20 min-h-[100dvh]">
+      <div className="max-w-[1280px] mx-auto px-6 space-y-9">
+        {/* Header with Proper Breathing Room Below Navbar */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="max-w-2xl space-y-3">
+            <span className="sketch-tape text-[var(--accent-blue)]">
+              Growth &amp; Engineering Notes
             </span>
-          </h1>
-          <p className="text-base sm:text-lg text-[var(--ink-secondary)] prose-measure">
-            Step-by-step engineering write-ups covering Next.js runtime performance, Core Web Vitals repairs, and search architecture.
-          </p>
+            <h1 className="text-[clamp(2rem,4vw,3.1rem)] font-bold tracking-tight text-[var(--ink-primary)] leading-[1.12]">
+              Practical guides for{' '}
+              <span className="relative inline-block text-[var(--accent-purple)]">
+                speed, SEO, AEO &amp; GEO
+                <DoodleUnderline color="var(--accent-purple)" className="absolute left-0 -bottom-2 w-full h-3" />
+              </span>
+            </h1>
+            <p className="text-sm sm:text-base text-[var(--ink-secondary)] prose-measure">
+              Actionable breakdowns on website speed, search rankings, AI answer engine visibility (AEO &amp; GEO), and conversion design.
+            </p>
+          </div>
+          <div className="font-mono-stats text-xs text-[var(--ink-muted)] shrink-0">
+            {sortedPosts.length} published guides
+          </div>
         </div>
 
-        {/* Featured Post */}
+        {/* Featured Guide Card — Compact & Aspect-Accurate (No Cropping) */}
         {!loading && featuredPost && (
           <div className="sketch-offset-box overflow-hidden group">
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-6 relative min-h-[260px] lg:min-h-[340px] bg-[var(--surface-paper)] border-b lg:border-b-0 lg:border-r border-dashed border-[var(--border-sketch)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-5 relative aspect-[1200/630] w-full bg-[var(--surface-paper)] border-b lg:border-b-0 lg:border-r border-dashed border-[var(--border-sketch)] overflow-hidden">
                 <Image
-                  src={
-                    featuredPost.cover_image_url ||
-                    `/api/blog-banner?title=${encodeURIComponent(featuredPost.title)}&category=${encodeURIComponent(featuredPost.category)}&excerpt=${encodeURIComponent(featuredPost.excerpt || '')}&city=${encodeURIComponent(featuredPost.city || 'Global')}`
-                  }
+                  src={resolveCoverUrl(featuredPost)}
                   alt={featuredPost.title}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                 />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[6px] bg-[var(--surface-card)] border border-[var(--border-strong)] font-mono-stats text-xs font-semibold text-[var(--accent-purple)]">
-                  Featured Note
-                </span>
               </div>
 
-              <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5">
-                <div className="space-y-3">
+              <div className="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
+                <div className="space-y-2.5">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-mono-stats text-[var(--ink-muted)]">
+                    <span className="px-2 py-0.5 rounded-[6px] bg-[var(--surface-subtle)] border border-[var(--border-strong)] font-semibold text-[var(--accent-purple)]">
+                      Featured
+                    </span>
                     <span className="uppercase font-semibold text-[var(--accent-blue)]">
                       {featuredPost.category.replace('_', ' ')}
                     </span>
@@ -163,28 +175,29 @@ export default function BlogPageClient({ initialPosts = [] }: { initialPosts?: B
                     </span>
                   </div>
 
-                  <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] leading-snug">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[var(--ink-primary)] leading-snug">
                     <Link href={`/blog/${featuredPost.slug}`} className="hover:text-[var(--accent-purple)] transition-colors">
                       {featuredPost.title}
                     </Link>
                   </h2>
 
-                  <p className="text-sm sm:text-base text-[var(--ink-secondary)] line-clamp-3 prose-measure">
+                  <p className="text-sm text-[var(--ink-secondary)] line-clamp-2 prose-measure">
                     {featuredPost.excerpt}
                   </p>
-
-                  {featuredPost.target_keyword && (
-                    <span className="inline-flex items-center gap-1 font-mono-stats text-xs px-2.5 py-1 rounded-[6px] bg-[var(--surface-subtle)] border border-[var(--border-sketch)] text-[var(--ink-secondary)]">
-                      <Tag size={11} className="text-[var(--accent-teal)]" /> #{featuredPost.target_keyword.replace(/\s+/g, '-')}
-                    </span>
-                  )}
                 </div>
 
-                <div className="pt-4 border-t border-dashed border-[var(--border-sketch)] flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 text-xs font-mono-stats text-[var(--ink-secondary)]">
-                    <User size={13} className="text-[var(--accent-amber)]" />
-                    {featuredPost.author_name || 'Ostrune Team'}
-                  </span>
+                <div className="pt-3 border-t border-dashed border-[var(--border-sketch)] flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono-stats text-[var(--ink-secondary)]">
+                      <User size={13} className="text-[var(--accent-amber)]" />
+                      {featuredPost.author_name || 'Ostrune Team'}
+                    </span>
+                    {featuredPost.target_keyword && (
+                      <span className="hidden sm:inline-flex items-center gap-1 font-mono-stats text-[11px] px-2 py-0.5 rounded-[6px] bg-[var(--surface-paper)] border border-[var(--border-sketch)] text-[var(--ink-muted)]">
+                        <Tag size={10} className="text-[var(--accent-teal)]" /> #{featuredPost.target_keyword.replace(/\s+/g, '-')}
+                      </span>
+                    )}
+                  </div>
                   <Button href={`/blog/${featuredPost.slug}`} variant="primary" size="sm">
                     <span>Read Guide</span>
                     <ArrowUpRight size={14} />
@@ -196,10 +209,10 @@ export default function BlogPageClient({ initialPosts = [] }: { initialPosts?: B
         )}
 
         {/* Search, Sort & Filters */}
-        <div className="space-y-4">
+        <div className="space-y-3.5">
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <Search size={16} className="absolute left-3.5 top-3 text-[var(--ink-muted)]" />
+              <Search size={15} className="absolute left-3.5 top-3 text-[var(--ink-muted)]" />
               <input
                 type="text"
                 value={searchQuery}
@@ -208,13 +221,13 @@ export default function BlogPageClient({ initialPosts = [] }: { initialPosts?: B
                   setCurrentPage(1);
                 }}
                 placeholder="Search articles by title or keyword..."
-                className="w-full pl-10 pr-16 py-2.5 text-sm rounded-[8px] bg-[var(--surface-card)] border border-[var(--border-sketch)] text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-2 focus:outline-offset-2 focus:outline-[var(--accent-blue)]"
+                className="w-full pl-10 pr-16 py-2 text-sm rounded-[8px] bg-[var(--surface-card)] border border-[var(--border-sketch)] text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-2 focus:outline-offset-2 focus:outline-[var(--accent-blue)]"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-2.5 text-xs font-mono-stats font-semibold text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
+                  className="absolute right-3 top-2 text-xs font-mono-stats font-semibold text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
                 >
                   Clear
                 </button>
@@ -242,11 +255,11 @@ export default function BlogPageClient({ initialPosts = [] }: { initialPosts?: B
           <div className="flex flex-wrap gap-2">
             {[
               { id: 'all', label: 'All Articles' },
-              { id: 'seo', label: 'SEO' },
-              { id: 'web_dev', label: 'Web Dev' },
-              { id: 'app_dev', label: 'App Dev' },
+              { id: 'seo', label: 'SEO / AEO / GEO' },
+              { id: 'web_dev', label: 'Web Builds' },
+              { id: 'app_dev', label: 'Mobile Apps' },
               { id: 'website_upgrade', label: 'Speed Upgrade' },
-              { id: 'local_business', label: 'Local Business' },
+              { id: 'local_business', label: 'Local Maps' },
               { id: 'meta_ads', label: 'Meta Ads' },
               { id: 'ugc_ads', label: 'UGC Ads' },
               { id: 'sales_growth', label: 'CRO' },
@@ -274,15 +287,16 @@ export default function BlogPageClient({ initialPosts = [] }: { initialPosts?: B
           </div>
         </div>
 
-        {/* Posts Grid (Asymmetric 2-col alternating notebook cards, avoiding 3-equal-column row) */}
+        {/* Balanced Medium 3-Column Index Grid with Unclipped 1200/630 Images */}
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="h-72 sketch-skeleton" />
             <div className="h-72 sketch-skeleton" />
             <div className="h-72 sketch-skeleton" />
           </div>
         ) : filteredPosts.length === 0 ? (
-          <div className="sketch-card p-10 text-center space-y-3 max-w-lg mx-auto">
-            <BookOpen size={30} className="mx-auto text-[var(--accent-purple)]" />
+          <div className="sketch-card p-8 text-center space-y-3 max-w-lg mx-auto">
+            <BookOpen size={28} className="mx-auto text-[var(--accent-purple)]" />
             <h3 className="text-lg font-bold text-[var(--ink-primary)]">No Matching Articles</h3>
             <p className="text-sm text-[var(--ink-secondary)]">
               Try a different keyword or reset the category filter.
@@ -290,63 +304,67 @@ export default function BlogPageClient({ initialPosts = [] }: { initialPosts?: B
           </div>
         ) : gridPosts.length === 0 ? null : (
           <div className="space-y-8">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               <AnimatePresence mode="popLayout">
-                {paginatedPosts.map((post, idx) => {
+                {paginatedPosts.map((post) => {
                   const pubDate = post.published_at || post.created_at;
                   const formattedDate = pubDate
                     ? new Date(pubDate).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })
                     : 'Recent';
-                  const spanClass = idx % 2 === 0 ? 'md:col-span-7' : 'md:col-span-5';
 
                   return (
                     <motion.article
                       layout
                       key={post.id}
-                      initial={{ opacity: 0, y: 12 }}
+                      initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className={`${spanClass} sketch-card overflow-hidden flex flex-col justify-between group`}
+                      transition={{ duration: 0.22 }}
+                      className="sketch-card overflow-hidden flex flex-col justify-between group"
                     >
-                      <div className="relative h-52 w-full bg-[var(--surface-paper)] border-b border-dashed border-[var(--border-sketch)]">
+                      {/* Exact 1200/630 aspect ratio container -> zero cropped text */}
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="relative aspect-[1200/630] w-full bg-[var(--surface-paper)] border-b border-dashed border-[var(--border-sketch)] block overflow-hidden"
+                      >
                         <Image
-                          src={
-                            post.cover_image_url ||
-                            `/api/blog-banner?title=${encodeURIComponent(post.title)}&category=${encodeURIComponent(post.category)}&excerpt=${encodeURIComponent(post.excerpt || '')}&city=${encodeURIComponent(post.city || 'Global')}`
-                          }
+                          src={resolveCoverUrl(post)}
                           alt={post.title}
                           fill
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                          className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                         />
-                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-[6px] bg-[var(--surface-card)] border border-[var(--border-strong)] font-mono-stats text-[11px] font-semibold uppercase text-[var(--ink-primary)]">
-                          {post.category.replace('_', ' ')}
-                        </span>
-                        {post.city && (
-                          <span className="absolute top-3 right-3 px-2 py-0.5 rounded-[6px] bg-[var(--surface-card)] border border-[var(--border-sketch)] font-mono-stats text-[11px] text-[var(--ink-secondary)] inline-flex items-center gap-1">
-                            <MapPin size={10} className="text-[var(--accent-blue)]" /> {post.city}
-                          </span>
-                        )}
-                      </div>
+                      </Link>
 
-                      <div className="p-6 flex-1 flex flex-col justify-between gap-4">
-                        <div className="space-y-2.5">
-                          <div className="flex items-center gap-2 text-xs font-mono-stats text-[var(--ink-muted)]">
-                            <span>{formattedDate}</span>
-                            <span>•</span>
-                            <span>{getReadTimeMinutes(post.content)} min read</span>
+                      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+                        <div className="space-y-2">
+                          <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-mono-stats text-[var(--ink-muted)]">
+                            <span className="px-2 py-0.5 rounded-[6px] bg-[var(--surface-subtle)] border border-[var(--border-sketch)] font-semibold uppercase text-[var(--accent-purple)]">
+                              {post.category.replace('_', ' ')}
+                            </span>
+                            {post.city && (
+                              <span className="inline-flex items-center gap-1">
+                                <MapPin size={10} className="text-[var(--accent-blue)]" /> {post.city}
+                              </span>
+                            )}
                           </div>
-                          <h3 className="text-lg sm:text-xl font-bold text-[var(--ink-primary)] leading-snug">
+
+                          <div className="text-[11px] font-mono-stats text-[var(--ink-muted)]">
+                            {formattedDate} • {getReadTimeMinutes(post.content)} min read
+                          </div>
+
+                          <h3 className="text-base font-bold text-[var(--ink-primary)] leading-snug line-clamp-2">
                             <Link href={`/blog/${post.slug}`} className="hover:text-[var(--accent-purple)] transition-colors">
                               {post.title}
                             </Link>
                           </h3>
-                          <p className="text-sm text-[var(--ink-secondary)] line-clamp-2">{post.excerpt}</p>
+                          <p className="text-xs sm:text-sm text-[var(--ink-secondary)] line-clamp-2">
+                            {post.excerpt}
+                          </p>
                         </div>
 
-                        <div className="pt-3 border-t border-dashed border-[var(--border-sketch)] flex items-center justify-between text-xs font-mono-stats">
-                          <span className="text-[var(--ink-muted)] truncate max-w-[140px]">
+                        <div className="pt-2.5 border-t border-dashed border-[var(--border-sketch)] flex items-center justify-between text-xs font-mono-stats">
+                          <span className="text-[var(--ink-muted)] truncate max-w-[130px]">
                             By {post.author_name || 'Ostrune'}
                           </span>
                           <Link
@@ -365,7 +383,7 @@ export default function BlogPageClient({ initialPosts = [] }: { initialPosts?: B
             </div>
 
             {totalPages > 1 && (
-              <div className="pt-6 border-t border-dashed border-[var(--border-sketch)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-stats">
+              <div className="pt-5 border-t border-dashed border-[var(--border-sketch)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-stats">
                 <p className="text-[var(--ink-muted)]">
                   Showing {startIndex + 1}–{Math.min(startIndex + POSTS_PER_PAGE, gridPosts.length)} of {gridPosts.length}
                 </p>

@@ -33,7 +33,7 @@ export default function FinalCtaSection() {
                 <span>Ready to sketch the next build?</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--ink-primary)]">
-                Send your goals—get a written scope and search plan in 12 hours.
+                Send your goals—get a clear project scope and growth plan.
               </h2>
               <p className="text-base text-[var(--ink-secondary)] prose-measure">
                 Whether you need a fresh business website, a mobile app, higher Google and AI search visibility (SEO, AEO &amp; GEO), or a sub-second storefront rebuild, we map clear steps before you spend a dollar.

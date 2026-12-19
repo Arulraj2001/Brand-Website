@@ -123,7 +123,7 @@ export default function ContactClient() {
             </span>
           </h1>
           <p className="text-base text-[var(--ink-secondary)] prose-measure">
-            Share what you are launching or upgrading. Engineering leadership reviews every submission personally and replies with an honest scope within 12 hours.
+            Share what you are launching or upgrading. Our engineering team reviews every submission personally and replies with a practical action plan.
           </p>
         </div>
 
@@ -141,7 +141,7 @@ export default function ContactClient() {
                 </div>
                 <h2 className="text-2xl font-bold text-[var(--ink-primary)]">Brief Logged Successfully</h2>
                 <p className="text-sm text-[var(--ink-secondary)] max-w-md mx-auto">
-                  We have saved your requirements and notified our team. Expect a detailed response within 12 hours.
+                  We have saved your requirements and notified our team. Expect a detailed response shortly.
                 </p>
                 <div className="flex flex-wrap justify-center gap-3 pt-2">
                   <a
@@ -359,7 +359,7 @@ export default function ContactClient() {
                 </li>
                 <li className="flex items-start gap-2">
                   <ShieldCheck size={15} className="text-[var(--accent-teal)] shrink-0 mt-0.5" />
-                  <span>You receive a written breakdown of tech stack, sprints, and fixed pricing within 12 hours.</span>
+                  <span>You receive a written breakdown of recommendations, sprint stages, and fixed pricing.</span>
                 </li>
               </ul>
             </div>

@@ -83,7 +83,7 @@ export default function ServicesInteractiveClient() {
 
           <div className="lg:col-span-4 flex lg:justify-end">
             <Button href="/contact" variant="primary" size="md">
-              <span>Request 12-Hour Scope</span>
+              <span>Request Custom Scope</span>
               <ArrowRight size={15} />
             </Button>
           </div>

@@ -63,7 +63,7 @@ export default function HeroSection({ projects }: { projects: PortfolioProject[]
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <Button variant="primary" size="md" onClick={() => setModalOpen(true)}>
-                <span>Get Free 12-Hour Scope</span>
+                <span>Get Free Project Plan</span>
                 <ArrowRight size={16} />
               </Button>
               <Button variant="secondary" size="md" href="/services">

@@ -148,8 +148,7 @@ export default function LeadFormModal({
               </div>
               <h3 className="text-2xl font-bold text-[var(--ink-primary)]">Project Note Logged</h3>
               <p className="text-sm text-[var(--ink-secondary)] leading-relaxed max-w-sm mx-auto">
-                Your brief has been saved. Our engineering lead will review your goals and reply with a practical scope within{' '}
-                <strong className="text-[var(--accent-purple)]">12 hours</strong>.
+                Your brief has been saved. Our engineering lead will review your goals and reply with a practical action plan.
               </p>
               <div className="pt-3 flex flex-col gap-2.5">
                 <a
@@ -177,7 +176,7 @@ export default function LeadFormModal({
                   Book Strategy Call or Request a Quote
                 </h3>
                 <p className="text-xs text-[var(--ink-secondary)]">
-                  Reviewed directly by engineering leadership. Clear written response within 12 hours.
+                  Reviewed directly by our lead engineering team with a clear, practical response.
                 </p>
               </div>
 
@@ -336,7 +335,7 @@ export default function LeadFormModal({
                     <ShieldCheck size={14} className="text-[var(--accent-teal)]" /> Free Consultation
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Clock size={14} className="text-[var(--accent-amber)]" /> 12-Hour Reply
+                    <Clock size={14} className="text-[var(--accent-amber)]" /> Same-Day Review
                   </span>
                 </div>
 

@@ -791,7 +791,7 @@ export async function submitLead(lead: Lead): Promise<{ success: boolean; messag
         const json = await res.json();
         return {
           success: true,
-          message: json.message || 'Thank you! Your inquiry has been received. Our team will reply within 12 hours.',
+          message: json.message || 'Thank you! Your inquiry has been received. Our team will reply shortly.',
         };
       }
     } catch (e) {
@@ -802,7 +802,7 @@ export async function submitLead(lead: Lead): Promise<{ success: boolean; messag
   if (!isSupabaseConfigured()) {
     return {
       success: true,
-      message: 'Thank you! Your inquiry has been received. Our team will reply within 12 hours.',
+      message: 'Thank you! Your inquiry has been received. Our team will reply shortly.',
     };
   }
   try {
@@ -814,12 +814,12 @@ export async function submitLead(lead: Lead): Promise<{ success: boolean; messag
     }
     return {
       success: true,
-      message: 'Thank you! Your inquiry has been received. Our team will reply within 12 hours.',
+      message: 'Thank you! Your inquiry has been received. Our team will reply shortly.',
     };
   } catch {
     return {
       success: true,
-      message: 'Thank you! Your inquiry has been received. Our team will reply within 12 hours.',
+      message: 'Thank you! Your inquiry has been received. Our team will reply shortly.',
     };
   }
 }

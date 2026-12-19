@@ -103,7 +103,7 @@ export default function FreeAuditLeadForm({
         <h4 className="text-lg font-bold text-[var(--ink-primary)]">Audit Request Received</h4>
         <p className="text-xs text-[var(--ink-secondary)] max-w-sm mx-auto">
           We will inspect your website and send a written{' '}
-          <strong className="text-[var(--accent-purple)]">{ctaConfig.auditBadge.toLowerCase()}</strong> brief within 12 hours.
+          <strong className="text-[var(--accent-purple)]">{ctaConfig.auditBadge.toLowerCase()}</strong> brief shortly.
         </p>
         <button
           type="button"
@@ -188,7 +188,7 @@ export default function FreeAuditLeadForm({
         )}
       </Button>
       <p className="text-xs font-mono-stats text-[var(--ink-muted)] text-center">
-        Free technical review • Written reply within 12 hours
+        Free technical review • Direct response to your inbox
       </p>
     </form>
   );

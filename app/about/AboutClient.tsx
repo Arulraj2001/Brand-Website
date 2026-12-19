@@ -38,7 +38,7 @@ export default function AboutClient() {
               Operating Rule
             </div>
             <p className="text-sm font-medium text-[var(--ink-primary)]">
-              Direct Git commits, clear written scopes in 12 hours, and full code ownership for every client.
+              Direct engineering updates, clear written scopes, and full code ownership for every client.
             </p>
           </div>
         </div>
