@@ -112,8 +112,8 @@ function buildGlobalSchema(): JsonLdObject[] {
       priceRange: '$$',
       image: `${baseUrl}/logo.png`,
       sameAs: [
-        'https://linkedin.com/company/ostrune-digital',
-        'https://instagram.com/ostrune',
+        'https://www.linkedin.com/company/ostrune-digital/',
+        'https://www.instagram.com/ostrune.digital/',
       ],
     },
     organizationSchema({
@@ -122,8 +122,8 @@ function buildGlobalSchema(): JsonLdObject[] {
       logo: `${baseUrl}/logo.png`,
       description: defaultTagline,
       sameAs: [
-        'https://linkedin.com/company/ostrune-digital',
-        'https://instagram.com/ostrune',
+        'https://www.linkedin.com/company/ostrune-digital/',
+        'https://www.instagram.com/ostrune.digital/',
       ],
       address: {
         streetAddress: 'Tiruvannamalai',

@@ -22,8 +22,14 @@ export default function Footer() {
   const rawLinkedin = (settings.linkedin_url || '').trim();
   const linkedinUrl =
     !rawLinkedin || rawLinkedin.endsWith('/company/ostrune')
-      ? 'https://linkedin.com/company/ostrune-digital'
+      ? 'https://www.linkedin.com/company/ostrune-digital/'
       : rawLinkedin;
+
+  const rawInstagram = (settings.instagram_url || '').trim();
+  const instagramUrl =
+    !rawInstagram || /instagram\.com\/ostrune\/?$/i.test(rawInstagram)
+      ? 'https://www.instagram.com/ostrune.digital/'
+      : rawInstagram;
 
   const rawEmail = (settings.email || '').trim();
   const displayEmail =
@@ -46,7 +52,7 @@ export default function Footer() {
       streetAddress: settings.address || 'Tiruvannamalai, Tamil Nadu, India',
       addressCountry: 'India',
     },
-    sameAs: [linkedinUrl, settings.instagram_url || 'https://instagram.com/ostrune'],
+    sameAs: [linkedinUrl, instagramUrl],
     areaServed: ['India', 'Global'],
   };
 
@@ -89,18 +95,16 @@ export default function Footer() {
                 <LinkedInIcon size={15} />
                 <span>LinkedIn</span>
               </a>
-              {settings.instagram_url && (
-                <a
-                  href={settings.instagram_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3 h-9 rounded-[8px] bg-[var(--surface-paper)] border border-[var(--border-sketch)] hover:border-[var(--accent-purple)] hover:text-[var(--accent-purple)] text-[var(--ink-primary)] text-xs font-semibold transition-colors"
-                  aria-label="Ostrune on Instagram"
-                >
-                  <InstagramIcon size={15} />
-                  <span>Instagram</span>
-                </a>
-              )}
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3 h-9 rounded-[8px] bg-[var(--surface-paper)] border border-[var(--border-sketch)] hover:border-[var(--accent-purple)] hover:text-[var(--accent-purple)] text-[var(--ink-primary)] text-xs font-semibold transition-colors"
+                aria-label="Ostrune on Instagram"
+              >
+                <InstagramIcon size={15} />
+                <span>Instagram</span>
+              </a>
               <a
                 href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent(
                   `Hi ${settings.brand_name || 'Ostrune'}! I want to discuss a project.`

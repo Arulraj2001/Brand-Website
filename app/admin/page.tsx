@@ -2209,7 +2209,7 @@ export default function AdminDashboardPage() {
                       type="url"
                       value={settingsForm.linkedin_url}
                       onChange={(e) => setSettingsForm({ ...settingsForm, linkedin_url: e.target.value })}
-                      placeholder={`https://linkedin.com/company/${(settings.brand_name || 'Ostrune').toLowerCase()}`}
+                      placeholder="https://www.linkedin.com/company/ostrune-digital/"
                       className="w-full px-3.5 py-2 rounded-lg border border-[#E5E7EB] text-sm text-[#1C1C1C] focus:outline-none focus:border-[#FF9D00]"
                     />
                   </div>
@@ -2237,7 +2237,7 @@ export default function AdminDashboardPage() {
                       type="url"
                       value={settingsForm.instagram_url || ''}
                       onChange={(e) => setSettingsForm({ ...settingsForm, instagram_url: e.target.value })}
-                      placeholder={`https://instagram.com/${(settings.brand_name || 'ostrune').toLowerCase()}`}
+                      placeholder="https://www.instagram.com/ostrune.digital/"
                       className="w-full px-3.5 py-2 rounded-lg border border-[#E5E7EB] text-sm text-[#1C1C1C] focus:outline-none focus:border-[#FF9D00]"
                     />
                   </div>

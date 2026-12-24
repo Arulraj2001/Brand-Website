@@ -11,9 +11,9 @@ export const INITIAL_SITE_SETTINGS: SiteSettings = {
   whatsapp_number: '918637474067',
   email: 'ostrune.online@gmail.com',
   address: 'Tiruvannamalai, Tamil Nadu, India',
-  linkedin_url: 'https://linkedin.com/company/ostrune-digital',
+  linkedin_url: 'https://www.linkedin.com/company/ostrune-digital/',
   twitter_url: '',
-  instagram_url: 'https://instagram.com/ostrune',
+  instagram_url: 'https://www.instagram.com/ostrune.digital/',
   brand_name: 'Ostrune',
   trust_logos_text: '',
   stat_counters_text: '',
@@ -230,6 +230,10 @@ export function getSiteSettings(): SiteSettings {
             ? parsed.linkedin_url
             : INITIAL_SITE_SETTINGS.linkedin_url,
         twitter_url: '',
+        instagram_url:
+          parsed.instagram_url && !/instagram\.com\/ostrune\/?$/i.test(parsed.instagram_url)
+            ? parsed.instagram_url
+            : INITIAL_SITE_SETTINGS.instagram_url,
       };
     }
   } catch {}
@@ -275,7 +279,12 @@ export async function fetchSiteSettingsFromSupabase(): Promise<SiteSettings> {
             ? data.linkedin_url
             : INITIAL_SITE_SETTINGS.linkedin_url,
         twitter_url: '',
-        instagram_url: data.instagram_url ?? local.instagram_url ?? INITIAL_SITE_SETTINGS.instagram_url,
+        instagram_url:
+          data.instagram_url && !/instagram\.com\/ostrune\/?$/i.test(data.instagram_url)
+            ? data.instagram_url
+            : local.instagram_url && !/instagram\.com\/ostrune\/?$/i.test(local.instagram_url)
+            ? local.instagram_url
+            : INITIAL_SITE_SETTINGS.instagram_url,
         brand_name: data.brand_name || local.brand_name || INITIAL_SITE_SETTINGS.brand_name,
         trust_logos_text: data.trust_logos_text ?? local.trust_logos_text ?? INITIAL_SITE_SETTINGS.trust_logos_text,
         stat_counters_text: data.stat_counters_text ?? local.stat_counters_text ?? INITIAL_SITE_SETTINGS.stat_counters_text,

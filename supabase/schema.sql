@@ -69,9 +69,9 @@ create table if not exists site_settings (
   whatsapp_number text not null default '918637474067',
   email text not null default 'ostrune.online@gmail.com',
   address text not null default 'Tiruvannamalai, Tamil Nadu, India',
-  linkedin_url text default 'https://linkedin.com/company/ostrune-digital',
+  linkedin_url text default 'https://www.linkedin.com/company/ostrune-digital/',
   twitter_url text default '',
-  instagram_url text default 'https://instagram.com/ostrune',
+  instagram_url text default 'https://www.instagram.com/ostrune.digital/',
   brand_name text default 'Ostrune',
   trust_logos_text text,
   stat_counters_text text,
@@ -123,9 +123,9 @@ values (
   '918637474067',
   'ostrune.online@gmail.com',
   'Tiruvannamalai, Tamil Nadu, India',
-  'https://linkedin.com/company/ostrune',
-  'https://twitter.com/ostrune',
-  'https://instagram.com/ostrune'
+  'https://www.linkedin.com/company/ostrune-digital/',
+  '',
+  'https://www.instagram.com/ostrune.digital/'
 )
 on conflict (id) do nothing;
 
