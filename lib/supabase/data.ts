@@ -213,6 +213,22 @@ export const INITIAL_TESTIMONIALS: Testimonial[] = [];
 
 export const INITIAL_BLOG_POSTS: BlogPost[] = [];
 
+function normalizeLinkedinUrl(url?: string | null): string {
+  const val = (url || '').trim();
+  if (!val || /linkedin\.com\/company\/ostrune(?:_in)?\/?$/i.test(val)) {
+    return INITIAL_SITE_SETTINGS.linkedin_url;
+  }
+  return val;
+}
+
+function normalizeInstagramUrl(url?: string | null): string {
+  const val = (url || '').trim();
+  if (!val || /instagram\.com\/ostrune(?:\.in|_in)?\/?$/i.test(val)) {
+    return INITIAL_SITE_SETTINGS.instagram_url || 'https://www.instagram.com/ostrune.digital/';
+  }
+  return val;
+}
+
 export function getSiteSettings(): SiteSettings {
   if (typeof window === 'undefined') return INITIAL_SITE_SETTINGS;
   try {
@@ -225,15 +241,9 @@ export function getSiteSettings(): SiteSettings {
           parsed.email && parsed.email !== 'arulraj8637@gmail.com'
             ? parsed.email
             : INITIAL_SITE_SETTINGS.email,
-        linkedin_url:
-          parsed.linkedin_url && !parsed.linkedin_url.endsWith('/company/ostrune')
-            ? parsed.linkedin_url
-            : INITIAL_SITE_SETTINGS.linkedin_url,
+        linkedin_url: normalizeLinkedinUrl(parsed.linkedin_url),
         twitter_url: '',
-        instagram_url:
-          parsed.instagram_url && !/instagram\.com\/ostrune\/?$/i.test(parsed.instagram_url)
-            ? parsed.instagram_url
-            : INITIAL_SITE_SETTINGS.instagram_url,
+        instagram_url: normalizeInstagramUrl(parsed.instagram_url),
       };
     }
   } catch {}
@@ -274,17 +284,9 @@ export async function fetchSiteSettingsFromSupabase(): Promise<SiteSettings> {
             ? local.email
             : INITIAL_SITE_SETTINGS.email,
         address: data.address || local.address || INITIAL_SITE_SETTINGS.address,
-        linkedin_url:
-          data.linkedin_url && !data.linkedin_url.endsWith('/company/ostrune')
-            ? data.linkedin_url
-            : INITIAL_SITE_SETTINGS.linkedin_url,
+        linkedin_url: normalizeLinkedinUrl(data.linkedin_url || local.linkedin_url),
         twitter_url: '',
-        instagram_url:
-          data.instagram_url && !/instagram\.com\/ostrune\/?$/i.test(data.instagram_url)
-            ? data.instagram_url
-            : local.instagram_url && !/instagram\.com\/ostrune\/?$/i.test(local.instagram_url)
-            ? local.instagram_url
-            : INITIAL_SITE_SETTINGS.instagram_url,
+        instagram_url: normalizeInstagramUrl(data.instagram_url || local.instagram_url),
         brand_name: data.brand_name || local.brand_name || INITIAL_SITE_SETTINGS.brand_name,
         trust_logos_text: data.trust_logos_text ?? local.trust_logos_text ?? INITIAL_SITE_SETTINGS.trust_logos_text,
         stat_counters_text: data.stat_counters_text ?? local.stat_counters_text ?? INITIAL_SITE_SETTINGS.stat_counters_text,

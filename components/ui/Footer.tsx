@@ -21,13 +21,13 @@ export default function Footer() {
 
   const rawLinkedin = (settings.linkedin_url || '').trim();
   const linkedinUrl =
-    !rawLinkedin || rawLinkedin.endsWith('/company/ostrune')
+    !rawLinkedin || /linkedin\.com\/company\/ostrune(?:_in)?\/?$/i.test(rawLinkedin)
       ? 'https://www.linkedin.com/company/ostrune-digital/'
       : rawLinkedin;
 
   const rawInstagram = (settings.instagram_url || '').trim();
   const instagramUrl =
-    !rawInstagram || /instagram\.com\/ostrune\/?$/i.test(rawInstagram)
+    !rawInstagram || /instagram\.com\/ostrune(?:\.in|_in)?\/?$/i.test(rawInstagram)
       ? 'https://www.instagram.com/ostrune.digital/'
       : rawInstagram;
 
