@@ -65,8 +65,8 @@ create table if not exists testimonials (
 -- 4. Site Settings Table
 create table if not exists site_settings (
   id text primary key default 'global',
-  phone text not null default '+91 8637474067',
-  whatsapp_number text not null default '918637474067',
+  phone text not null default '',
+  whatsapp_number text not null default '',
   email text not null default 'ostrune.online@gmail.com',
   address text not null default 'Tiruvannamalai, Tamil Nadu, India',
   linkedin_url text default 'https://www.linkedin.com/company/ostrune-digital/',
@@ -119,8 +119,8 @@ alter table blog_posts add column if not exists cover_image_prompt text;
 insert into site_settings (id, phone, whatsapp_number, email, address, linkedin_url, twitter_url, instagram_url)
 values (
   'global',
-  '+91 8637474067',
-  '918637474067',
+  '',
+  '',
   'ostrune.online@gmail.com',
   'Tiruvannamalai, Tamil Nadu, India',
   'https://www.linkedin.com/company/ostrune-digital/',

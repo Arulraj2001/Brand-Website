@@ -67,9 +67,7 @@ export default function PreviewClientView({ paramsPromise }: PreviewClientViewPr
             Ready to launch on your domain in 48 hours
           </span>
           <a
-            href="https://wa.me/918637474067?text=Hi%20Arulraj,%20I%20saw%20the%20website%20preview%20for%20my%20business."
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/contact"
             className="bg-white text-[#4F46E5] px-3 py-1 rounded-full text-xs font-bold hover:bg-gray-100 transition shadow-sm flex items-center gap-1"
           >
             Claim This Website

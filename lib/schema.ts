@@ -23,7 +23,7 @@ export interface OrganizationOptions {
   sameAs?: string[];
   address?: SiteAddress;
   contactPoint?: {
-    telephone: string;
+    telephone?: string;
     contactType?: string;
     email?: string;
     availableLanguage?: string[];
@@ -248,7 +248,7 @@ export function caseStudySchema(opts: {
 export function professionalServiceSchema(opts: {
   name: string;
   url: string;
-  telephone: string;
+  telephone?: string;
   email: string;
   priceRange?: string;
   address?: SiteAddress;
@@ -262,7 +262,7 @@ export function professionalServiceSchema(opts: {
     '@type': 'ProfessionalService',
     name: opts.name,
     url: opts.url,
-    telephone: opts.telephone,
+    ...(opts.telephone ? { telephone: opts.telephone } : {}),
     email: opts.email,
     ...(opts.priceRange ? { priceRange: opts.priceRange } : {}),
     ...(opts.address ? { address: { '@type': 'PostalAddress', ...opts.address } } : {}),

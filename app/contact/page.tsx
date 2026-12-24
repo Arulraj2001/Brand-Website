@@ -46,7 +46,6 @@ export default function ContactPage() {
     professionalServiceSchema({
       name: 'Ostrune',
       url: `${getSiteUrl()}/contact`,
-      telephone: '+91 8637474067',
       email: 'ostrune.online@gmail.com',
       priceRange: '$$',
       address: {

@@ -44,7 +44,7 @@ export default function Footer() {
     image: `${siteUrl}/logo.png`,
     '@id': siteUrl,
     url: siteUrl,
-    telephone: settings.phone || '+91 8637474067',
+    ...(settings.phone ? { telephone: settings.phone } : {}),
     email: displayEmail,
     priceRange: '$$',
     address: {
@@ -105,17 +105,19 @@ export default function Footer() {
                 <InstagramIcon size={15} />
                 <span>Instagram</span>
               </a>
-              <a
-                href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent(
-                  `Hi ${settings.brand_name || 'Ostrune'}! I want to discuss a project.`
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-[8px] bg-[var(--accent-teal)] text-[#FFFFFF] border border-[var(--border-strong)] flex items-center justify-center hover:brightness-95 transition-all"
-                aria-label="Ostrune WhatsApp"
-              >
-                <WhatsAppIcon size={16} fill="white" />
-              </a>
+              {whatsappClean && (
+                <a
+                  href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent(
+                    `Hi ${settings.brand_name || 'Ostrune'}! I want to discuss a project.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-[8px] bg-[var(--accent-teal)] text-[#FFFFFF] border border-[var(--border-strong)] flex items-center justify-center hover:brightness-95 transition-all"
+                  aria-label="Ostrune WhatsApp"
+                >
+                  <WhatsAppIcon size={16} fill="white" />
+                </a>
+              )}
             </div>
           </div>
 
@@ -159,12 +161,14 @@ export default function Footer() {
                 <MapPin size={15} className="text-[var(--accent-amber)] shrink-0 mt-1" />
                 <span>{settings.address}</span>
               </li>
-              <li className="flex items-center gap-2 font-mono-stats text-xs">
-                <Phone size={14} className="text-[var(--accent-teal)] shrink-0" />
-                <a href={`tel:${settings.phone.replace(/[^0-9+]/g, '')}`} className="hover:text-[var(--ink-primary)]">
-                  {settings.phone}
-                </a>
-              </li>
+              {settings.phone && (
+                <li className="flex items-center gap-2 font-mono-stats text-xs">
+                  <Phone size={14} className="text-[var(--accent-teal)] shrink-0" />
+                  <a href={`tel:${settings.phone.replace(/[^0-9+]/g, '')}`} className="hover:text-[var(--ink-primary)]">
+                    {settings.phone}
+                  </a>
+                </li>
+              )}
               <li className="flex items-center gap-2 font-mono-stats text-xs break-all">
                 <Mail size={14} className="text-[var(--accent-purple)] shrink-0" />
                 <a href={`mailto:${displayEmail}`} className="hover:text-[var(--ink-primary)]">

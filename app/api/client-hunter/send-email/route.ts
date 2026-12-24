@@ -92,7 +92,7 @@ export async function POST(request: Request) {
                 <p style="margin:0 0 4px 0; font-size:14px; font-weight:700; color:#1A202C;">Arulraj S</p>
                 <p style="margin:0 0 8px 0; font-size:12px; color:#718096;">Founder & Software Architect • Ostrune Web Architecture</p>
                 <p style="margin:0; font-size:12px; color:#4A5568;">
-                  📱 Direct / WhatsApp: <a href="https://wa.me/918637474067" style="color:#4F46E5; text-decoration:none; font-weight:600;">+91 8637474067</a>
+                  ✉️ <a href="mailto:ostrune.online@gmail.com" style="color:#4F46E5; text-decoration:none; font-weight:600;">ostrune.online@gmail.com</a>
                   &nbsp;•&nbsp;
                   🌐 <a href="https://ostrune.netlify.app" style="color:#4F46E5; text-decoration:none; font-weight:600;">ostrune.netlify.app</a>
                 </p>

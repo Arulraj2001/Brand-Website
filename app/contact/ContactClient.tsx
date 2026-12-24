@@ -144,17 +144,27 @@ export default function ContactClient() {
                   We have saved your requirements and notified our team. Expect a detailed response shortly.
                 </p>
                 <div className="flex flex-wrap justify-center gap-3 pt-2">
-                  <a
-                    href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent(
-                      'Hi Ostrune! I just submitted my project brief on the contact page.'
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[var(--accent-teal)] text-[#FFFFFF] text-sm font-semibold border-[1.5px] border-[var(--border-strong)]"
-                  >
-                    <WhatsAppIcon size={17} fill="white" />
-                    <span>Follow up on WhatsApp</span>
-                  </a>
+                  {whatsappClean ? (
+                    <a
+                      href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent(
+                        'Hi Ostrune! I just submitted my project brief on the contact page.'
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[var(--accent-teal)] text-[#FFFFFF] text-sm font-semibold border-[1.5px] border-[var(--border-strong)]"
+                    >
+                      <WhatsAppIcon size={17} fill="white" />
+                      <span>Follow up on WhatsApp</span>
+                    </a>
+                  ) : (
+                    <a
+                      href={`mailto:${settings.email || 'ostrune.online@gmail.com'}`}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[var(--accent-teal)] text-[#FFFFFF] text-sm font-semibold border-[1.5px] border-[var(--border-strong)]"
+                    >
+                      <Mail size={17} />
+                      <span>Email Our Team</span>
+                    </a>
+                  )}
                   <Button
                     variant="secondary"
                     size="md"
@@ -299,18 +309,20 @@ export default function ContactClient() {
                 Direct Engineering Desk
               </div>
               <div className="space-y-4 text-sm">
-                <div className="flex items-start gap-3">
-                  <Phone size={17} className="text-[var(--accent-purple)] shrink-0 mt-0.5" />
-                  <div>
-                    <div className="font-semibold text-[var(--ink-primary)]">Phone / WhatsApp</div>
-                    <a
-                      href={`tel:${settings.phone.replace(/[^0-9+]/g, '')}`}
-                      className="font-mono-stats text-xs text-[var(--ink-secondary)] hover:underline"
-                    >
-                      {settings.phone}
-                    </a>
+                {settings.phone && (
+                  <div className="flex items-start gap-3">
+                    <Phone size={17} className="text-[var(--accent-purple)] shrink-0 mt-0.5" />
+                    <div>
+                      <div className="font-semibold text-[var(--ink-primary)]">Phone / WhatsApp</div>
+                      <a
+                        href={`tel:${settings.phone.replace(/[^0-9+]/g, '')}`}
+                        className="font-mono-stats text-xs text-[var(--ink-secondary)] hover:underline"
+                      >
+                        {settings.phone}
+                      </a>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 <div className="flex items-start gap-3">
                   <Mail size={17} className="text-[var(--accent-blue)] shrink-0 mt-0.5" />
@@ -334,17 +346,29 @@ export default function ContactClient() {
                 </div>
               </div>
 
-              <a
-                href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent(
-                  `Hi ${settings.brand_name || 'Ostrune'}! I would like to discuss a project.`
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[8px] bg-[var(--accent-teal)] text-[#FFFFFF] font-semibold text-sm border-[1.5px] border-[var(--border-strong)] hover:brightness-95 transition-all"
-              >
-                <MessageSquare size={16} />
-                <span>Start WhatsApp Chat</span>
-              </a>
+              {whatsappClean ? (
+                <a
+                  href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent(
+                    `Hi ${settings.brand_name || 'Ostrune'}! I would like to discuss a project.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[8px] bg-[var(--accent-teal)] text-[#FFFFFF] font-semibold text-sm border-[1.5px] border-[var(--border-strong)] hover:brightness-95 transition-all"
+                >
+                  <MessageSquare size={16} />
+                  <span>Start WhatsApp Chat</span>
+                </a>
+              ) : (
+                <a
+                  href={`mailto:${settings.email || 'ostrune.online@gmail.com'}?subject=${encodeURIComponent(
+                    `Project Inquiry for ${settings.brand_name || 'Ostrune'}`
+                  )}`}
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[8px] bg-[var(--accent-teal)] text-[#FFFFFF] font-semibold text-sm border-[1.5px] border-[var(--border-strong)] hover:brightness-95 transition-all"
+                >
+                  <Mail size={16} />
+                  <span>Email Our Engineering Desk</span>
+                </a>
+              )}
             </div>
 
             <div className="sketch-card p-6 space-y-3 border-dashed">

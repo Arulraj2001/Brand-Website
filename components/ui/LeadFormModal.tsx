@@ -151,15 +151,24 @@ export default function LeadFormModal({
                 Your brief has been saved. Our engineering lead will review your goals and reply with a practical action plan.
               </p>
               <div className="pt-3 flex flex-col gap-2.5">
-                <a
-                  href={`https://wa.me/${whatsappClean}?text=Hi!%20I%20just%20submitted%20a%20project%20inquiry%20on%20your%20website.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[8px] bg-[var(--accent-teal)] text-[#FFFFFF] text-sm font-semibold border-[1.5px] border-[var(--border-strong)] hover:brightness-95 transition-all"
-                >
-                  <WhatsAppIcon size={18} fill="white" />
-                  <span>Chat Directly on WhatsApp</span>
-                </a>
+                {whatsappClean ? (
+                  <a
+                    href={`https://wa.me/${whatsappClean}?text=Hi!%20I%20just%20submitted%20a%20project%20inquiry%20on%20your%20website.`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[8px] bg-[var(--accent-teal)] text-[#FFFFFF] text-sm font-semibold border-[1.5px] border-[var(--border-strong)] hover:brightness-95 transition-all"
+                  >
+                    <WhatsAppIcon size={18} fill="white" />
+                    <span>Chat Directly on WhatsApp</span>
+                  </a>
+                ) : (
+                  <a
+                    href={`mailto:${settings.email || 'ostrune.online@gmail.com'}`}
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[8px] bg-[var(--accent-teal)] text-[#FFFFFF] text-sm font-semibold border-[1.5px] border-[var(--border-strong)] hover:brightness-95 transition-all"
+                  >
+                    <span>Email Our Engineering Team</span>
+                  </a>
+                )}
                 <Button onClick={handleClose} variant="secondary" size="md" className="w-full">
                   Close Window
                 </Button>
@@ -211,7 +220,7 @@ export default function LeadFormModal({
                     <label className="block text-xs font-semibold text-[var(--ink-primary)] mb-1">
                       Phone / WhatsApp *
                     </label>
-                    <input {...register('phone')} placeholder="+91 8637474067" className={inputClass} />
+                    <input {...register('phone')} placeholder="+1 (555) 234-5678" className={inputClass} />
                     {errors.phone && (
                       <p className="text-xs font-medium text-[var(--accent-red)] mt-1">{errors.phone.message}</p>
                     )}

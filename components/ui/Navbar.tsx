@@ -98,13 +98,15 @@ export default function Navbar() {
             {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
           </button>
 
-          <a
-            href={`tel:${cleanPhoneTel}`}
-            className="hidden xl:inline-flex items-center gap-1.5 text-xs font-mono-stats font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] px-2.5 py-1.5 rounded-[8px] border border-transparent hover:border-[var(--border-sketch)] transition-colors"
-          >
-            <PhoneCall size={14} className="text-[var(--accent-teal)]" />
-            <span>{settings.phone}</span>
-          </a>
+          {cleanPhoneTel && (
+            <a
+              href={`tel:${cleanPhoneTel}`}
+              className="hidden xl:inline-flex items-center gap-1.5 text-xs font-mono-stats font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] px-2.5 py-1.5 rounded-[8px] border border-transparent hover:border-[var(--border-sketch)] transition-colors"
+            >
+              <PhoneCall size={14} className="text-[var(--accent-teal)]" />
+              <span>{settings.phone}</span>
+            </a>
+          )}
 
           <Link
             href="/contact"
@@ -153,13 +155,15 @@ export default function Navbar() {
           </nav>
 
           <div className="pt-3 border-t border-dashed border-[var(--border-sketch)] flex flex-col gap-2">
-            <a
-              href={`tel:${cleanPhoneTel}`}
-              className="flex items-center justify-center gap-2 text-xs font-mono-stats font-semibold text-[var(--ink-primary)] py-2.5 bg-[var(--surface-subtle)] border border-[var(--border-sketch)] rounded-[8px]"
-            >
-              <PhoneCall size={14} className="text-[var(--accent-teal)]" />
-              <span>Call {settings.phone}</span>
-            </a>
+            {cleanPhoneTel && (
+              <a
+                href={`tel:${cleanPhoneTel}`}
+                className="flex items-center justify-center gap-2 text-xs font-mono-stats font-semibold text-[var(--ink-primary)] py-2.5 bg-[var(--surface-subtle)] border border-[var(--border-sketch)] rounded-[8px]"
+              >
+                <PhoneCall size={14} className="text-[var(--accent-teal)]" />
+                <span>Call {settings.phone}</span>
+              </a>
+            )}
             <Link
               href="/contact"
               onClick={() => setMobileMenuOpen(false)}

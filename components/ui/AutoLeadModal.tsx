@@ -165,14 +165,23 @@ export default function AutoLeadModal() {
                       Our lead architect will review your brief and respond with a practical action plan.
                     </p>
                   </div>
-                  <a
-                    href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent('Hi Ostrune, I just submitted a project inquiry and want to discuss the scope.')}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 bg-[var(--accent-teal)] text-[#FFFFFF] border-[1.5px] border-[var(--border-strong)] rounded-[8px] text-xs font-semibold hover:brightness-95 transition-all"
-                  >
-                    <span>Chat on WhatsApp Now</span>
-                  </a>
+                  {whatsappClean ? (
+                    <a
+                      href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent('Hi Ostrune, I just submitted a project inquiry and want to discuss the scope.')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 bg-[var(--accent-teal)] text-[#FFFFFF] border-[1.5px] border-[var(--border-strong)] rounded-[8px] text-xs font-semibold hover:brightness-95 transition-all"
+                    >
+                      <span>Chat on WhatsApp Now</span>
+                    </a>
+                  ) : (
+                    <a
+                      href={`mailto:${settings.email || 'ostrune.online@gmail.com'}`}
+                      className="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 bg-[var(--accent-teal)] text-[#FFFFFF] border-[1.5px] border-[var(--border-strong)] rounded-[8px] text-xs font-semibold hover:brightness-95 transition-all"
+                    >
+                      <span>Email Our Team Directly</span>
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={closeModal}

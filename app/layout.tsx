@@ -99,7 +99,6 @@ function buildGlobalSchema(): JsonLdObject[] {
       '@id': `${baseUrl}/#professional-service`,
       name: siteName,
       url: baseUrl,
-      telephone: '+91 8637474067',
       email: 'ostrune.online@gmail.com',
       address: {
         '@type': 'PostalAddress',
@@ -212,7 +211,6 @@ function buildGlobalSchema(): JsonLdObject[] {
         ],
       },
       contactPoint: {
-        telephone: '+91 8637474067',
         contactType: 'customer service',
         email: 'ostrune.online@gmail.com',
         availableLanguage: ['English', 'Tamil'],
@@ -259,7 +257,6 @@ export default function RootLayout({
             <Navbar />
             <main className="flex-1 overflow-x-hidden">{children}</main>
             <Footer />
-            <WhatsAppFloatingButton />
             <AutoLeadModal />
           </CurrencyProvider>
         </ThemeProvider>

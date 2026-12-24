@@ -231,7 +231,7 @@ Would it be okay if I share the demo link with you? (No cost or strings attached
 
 Warm regards,
 Arulraj S | Ostrune Web Architecture
-+91 8637474067`;
+ostrune.online@gmail.com`;
   }
 
   if (lead.priority === 'REDESIGN') {
@@ -247,7 +247,7 @@ Would you be open to checking it out?
 
 Best,
 Arulraj S | Ostrune Web Architecture
-+91 8637474067`;
+ostrune.online@gmail.com`;
   }
 
   return `Hello ${name},
@@ -260,7 +260,7 @@ Would you be open to reviewing a quick sample preview of what a modern platform 
 
 Best regards,
 Arulraj S | Ostrune Web Architecture
-+91 8637474067`;
+ostrune.online@gmail.com`;
 }
 
 /**

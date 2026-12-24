@@ -15,6 +15,9 @@ export default function WhatsAppFloatingButton() {
   }
 
   const phoneNumber = settings.whatsapp_number.replace(/[^0-9]/g, '');
+  if (!phoneNumber) {
+    return null;
+  }
   const message = encodeURIComponent(
     `Hi ${settings.brand_name || 'Ostrune'}! I would like to discuss a project.`
   );

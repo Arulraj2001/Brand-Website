@@ -470,17 +470,28 @@ export default function StudentProjectsClient() {
               </div>
             </div>
 
-            <a
-              href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-                'Hi Learnithm! I am a final year student looking for project guidance.'
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-[8px] bg-[var(--accent-teal)] text-[#FFFFFF] text-sm font-semibold border-[1.5px] border-[var(--border-strong)]"
-            >
-              <WhatsAppIcon size={17} fill="white" />
-              <span>Message Mentor on WhatsApp</span>
-            </a>
+            {cleanPhone ? (
+              <a
+                href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent(
+                  'Hi Learnithm! I am a final year student looking for project guidance.'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-[8px] bg-[var(--accent-teal)] text-[#FFFFFF] text-sm font-semibold border-[1.5px] border-[var(--border-strong)]"
+              >
+                <WhatsAppIcon size={17} fill="white" />
+                <span>Message Mentor on WhatsApp</span>
+              </a>
+            ) : (
+              <a
+                href={`mailto:${settings.email || 'ostrune.online@gmail.com'}?subject=${encodeURIComponent(
+                  'Student Project Mentorship Inquiry'
+                )}`}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-[8px] bg-[var(--accent-teal)] text-[#FFFFFF] text-sm font-semibold border-[1.5px] border-[var(--border-strong)]"
+              >
+                <span>Email Project Mentor</span>
+              </a>
+            )}
           </div>
 
           <div className="lg:col-span-6 p-6 rounded-[8px] bg-[var(--surface-card)] border border-[var(--border-sketch)]">
@@ -488,7 +499,7 @@ export default function StudentProjectsClient() {
               <div className="p-6 text-center space-y-2">
                 <CheckCircle2 size={32} className="text-[var(--accent-teal)] mx-auto" />
                 <h3 className="font-bold text-lg text-[var(--ink-primary)]">Inquiry Saved</h3>
-                <p className="text-xs text-[var(--ink-secondary)]">A mentor will message you on WhatsApp shortly.</p>
+                <p className="text-xs text-[var(--ink-secondary)]">A mentor will review your request and reply via email shortly.</p>
               </div>
             ) : (
               <form onSubmit={handleStudentFormSubmit} className="space-y-3.5">

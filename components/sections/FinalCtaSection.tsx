@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, MessageSquare } from 'lucide-react';
+import { ArrowRight, Mail, MessageSquare } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import LeadFormModal from '@/components/ui/LeadFormModal';
 import { DoodleSpark, DoodleArrow } from '@/components/doodle/DoodleIcons';
@@ -45,17 +45,29 @@ export default function FinalCtaSection() {
                 <span>Request Free Scope</span>
                 <ArrowRight size={17} />
               </Button>
-              <a
-                href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent(
-                  `Hi ${settings.brand_name || 'Ostrune'}! I want to plan a web or app build.`
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[8px] text-sm font-semibold border-[1.5px] border-[var(--ink-muted)] bg-[var(--surface-card)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors w-full lg:w-auto"
-              >
-                <MessageSquare size={16} className="text-[var(--accent-teal)]" />
-                <span>Message on WhatsApp</span>
-              </a>
+              {whatsappClean ? (
+                <a
+                  href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent(
+                    `Hi ${settings.brand_name || 'Ostrune'}! I want to plan a web or app build.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[8px] text-sm font-semibold border-[1.5px] border-[var(--ink-muted)] bg-[var(--surface-card)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors w-full lg:w-auto"
+                >
+                  <MessageSquare size={16} className="text-[var(--accent-teal)]" />
+                  <span>Message on WhatsApp</span>
+                </a>
+              ) : (
+                <a
+                  href={`mailto:${settings.email || 'ostrune.online@gmail.com'}?subject=${encodeURIComponent(
+                    `Project Scope for ${settings.brand_name || 'Ostrune'}`
+                  )}`}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[8px] text-sm font-semibold border-[1.5px] border-[var(--ink-muted)] bg-[var(--surface-card)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors w-full lg:w-auto"
+                >
+                  <Mail size={16} className="text-[var(--accent-teal)]" />
+                  <span>Email Our Team</span>
+                </a>
+              )}
               <div className="hidden lg:flex items-center gap-2 text-xs font-mono-stats text-[var(--ink-muted)] pt-1">
                 <DoodleArrow className="w-10 h-5" />
                 <span>No obligation audit</span>

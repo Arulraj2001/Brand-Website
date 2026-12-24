@@ -7,8 +7,8 @@ type LeadRow = Lead & { city?: string };
 type BlogPostPayload = Record<string, unknown>;
 
 export const INITIAL_SITE_SETTINGS: SiteSettings = {
-  phone: '+91 8637474067',
-  whatsapp_number: '918637474067',
+  phone: '',
+  whatsapp_number: '',
   email: 'ostrune.online@gmail.com',
   address: 'Tiruvannamalai, Tamil Nadu, India',
   linkedin_url: 'https://www.linkedin.com/company/ostrune-digital/',
@@ -213,6 +213,14 @@ export const INITIAL_TESTIMONIALS: Testimonial[] = [];
 
 export const INITIAL_BLOG_POSTS: BlogPost[] = [];
 
+function normalizePublicPhone(val?: string | null): string {
+  const trimmed = (val || '').trim();
+  if (!trimmed || trimmed.replace(/[^0-9]/g, '').includes('8637474067')) {
+    return '';
+  }
+  return trimmed;
+}
+
 function normalizeLinkedinUrl(url?: string | null): string {
   const val = (url || '').trim();
   if (!val || /linkedin\.com\/company\/ostrune(?:_in)?\/?$/i.test(val)) {
@@ -237,6 +245,8 @@ export function getSiteSettings(): SiteSettings {
       const parsed = JSON.parse(cached) as SiteSettings;
       return {
         ...parsed,
+        phone: normalizePublicPhone(parsed.phone),
+        whatsapp_number: normalizePublicPhone(parsed.whatsapp_number),
         email:
           parsed.email && parsed.email !== 'arulraj8637@gmail.com'
             ? parsed.email
@@ -275,8 +285,8 @@ export async function fetchSiteSettingsFromSupabase(): Promise<SiteSettings> {
         ...INITIAL_SITE_SETTINGS,
         ...local,
         id: data.id || 'global',
-        phone: data.phone || local.phone || INITIAL_SITE_SETTINGS.phone,
-        whatsapp_number: data.whatsapp_number || local.whatsapp_number || INITIAL_SITE_SETTINGS.whatsapp_number,
+        phone: normalizePublicPhone(data.phone || local.phone),
+        whatsapp_number: normalizePublicPhone(data.whatsapp_number || local.whatsapp_number),
         email:
           data.email && data.email !== 'arulraj8637@gmail.com'
             ? data.email
